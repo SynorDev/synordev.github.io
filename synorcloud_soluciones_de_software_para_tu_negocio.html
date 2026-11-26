@@ -1,0 +1,2678 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SynorCloud | Soluciones de Software, Gestión Empresarial y Asistentes de IA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#06090B',
+              900: '#080C0E',
+              850: '#0B1014',
+              800: '#0D1317',
+              700: '#131C22',
+            },
+            emerald: {
+              450: '#22C58B',
+            }
+          },
+          boxShadow: {
+            'emerald-glow': '0 0 35px -5px rgba(16, 185, 129, 0.25)',
+            'emerald-subtle': '0 0 20px -6px rgba(16, 185, 129, 0.15)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #080C0E;
+      color: #E2E8F0;
+      overflow-x: hidden;
+    }
+    /* Fondo suave con cuadrícula de referencia */
+    .tech-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(16, 185, 129, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
+    }
+    /* Animación de pulso para indicar actividad */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.35); opacity: 0; }
+      100% { transform: scale(0.95); opacity: 0; }
+    }
+    .pulse-ring {
+      animation: pulseRing 2.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+    /* Movimiento suave en líneas conectores */
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+    .animate-dash {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 1.4s linear infinite;
+    }
+    /* Barra de desplazamiento personalizada */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #080C0E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #162229;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #10B981;
+    }
+    /* Animación barra de progreso del preloader minimalista */
+    @keyframes preloaderBar {
+      0% { transform: translateX(-100%); }
+      60% { transform: translateX(0%); }
+      100% { transform: translateX(100%); }
+    }
+    .animate-preloader-bar {
+      animation: preloaderBar 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- ==================== LUZ GLOW AMBIENTAL INTERACTIVA ==================== -->
+  <div id="cursor-glow-wrapper" aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden transition-opacity duration-500 opacity-0">
+    <div id="cursor-glow-outer" class="absolute -translate-x-1/2 -translate-y-1/2 w-[620px] h-[620px] rounded-full blur-[120px] bg-emerald-500/[0.13]"></div>
+    <div id="cursor-glow-inner" class="absolute -translate-x-1/2 -translate-y-1/2 w-[260px] h-[260px] rounded-full blur-[65px] bg-emerald-400/[0.16]"></div>
+  </div>
+
+  <!-- ==================== PRELOADER MINIMALISTA ==================== -->
+  <div id="synor-preloader" aria-live="polite" class="fixed inset-0 z-[100] bg-obsidian-900 flex flex-col items-center justify-center transition-opacity duration-500 ease-out">
+    <!-- Glow sutil de fondo -->
+    <div class="pointer-events-none absolute w-64 h-64 bg-emerald-500/10 blur-[90px] rounded-full"></div>
+
+    <div class="relative flex flex-col items-center">
+      <!-- Nombre de marca -->
+      <span class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-white">
+        Synor<span class="text-emerald-400">Cloud</span>
+      </span>
+
+      <!-- Línea de progreso minimalista -->
+      <div class="w-40 h-[2px] bg-white/10 rounded-full overflow-hidden mt-4">
+        <div class="w-full h-full bg-gradient-to-r from-transparent via-emerald-400 to-transparent animate-preloader-bar"></div>
+      </div>
+
+      <!-- Indicador breve de estado -->
+      <p data-i18n="preloader.status" class="font-mono text-[11px] tracking-widest text-slate-400 uppercase mt-3">
+        Conectando ecosistema...
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== 1. NAVBAR ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-obsidian-900/85 backdrop-blur-md border-b border-white/[0.06]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between">
+      <!-- Brand Logo (Solo tipográfico) -->
+      <a href="#" class="flex flex-col group focus:outline-none">
+        <span class="font-display font-bold text-xl tracking-tight text-white leading-none group-hover:text-emerald-50 transition-colors">
+          Synor<span class="text-emerald-400">Cloud</span>
+        </span>
+        <span data-i18n="nav.tagline" class="font-mono text-[10px] tracking-widest text-slate-400 uppercase mt-1">Integración y Optimización</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#asi-operamos" data-i18n="nav.howWeOperate" class="hover:text-emerald-400 transition-colors">Así operamos</a>
+        <a href="#ecosistema" data-i18n="nav.solutions" class="hover:text-emerald-400 transition-colors">Soluciones</a>
+        <a href="#como-funciona" data-i18n="nav.philosophy" class="hover:text-emerald-400 transition-colors">Nuestra Filosofía</a>
+        <a href="#casos-de-uso" data-i18n="nav.useCases" class="hover:text-emerald-400 transition-colors">Para Quién Es</a>
+        <a href="#noticias" data-i18n="nav.news" class="hover:text-emerald-400 transition-colors">Noticias</a>
+        <a href="#nexus-synor" class="inline-flex items-center gap-1.5 hover:text-emerald-400 transition-colors">
+          <span>NEXUS SYNOR</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        </a>
+      </nav>
+
+      <!-- Action Buttons + Language Switcher -->
+      <div class="hidden sm:flex items-center gap-3">
+        <!-- Selector ES / EN -->
+        <div role="group" aria-label="Selector de idioma" class="inline-flex items-center p-1 rounded-xl bg-obsidian-800 border border-white/10 font-mono text-xs">
+          <button type="button" onclick="setLanguage('es')" id="lang-btn-es" class="lang-btn px-2.5 py-1 rounded-lg bg-emerald-500 text-obsidian-950 font-bold transition-all cursor-pointer">
+            ES
+          </button>
+          <button type="button" onclick="setLanguage('en')" id="lang-btn-en" class="lang-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white font-medium transition-all cursor-pointer">
+            EN
+          </button>
+        </div>
+
+        <button onclick="openDiagnosticModal('default')" data-i18n="nav.cta" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-semibold text-sm transition-all shadow-emerald-subtle hover:shadow-emerald-glow active:scale-[0.98] cursor-pointer">
+          Hablar con un asesor
+        </button>
+      </div>
+
+      <!-- Mobile Controls -->
+      <div class="flex items-center gap-2 md:hidden">
+        <!-- Selector ES / EN Móvil -->
+        <div role="group" aria-label="Selector de idioma móvil" class="sm:hidden inline-flex items-center p-0.5 rounded-lg bg-obsidian-800 border border-white/10 font-mono text-[11px]">
+          <button type="button" onclick="setLanguage('es')" id="lang-btn-es-mobile" class="lang-btn px-2 py-1 rounded-md bg-emerald-500 text-obsidian-950 font-bold transition-all cursor-pointer">
+            ES
+          </button>
+          <button type="button" onclick="setLanguage('en')" id="lang-btn-en-mobile" class="lang-btn px-2 py-1 rounded-md text-slate-400 hover:text-white font-medium transition-all cursor-pointer">
+            EN
+          </button>
+        </div>
+
+        <button id="mobile-menu-btn" aria-label="Abrir menú" class="p-2.5 rounded-xl bg-obsidian-800 border border-white/10 text-slate-200 hover:border-emerald-500/40">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-obsidian-800 border-b border-white/10 px-4 pt-3 pb-5 space-y-3">
+      <a href="#asi-operamos" data-i18n="nav.howWeOperate" class="block py-2 text-sm text-slate-300 hover:text-emerald-400">Así operamos</a>
+      <a href="#ecosistema" data-i18n="nav.solutions" class="block py-2 text-sm text-slate-300 hover:text-emerald-400">Soluciones</a>
+      <a href="#como-funciona" data-i18n="nav.philosophy" class="block py-2 text-sm text-slate-300 hover:text-emerald-400">Nuestra Filosofía</a>
+      <a href="#casos-de-uso" data-i18n="nav.useCases" class="block py-2 text-sm text-slate-300 hover:text-emerald-400">Para Quién Es</a>
+      <a href="#noticias" data-i18n="nav.news" class="block py-2 text-sm text-slate-300 hover:text-emerald-400">Noticias</a>
+      <a href="#nexus-synor" data-i18n="nav.nexusMobile" class="block py-2 text-sm text-emerald-400 font-medium">NEXUS SYNOR (Lista Anticipada)</a>
+      <button onclick="openDiagnosticModal('default')" data-i18n="nav.cta" class="w-full mt-2 py-3 rounded-xl bg-emerald-500 text-obsidian-950 font-semibold text-sm">
+        Hablar con un asesor
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 tech-grid overflow-hidden">
+    <!-- Glows ambientales esmeralda -->
+    <div class="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[680px] h-[340px] bg-emerald-500/10 blur-[120px] rounded-full"></div>
+    <div class="pointer-events-none absolute top-1/3 right-0 w-[360px] h-[360px] bg-emerald-400/5 blur-[100px] rounded-full"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-7">
+          <!-- Badge claro -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 shadow-emerald-subtle">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span data-i18n="hero.badge" class="font-mono text-[11px] sm:text-xs font-medium tracking-wider text-emerald-300 uppercase">
+              Integración · Transformación · Optimización de Procesos
+            </span>
+          </div>
+
+          <h1 data-i18n-html="hero.title" class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] text-white tracking-tight leading-[1.12]">
+            Transformamos y optimizamos los procesos de tu empresa <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-emerald-400 to-teal-300">sin empezar desde cero.</span>
+          </h1>
+
+          <p data-i18n="hero.subtitle" class="text-base sm:text-lg text-slate-300/90 leading-relaxed max-w-2xl">
+            Creamos soluciones a la medida de tus necesidades reales e integramos nuestras herramientas con lo que tu organización ya tiene funcionando: desde la recepción de video en televisión y la gestión de múltiples sedes, hasta oficinas virtuales con agentes de IA en Colombia.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-1">
+            <button onclick="openDiagnosticModal('evaluate')" class="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-semibold text-sm sm:text-base transition-all shadow-emerald-glow flex items-center justify-center gap-2 cursor-pointer">
+              <span data-i18n="hero.ctaPrimary">Evaluar mis procesos</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+              </svg>
+            </button>
+
+            <a href="#como-funciona" class="px-6 py-3.5 rounded-xl bg-obsidian-800/90 hover:bg-obsidian-700 text-slate-200 border border-white/10 hover:border-emerald-500/40 font-medium text-sm sm:text-base transition-all flex items-center justify-center gap-2">
+              <span data-i18n="hero.ctaSecondary">Conocer nuestra filosofía</span>
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Pilares de filosofía rápida -->
+          <div class="pt-4 grid grid-cols-3 gap-4 border-t border-white/[0.07] max-w-xl">
+            <div>
+              <p data-i18n="hero.pillar1Label" class="font-mono text-xs text-emerald-400 uppercase">Sin Reemplazos</p>
+              <p data-i18n="hero.pillar1Text" class="text-sm font-medium text-slate-200 mt-0.5">Aprovecha lo que ya tienes</p>
+            </div>
+            <div>
+              <p data-i18n="hero.pillar2Label" class="font-mono text-xs text-emerald-400 uppercase">A Tu Medida</p>
+              <p data-i18n="hero.pillar2Text" class="text-sm font-medium text-slate-200 mt-0.5">Resuelve tu necesidad real</p>
+            </div>
+            <div>
+              <p data-i18n="hero.pillar3Label" class="font-mono text-xs text-emerald-400 uppercase">Mayor Fluidez</p>
+              <p data-i18n="hero.pillar3Text" class="text-sm font-medium text-slate-200 mt-0.5">Optimiza lo que ya opera</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Integration Diagram -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-2xl bg-obsidian-800/90 border border-white/10 p-5 sm:p-6 shadow-2xl backdrop-blur-sm">
+            <!-- Top Window Bar -->
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/[0.07]">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span data-i18n="diagram.header" class="font-mono text-xs text-slate-300">CONEXIÓN CON TU OPERACIÓN</span>
+              </div>
+              <span data-i18n="diagram.badge" class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                INTEGRACIÓN REAL
+              </span>
+            </div>
+
+            <!-- Interactive Solution Buttons -->
+            <div class="relative space-y-4">
+              <!-- Base actual de la empresa -->
+              <div class="p-3 rounded-xl bg-obsidian-950/90 border border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+                  <span data-i18n="diagram.baseLabel" class="font-mono text-[11px] text-slate-300 uppercase">Tu base actual: Sistemas, equipos y flujos en marcha</span>
+                </div>
+                <span data-i18n="diagram.baseStatus" class="font-mono text-[10px] text-emerald-400">SE CONSERVA</span>
+              </div>
+
+              <div class="grid grid-cols-1 gap-3.5 relative z-10">
+                
+                <!-- Option 1: InTake Suite -->
+                <button type="button" onclick="highlightNode('intake')" id="node-intake" class="node-card text-left w-full p-3.5 rounded-xl bg-obsidian-900/90 border border-white/10 hover:border-emerald-400 transition-all flex items-center justify-between group cursor-pointer">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="font-display font-bold text-sm text-white">InTake Suite</span>
+                        <span data-i18n="diagram.node1Tag" class="font-mono text-[10px] px-1.5 py-0.2 bg-emerald-500/15 text-emerald-300 rounded">TV Y VIDEO</span>
+                      </div>
+                      <p data-i18n="diagram.node1Desc" class="text-xs text-slate-400 mt-0.5">Se conecta a tus equipos actuales para ordenar ingestas</p>
+                    </div>
+                  </div>
+                  <span class="relative flex h-2.5 w-2.5">
+                    <span class="pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+                  </span>
+                </button>
+
+                <!-- Option 2: MediaHub -->
+                <button type="button" onclick="highlightNode('mediahub')" id="node-mediahub" class="node-card text-left w-full p-3.5 rounded-xl bg-obsidian-900/90 border border-white/10 hover:border-emerald-400/70 transition-all flex items-center justify-between group cursor-pointer">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="font-display font-bold text-sm text-white">MediaHub</span>
+                        <span data-i18n="diagram.node2Tag" class="font-mono text-[10px] px-1.5 py-0.2 bg-slate-800 text-slate-300 border border-white/10 rounded">GESTIÓN CENTRAL</span>
+                      </div>
+                      <p data-i18n="diagram.node2Desc" class="text-xs text-slate-400 mt-0.5">Une tus sedes o marcas adaptándose a tu estructura</p>
+                    </div>
+                  </div>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                </button>
+
+                <!-- Option 3: NEXUS SYNOR -->
+                <button type="button" onclick="highlightNode('nexus')" id="node-nexus" class="node-card text-left w-full p-3.5 rounded-xl bg-gradient-to-r from-obsidian-900 to-emerald-950/30 border border-emerald-500/30 hover:border-emerald-400 transition-all flex items-center justify-between group cursor-pointer">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="font-display font-bold text-sm text-white">NEXUS SYNOR</span>
+                        <span data-i18n="diagram.node3Tag" class="font-mono text-[10px] px-1.5 py-0.2 bg-emerald-500/20 text-emerald-300 rounded">IA · COLOMBIA</span>
+                      </div>
+                      <p data-i18n="diagram.node3Desc" class="text-xs text-slate-400 mt-0.5">Oficinas virtuales con agentes de IA para escalar</p>
+                    </div>
+                  </div>
+                  <span data-i18n="diagram.node3Status" class="font-mono text-[10px] text-emerald-400">PRONTO</span>
+                </button>
+              </div>
+
+              <!-- Animated Connector Bridge -->
+              <div class="flex justify-center py-1">
+                <svg class="w-24 h-7 text-emerald-500" viewBox="0 0 100 28" fill="none">
+                  <line x1="20" y1="0" x2="50" y2="26" stroke="currentColor" stroke-width="1.5" class="animate-dash"/>
+                  <line x1="50" y1="0" x2="50" y2="26" stroke="currentColor" stroke-width="1.5" class="animate-dash"/>
+                  <line x1="80" y1="0" x2="50" y2="26" stroke="currentColor" stroke-width="1.5" class="animate-dash"/>
+                </svg>
+              </div>
+
+              <!-- SynorCloud Summary Box -->
+              <div class="p-4 rounded-xl bg-gradient-to-br from-emerald-500/15 via-obsidian-900 to-obsidian-900 border border-emerald-400/50 shadow-emerald-subtle">
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <p data-i18n="diagram.resultTitle" class="font-display font-bold text-sm text-white">Resultado sobre tu operación</p>
+                    <p id="core-telemetry" class="font-mono text-[11px] text-emerald-300 mt-0.5">
+                      SynorCloud: Conectamos tus flujos de medios, sedes empresariales y agentes de IA sobre lo que ya tienes operando.
+                    </p>
+                  </div>
+                  <span data-i18n="diagram.resultTag" class="font-mono text-[10px] text-slate-400 hidden sm:inline shrink-0">SIN FRICCIÓN</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2.5 CINTILLO DE LOGROS Y SECTORES ALIADOS ==================== -->
+  <section aria-label="Impacto y respaldo sectorial" class="py-12 bg-obsidian-950 border-t border-white/[0.06]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <!-- Métricas de Impacto Operativo -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div class="p-5 rounded-2xl bg-obsidian-900/90 border border-white/[0.07] hover:border-emerald-500/35 transition-colors">
+          <p class="font-display font-extrabold text-2xl sm:text-3xl text-emerald-400">0%</p>
+          <p data-i18n="metrics.m1Title" class="text-sm font-semibold text-white mt-1">Interrupción operativa</p>
+          <p data-i18n="metrics.m1Desc" class="text-xs text-slate-400 mt-1">Nos conectamos a tus flujos sin detener la producción diaria.</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-obsidian-900/90 border border-white/[0.07] hover:border-emerald-500/35 transition-colors">
+          <p class="font-display font-extrabold text-2xl sm:text-3xl text-emerald-400">+3x</p>
+          <p data-i18n="metrics.m2Title" class="text-sm font-semibold text-white mt-1">Velocidad de entrega</p>
+          <p data-i18n="metrics.m2Desc" class="text-xs text-slate-400 mt-1">Menos tiempos muertos en recepción audiovisual y gestión.</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-obsidian-900/90 border border-white/[0.07] hover:border-emerald-500/35 transition-colors">
+          <p class="font-display font-extrabold text-2xl sm:text-3xl text-emerald-400">100%</p>
+          <p data-i18n="metrics.m3Title" class="text-sm font-semibold text-white mt-1">Compatibilidad previa</p>
+          <p data-i18n="metrics.m3Desc" class="text-xs text-slate-400 mt-1">Aprovechamos los equipos y sistemas que ya adquiriste.</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-obsidian-900/90 border border-white/[0.07] hover:border-emerald-500/35 transition-colors">
+          <p class="font-display font-extrabold text-2xl sm:text-3xl text-emerald-400">CO · LATAM</p>
+          <p data-i18n="metrics.m4Title" class="text-sm font-semibold text-white mt-1">Operación regional</p>
+          <p data-i18n="metrics.m4Desc" class="text-xs text-slate-400 mt-1">Soluciones adaptadas al ritmo de medios y empresas locales.</p>
+        </div>
+      </div>
+
+      <!-- Banda de Sectores y Ecosistemas Integrados -->
+      <div class="pt-6 border-t border-white/[0.06] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <p data-i18n="sectors.label" class="font-mono text-[11px] uppercase tracking-widest text-slate-400 shrink-0">
+          Sectores donde transformamos procesos:
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 w-full lg:w-auto flex-1 lg:max-w-4xl">
+          <div class="px-4 py-2.5 rounded-xl bg-obsidian-900/70 border border-white/[0.06] flex items-center gap-2.5 text-slate-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+            <span data-i18n="sectors.s1" class="text-xs sm:text-sm font-medium">Canales Regionales y Nacionales</span>
+          </div>
+          <div class="px-4 py-2.5 rounded-xl bg-obsidian-900/70 border border-white/[0.06] flex items-center gap-2.5 text-slate-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+            <span data-i18n="sectors.s2" class="text-xs sm:text-sm font-medium">Productoras Audiovisuales</span>
+          </div>
+          <div class="px-4 py-2.5 rounded-xl bg-obsidian-900/70 border border-white/[0.06] flex items-center gap-2.5 text-slate-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+            <span data-i18n="sectors.s3" class="text-xs sm:text-sm font-medium">Grupos Multisede y Marcas</span>
+          </div>
+          <div class="px-4 py-2.5 rounded-xl bg-obsidian-900/70 border border-white/[0.06] flex items-center gap-2.5 text-slate-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+            <span data-i18n="sectors.s4" class="text-xs sm:text-sm font-medium">Empresas Digitales en Colombia</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2.8 ASÍ ES COMO OPERAMOS (FLUJO EN 5 PASOS) ==================== -->
+  <section id="asi-operamos" class="py-20 lg:py-28 bg-obsidian-900 border-t border-white/[0.06] relative overflow-hidden">
+    <!-- Glow ambiental sutil -->
+    <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[260px] bg-emerald-500/[0.06] blur-[120px] rounded-full"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- Encabezado de sección -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+        <div class="max-w-3xl">
+          <span data-i18n="flow.eyebrow" class="font-mono text-xs font-medium tracking-widest text-emerald-400 uppercase">// Metodología de Integración</span>
+          <h2 data-i18n="flow.title" class="font-display font-bold text-3xl sm:text-4xl text-white mt-2.5 tracking-tight">
+            Así es como operamos: integramos sin frenar tu negocio
+          </h2>
+          <p data-i18n="flow.subtitle" class="text-slate-400 mt-3 text-base sm:text-lg">
+            Seguimos un proceso ordenado en 5 pasos para acoplar nuestras soluciones a tus herramientas actuales, garantizando continuidad operativa desde el primer día.
+          </p>
+        </div>
+
+        <button onclick="openDiagnosticModal('step1')" class="self-start lg:self-end px-5 py-3 rounded-xl bg-obsidian-800 hover:bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 hover:border-emerald-400 font-medium text-sm transition-all flex items-center gap-2 shrink-0 cursor-pointer">
+          <span data-i18n="flow.cta">Iniciar con el Paso 01</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Flujo Visual de 5 Pasos Conectados -->
+      <div class="relative">
+        <!-- Línea conectora horizontal en pantallas grandes -->
+        <div class="hidden xl:block absolute top-11 left-[9%] right-[9%] h-px bg-gradient-to-r from-emerald-500/20 via-emerald-400/60 to-emerald-500/20 z-0"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 relative z-10">
+          
+          <!-- Paso 1 -->
+          <div class="group rounded-2xl bg-obsidian-800/95 border border-white/10 hover:border-emerald-500/50 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="w-10 h-10 rounded-xl bg-obsidian-950 border border-emerald-500/45 text-emerald-400 font-mono font-bold text-sm flex items-center justify-center shadow-emerald-subtle group-hover:bg-emerald-500 group-hover:text-obsidian-950 transition-colors">
+                  01
+                </span>
+                <span data-i18n="flow.s1Tag" class="font-mono text-[10px] tracking-wider uppercase text-slate-400 px-2 py-0.5 rounded bg-obsidian-900 border border-white/[0.06]">
+                  Levantamiento
+                </span>
+              </div>
+              <h3 data-i18n="flow.s1Title" class="font-display font-bold text-lg text-white leading-snug">
+                Diagnóstico de lo que ya tienes
+              </h3>
+              <p data-i18n="flow.s1Desc" class="text-sm text-slate-300/90 leading-relaxed mt-2.5">
+                Revisamos tus sistemas, equipos y flujos actuales sin detener tu operación diaria para detectar qué conservar y dónde optimizar.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-white/[0.06] flex items-center justify-between text-[11px] font-mono text-emerald-400">
+              <span data-i18n="flow.s1Footer">SIN INTERRUPCIONES</span>
+              <span>→</span>
+            </div>
+          </div>
+
+          <!-- Paso 2 -->
+          <div class="group rounded-2xl bg-obsidian-800/95 border border-white/10 hover:border-emerald-500/50 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="w-10 h-10 rounded-xl bg-obsidian-950 border border-emerald-500/45 text-emerald-400 font-mono font-bold text-sm flex items-center justify-center shadow-emerald-subtle group-hover:bg-emerald-500 group-hover:text-obsidian-950 transition-colors">
+                  02
+                </span>
+                <span data-i18n="flow.s2Tag" class="font-mono text-[10px] tracking-wider uppercase text-slate-400 px-2 py-0.5 rounded bg-obsidian-900 border border-white/[0.06]">
+                  Conexión
+                </span>
+              </div>
+              <h3 data-i18n="flow.s2Title" class="font-display font-bold text-lg text-white leading-snug">
+                Diseño del puente de integración
+              </h3>
+              <p data-i18n="flow.s2Desc" class="text-sm text-slate-300/90 leading-relaxed mt-2.5">
+                Definimos exactamente cómo conectar tus herramientas existentes con nuestra capa de automatización para eliminar reprocesos.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-white/[0.06] flex items-center justify-between text-[11px] font-mono text-emerald-400">
+              <span data-i18n="flow.s2Footer">A TU MEDIDA</span>
+              <span>→</span>
+            </div>
+          </div>
+
+          <!-- Paso 3 -->
+          <div class="group rounded-2xl bg-obsidian-800/95 border border-white/10 hover:border-emerald-500/50 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="w-10 h-10 rounded-xl bg-obsidian-950 border border-emerald-500/45 text-emerald-400 font-mono font-bold text-sm flex items-center justify-center shadow-emerald-subtle group-hover:bg-emerald-500 group-hover:text-obsidian-950 transition-colors">
+                  03
+                </span>
+                <span data-i18n="flow.s3Tag" class="font-mono text-[10px] tracking-wider uppercase text-slate-400 px-2 py-0.5 rounded bg-obsidian-900 border border-white/[0.06]">
+                  Validación
+                </span>
+              </div>
+              <h3 data-i18n="flow.s3Title" class="font-display font-bold text-lg text-white leading-snug">
+                Implementación por etapas en paralelo
+              </h3>
+              <p data-i18n="flow.s3Desc" class="text-sm text-slate-300/90 leading-relaxed mt-2.5">
+                Activamos y probamos el flujo en un entorno seguro mientras tu equipo sigue operando con normalidad y cero riesgos.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-white/[0.06] flex items-center justify-between text-[11px] font-mono text-emerald-400">
+              <span data-i18n="flow.s3Footer">ENTORNO SEGURO</span>
+              <span>→</span>
+            </div>
+          </div>
+
+          <!-- Paso 4 -->
+          <div class="group rounded-2xl bg-obsidian-800/95 border border-white/10 hover:border-emerald-500/50 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="w-10 h-10 rounded-xl bg-obsidian-950 border border-emerald-500/45 text-emerald-400 font-mono font-bold text-sm flex items-center justify-center shadow-emerald-subtle group-hover:bg-emerald-500 group-hover:text-obsidian-950 transition-colors">
+                  04
+                </span>
+                <span data-i18n="flow.s4Tag" class="font-mono text-[10px] tracking-wider uppercase text-slate-400 px-2 py-0.5 rounded bg-obsidian-900 border border-white/[0.06]">
+                  Adopción
+                </span>
+              </div>
+              <h3 data-i18n="flow.s4Title" class="font-display font-bold text-lg text-white leading-snug">
+                Puesta en marcha y acompañamiento
+              </h3>
+              <p data-i18n="flow.s4Desc" class="text-sm text-slate-300/90 leading-relaxed mt-2.5">
+                Realizamos una transición fluida con capacitación práctica para tus áreas operativa, administrativa o de producción.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-white/[0.06] flex items-center justify-between text-[11px] font-mono text-emerald-400">
+              <span data-i18n="flow.s4Footer">SOPORTE CERCANO</span>
+              <span>→</span>
+            </div>
+          </div>
+
+          <!-- Paso 5 -->
+          <div class="group rounded-2xl bg-gradient-to-b from-emerald-950/30 to-obsidian-800/95 border border-emerald-500/40 hover:border-emerald-400 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-emerald-subtle">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="w-10 h-10 rounded-xl bg-emerald-500 text-obsidian-950 font-mono font-bold text-sm flex items-center justify-center shadow-emerald-subtle">
+                  05
+                </span>
+                <span data-i18n="flow.s5Tag" class="font-mono text-[10px] tracking-wider uppercase text-emerald-300 px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30">
+                  Evolución
+                </span>
+              </div>
+              <h3 data-i18n="flow.s5Title" class="font-display font-bold text-lg text-white leading-snug">
+                Medición y crecimiento continuo
+              </h3>
+              <p data-i18n="flow.s5Desc" class="text-sm text-slate-200/90 leading-relaxed mt-2.5">
+                Evaluamos los tiempos ahorrados y preparamos el terreno para escalar con nuevas automatizaciones o agentes de IA.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-emerald-500/20 flex items-center justify-between text-[11px] font-mono text-emerald-300">
+              <span data-i18n="flow.s5Footer">ESCALA CONTINUA</span>
+              <span>✓</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. ECOSISTEMA DE SOLUCIONES ==================== -->
+  <section id="ecosistema" class="py-20 lg:py-28 bg-obsidian-850 border-t border-white/[0.06]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="max-w-3xl mb-14">
+        <span data-i18n="eco.eyebrow" class="font-mono text-xs font-medium tracking-widest text-emerald-400 uppercase">// Soluciones a Necesidades Reales</span>
+        <h2 data-i18n="eco.title" class="font-display font-bold text-3xl sm:text-4xl text-white mt-2.5 tracking-tight">
+          Soluciones diseñadas para integrarse y potenciar lo que ya haces
+        </h2>
+        <p data-i18n="eco.subtitle" class="text-slate-400 mt-3 text-base sm:text-lg">
+          No vendemos paquetes rígidos que te obligan a cambiar tu forma de trabajar. Conectamos cada solución con las herramientas que tu equipo ya domina para resolver cuellos de botella concretos.
+        </p>
+      </div>
+
+      <!-- 3 Cards Grid -->
+      <div class="grid md:grid-cols-3 gap-7">
+        
+        <!-- Card 1: InTake Suite -->
+        <article class="rounded-2xl bg-obsidian-800 border border-white/10 hover:border-emerald-500/45 p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 font-mono text-xs text-emerald-300">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span data-i18n="eco.c1Badge">Televisión y Video</span>
+              </span>
+              <span class="font-mono text-xs text-slate-500">01</span>
+            </div>
+
+            <h3 class="font-display font-bold text-2xl text-white">InTake Suite</h3>
+            <p data-i18n="eco.c1Desc" class="text-slate-300 text-sm leading-relaxed mt-3">
+              Se integra a los flujos y equipos actuales del canal o productora para ordenar y automatizar la recepción de material interno y externo sin frenar la operación diaria.
+            </p>
+
+            <ul class="mt-6 space-y-3 text-sm text-slate-300 border-t border-white/[0.07] pt-5">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                <span data-i18n="eco.c1Bullet1">Conecta tus fuentes internas y envíos externos con las islas de edición y archivo que ya utilizas.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                <span data-i18n="eco.c1Bullet2">Valida y estandariza cada clip automáticamente para eliminar retrasos antes de salir al aire.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                <span data-i18n="eco.c1Bullet3">Mantiene trazabilidad completa de qué llegó, quién lo envió y en qué etapa del flujo está.</span>
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="openProductModal('intake')" class="mt-7 w-full py-3 px-4 rounded-xl bg-obsidian-900 hover:bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:border-emerald-400 font-medium text-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+            <span data-i18n="eco.seeIntegration">Ver cómo se integra</span>
+            <span>→</span>
+          </button>
+        </article>
+
+        <!-- Card 2: MediaHub -->
+        <article class="rounded-2xl bg-obsidian-800 border border-white/10 hover:border-emerald-500/45 p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 font-mono text-xs text-emerald-300">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span data-i18n="eco.c2Badge">Gestión Multitenant</span>
+              </span>
+              <span class="font-mono text-xs text-slate-500">02</span>
+            </div>
+
+            <h3 class="font-display font-bold text-2xl text-white">MediaHub</h3>
+            <p data-i18n="eco.c2Desc" class="text-slate-300 text-sm leading-relaxed mt-3">
+              Centraliza y conecta la operación de distintas sedes, marcas o empresas en un solo lugar, adaptándose a la estructura administrativa que ya maneja la organización.
+            </p>
+
+            <ul class="mt-6 space-y-3 text-sm text-slate-300 border-t border-white/[0.07] pt-5">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                <span data-i18n="eco.c2Bullet1">Respeta la independencia de cada empresa o sucursal mientras unifica la visibilidad global.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                <span data-i18n="eco.c2Bullet2">Optimiza el seguimiento operativo, administrativo y financiero sin duplicar registros manuales.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                <span data-i18n="eco.c2Bullet3">Consolida indicadores clave al instante para tomar decisiones sobre datos reales de tu negocio.</span>
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="openProductModal('mediahub')" class="mt-7 w-full py-3 px-4 rounded-xl bg-obsidian-900 hover:bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:border-emerald-400 font-medium text-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+            <span data-i18n="eco.seeIntegration">Ver cómo se integra</span>
+            <span>→</span>
+          </button>
+        </article>
+
+        <!-- Card 3: NEXUS SYNOR -->
+        <article class="rounded-2xl bg-gradient-to-b from-emerald-950/35 to-obsidian-800 border border-emerald-500/40 hover:border-emerald-400 p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-emerald-subtle">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 font-mono text-xs text-emerald-300">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span data-i18n="eco.c3Badge">Acceso Anticipado · Colombia</span>
+              </span>
+              <span class="font-mono text-xs text-emerald-400">03</span>
+            </div>
+
+            <h3 class="font-display font-bold text-2xl text-white">NEXUS SYNOR</h3>
+            <p data-i18n="eco.c3Desc" class="text-slate-300 text-sm leading-relaxed mt-3">
+              Oficinas virtuales con agentes de IA para crear, estructurar y escalar empresas digitales en Colombia, conectando las áreas operativa, administrativa y financiera.
+            </p>
+
+            <ul class="mt-6 space-y-3 text-sm text-slate-300 border-t border-white/[0.07] pt-5">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                <span data-i18n="eco.c3Bullet1">Agentes especializados que ejecutan y coordinan tareas operativas, administrativas y financieras.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                <span data-i18n="eco.c3Bullet2">Estructura tu empresa digital con flujos ordenados desde el primer día o potencia tu operación actual.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                <span data-i18n="eco.c3Bullet3">Diseñado para responder a las necesidades y dinámicas del tejido empresarial en Colombia.</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="#nexus-synor" class="mt-7 w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-emerald-subtle">
+            <span data-i18n="eco.c3Cta">Unirme a la lista anticipada</span>
+            <span>→</span>
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. NUESTRA FILOSOFÍA DE INTEGRACIÓN ==================== -->
+  <section id="como-funciona" class="py-20 lg:py-28 bg-obsidian-900 border-t border-white/[0.06] relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span data-i18n="phil.eyebrow" class="font-mono text-xs font-medium tracking-widest text-emerald-400 uppercase">// Filosofía SynorCloud</span>
+        <h2 data-i18n="phil.title" class="font-display font-bold text-3xl sm:text-4xl text-white mt-2.5 tracking-tight">
+          No te pedimos empezar desde cero. Nos integramos a lo que ya tienes.
+        </h2>
+        <p data-i18n="phil.subtitle" class="text-slate-400 mt-3 text-base sm:text-lg">
+          Nuestra filosofía es clara: entendemos tu necesidad, aprovechamos tus herramientas actuales y conectamos soluciones que eliminan cuellos de botella y hacen fluir tu operación.
+        </p>
+      </div>
+
+      <!-- 3 Connected Pillars -->
+      <div class="relative grid md:grid-cols-3 gap-8">
+        <!-- Línea conectora en desktop -->
+        <div class="hidden md:block absolute top-14 left-[16%] right-[16%] h-px bg-gradient-to-r from-emerald-500/20 via-emerald-400/60 to-emerald-500/20 z-0"></div>
+
+        <!-- Pillar 1 -->
+        <div class="relative z-10 rounded-2xl bg-obsidian-800/90 border border-white/10 p-7">
+          <div class="w-12 h-12 rounded-xl bg-obsidian-900 border border-emerald-500/40 flex items-center justify-center font-mono font-bold text-emerald-400 text-sm mb-6 shadow-emerald-subtle">
+            01
+          </div>
+          <span data-i18n="phil.p1Tag" class="font-mono text-xs text-emerald-400 uppercase tracking-wider">Pilar 01 // Diagnóstico Real</span>
+          <h3 data-i18n="phil.p1Title" class="font-display font-bold text-xl text-white mt-1">Partimos de tu realidad actual</h3>
+          <p data-i18n="phil.p1Desc" class="text-slate-300 text-sm leading-relaxed mt-3">
+            Analizamos cómo trabaja hoy tu equipo y qué herramientas ya usas, sin tirar a la basura tu inversión previa.
+          </p>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="relative z-10 rounded-2xl bg-obsidian-800/90 border border-white/10 p-7">
+          <div class="w-12 h-12 rounded-xl bg-obsidian-900 border border-emerald-500/40 flex items-center justify-center font-mono font-bold text-emerald-400 text-sm mb-6 shadow-emerald-subtle">
+            02
+          </div>
+          <span data-i18n="phil.p2Tag" class="font-mono text-xs text-emerald-400 uppercase tracking-wider">Pilar 02 // Conexión sin Fricción</span>
+          <h3 data-i18n="phil.p2Title" class="font-display font-bold text-xl text-white mt-1">Integramos y conectamos</h3>
+          <p data-i18n="phil.p2Desc" class="text-slate-300 text-sm leading-relaxed mt-3">
+            Unimos tus sistemas existentes con nuestras soluciones (InTake Suite, MediaHub o NEXUS SYNOR) para que la información y el trabajo fluyan sin fricciones.
+          </p>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="relative z-10 rounded-2xl bg-obsidian-800/90 border border-emerald-500/35 p-7">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-400/50 flex items-center justify-center font-mono font-bold text-emerald-300 text-sm mb-6 shadow-emerald-subtle">
+            03
+          </div>
+          <span data-i18n="phil.p3Tag" class="font-mono text-xs text-emerald-400 uppercase tracking-wider">Pilar 03 // Evolución Operativa</span>
+          <h3 data-i18n="phil.p3Title" class="font-display font-bold text-xl text-white mt-1">Transformamos y optimizamos</h3>
+          <p data-i18n="phil.p3Desc" class="text-slate-300 text-sm leading-relaxed mt-3">
+            Automatizamos tareas repetitivas y ordenamos cada etapa para que tu empresa opere con mayor velocidad, control y rentabilidad.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. CASOS DE USO (INTERACTIVE TABS) ==================== -->
+  <section id="casos-de-uso" class="py-20 lg:py-28 bg-obsidian-850 border-t border-white/[0.06]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <span data-i18n="cases.eyebrow" class="font-mono text-xs font-medium tracking-widest text-emerald-400 uppercase">// Soluciones Según Tu Necesidad</span>
+        <h2 data-i18n="cases.title" class="font-display font-bold text-3xl sm:text-4xl text-white mt-2.5 tracking-tight">
+          Adaptamos la solución a la operación que ya tienes en marcha
+        </h2>
+      </div>
+
+      <!-- Tab Buttons -->
+      <div role="tablist" class="flex flex-wrap gap-2.5 p-1.5 rounded-2xl bg-obsidian-900 border border-white/10 w-full sm:w-fit mb-8">
+        <button role="tab" aria-selected="true" onclick="switchUseCase('tv')" id="tab-tv" data-i18n="cases.tab1" class="usecase-tab px-4 py-2.5 rounded-xl text-sm font-medium transition-all bg-emerald-500 text-obsidian-950 font-semibold cursor-pointer">
+          Canales de TV y Productoras
+        </button>
+        <button role="tab" aria-selected="false" onclick="switchUseCase('grupos')" id="tab-grupos" data-i18n="cases.tab2" class="usecase-tab px-4 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-300 hover:text-white cursor-pointer">
+          Empresas con Varias Sedes o Marcas
+        </button>
+        <button role="tab" aria-selected="false" onclick="switchUseCase('colombia')" id="tab-colombia" data-i18n="cases.tab3" class="usecase-tab px-4 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-300 hover:text-white cursor-pointer">
+          Emprendedores y Pymes en Colombia
+        </button>
+      </div>
+
+      <!-- Tab Panels Container -->
+      <div class="rounded-2xl bg-obsidian-800 border border-white/10 p-6 sm:p-10">
+        
+        <!-- Panel 1: TV & Productoras -->
+        <div id="panel-tv" class="usecase-panel grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span data-i18n="cases.p1Badge" class="font-mono text-xs px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              INTEGRACIÓN CON INTAKE SUITE
+            </span>
+            <h3 data-i18n="cases.p1Title" class="font-display font-bold text-2xl sm:text-3xl text-white">
+              Ordena la recepción de videos sin cambiar tus islas de edición ni tu almacenamiento
+            </h3>
+            <p data-i18n-html="cases.p1Desc" class="text-slate-300 leading-relaxed">
+              <strong>InTake Suite</strong> se acopla a la infraestructura que ya tiene tu canal o productora. Automatiza la entrada de grabaciones internas y envíos externos, verifica su calidad y los entrega ordenados directamente en el flujo de trabajo que tu equipo ya conoce.
+            </p>
+            <div class="grid sm:grid-cols-2 gap-4 pt-2">
+              <div class="p-4 rounded-xl bg-obsidian-900 border border-white/[0.07]">
+                <p data-i18n="cases.p1Box1Label" class="font-mono text-xs text-emerald-400">INGESTA EXTERNA</p>
+                <p data-i18n="cases.p1Box1Text" class="text-sm text-slate-200 mt-1">Conecta envíos de corresponsales, agencias y clientes sin pasos manuales ni archivos extraviados.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-obsidian-900 border border-white/[0.07]">
+                <p data-i18n="cases.p1Box2Label" class="font-mono text-xs text-emerald-400">INGESTA INTERNA</p>
+                <p data-i18n="cases.p1Box2Text" class="text-sm text-slate-200 mt-1">Integra tus cabinas y estudios con tus servidores y salas de edición actuales.</p>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="rounded-xl bg-obsidian-900 border border-emerald-500/25 p-5 font-mono text-xs space-y-3">
+              <div class="flex justify-between text-slate-400 border-b border-white/10 pb-2">
+                <span data-i18n="cases.p1TermHeader">FLUJO_INTEGRADO_TV</span>
+                <span data-i18n="cases.p1TermStatus" class="text-emerald-400">● CONECTADO</span>
+              </div>
+              <div class="space-y-2 text-slate-300">
+                <p data-i18n-html="cases.p1TermLine1"><span class="text-emerald-400">[OK]</span> Material externo recibido sin frenar cabina</p>
+                <p data-i18n-html="cases.p1TermLine2"><span class="text-emerald-400">[OK]</span> Formato y audio ajustados automáticamente</p>
+                <p data-i18n-html="cases.p1TermLine3"><span class="text-emerald-400">[OK]</span> Sincronizado con almacenamiento existente</p>
+                <p data-i18n-html="cases.p1TermLine4"><span class="text-emerald-300">[→]</span> Disponible en sala de edición actual</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Empresas con Varias Sedes o Marcas -->
+        <div id="panel-grupos" class="usecase-panel hidden grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span data-i18n="cases.p2Badge" class="font-mono text-xs px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              INTEGRACIÓN CON MEDIAHUB
+            </span>
+            <h3 data-i18n="cases.p2Title" class="font-display font-bold text-2xl sm:text-3xl text-white">
+              Conecta tus sedes, marcas o empresas respetando la forma en que ya operas
+            </h3>
+            <p data-i18n-html="cases.p2Desc" class="text-slate-300 leading-relaxed">
+              En lugar de obligarte a reestructurar toda tu organización, <strong>MediaHub</strong> se adapta al organigrama y procesos que ya funcionan en cada empresa o sucursal, centralizando el control operativo y administrativo en un solo entorno.
+            </p>
+            <div class="grid sm:grid-cols-2 gap-4 pt-2">
+              <div class="p-4 rounded-xl bg-obsidian-900 border border-white/[0.07]">
+                <p data-i18n="cases.p2Box1Label" class="font-mono text-xs text-emerald-400">ESTRUCTURA RESPETADA</p>
+                <p data-i18n="cases.p2Box1Text" class="text-sm text-slate-200 mt-1">Cada empresa o sede conserva sus reglas, equipos y datos aislados de forma segura.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-obsidian-900 border border-white/[0.07]">
+                <p data-i18n="cases.p2Box2Label" class="font-mono text-xs text-emerald-400">OPERACIÓN OPTIMIZADA</p>
+                <p data-i18n="cases.p2Box2Text" class="text-sm text-slate-200 mt-1">Elimina reprocesos entre áreas y consolida reportes ejecutivos en tiempo real.</p>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="rounded-xl bg-obsidian-900 border border-emerald-500/25 p-5 font-mono text-xs space-y-3">
+              <div class="flex justify-between text-slate-400 border-b border-white/10 pb-2">
+                <span data-i18n="cases.p2TermHeader">OPERACIÓN_MULTITENANT</span>
+                <span data-i18n="cases.p2TermStatus" class="text-emerald-400">3 EMPRESAS</span>
+              </div>
+              <div class="space-y-2.5">
+                <div class="p-2.5 rounded bg-obsidian-800 border border-white/5 flex justify-between">
+                  <span data-i18n="cases.p2Unit1" class="text-white">Unidad 1 // Operación Central</span>
+                  <span data-i18n="cases.p2Status1" class="text-emerald-400">INTEGRADA</span>
+                </div>
+                <div class="p-2.5 rounded bg-obsidian-800 border border-white/5 flex justify-between">
+                  <span data-i18n="cases.p2Unit2" class="text-white">Unidad 2 // División Medios</span>
+                  <span data-i18n="cases.p2Status2" class="text-emerald-400">INTEGRADA</span>
+                </div>
+                <div class="p-2.5 rounded bg-obsidian-800 border border-white/5 flex justify-between">
+                  <span data-i18n="cases.p2Unit3" class="text-white">Unidad 3 // Sede Regional</span>
+                  <span data-i18n="cases.p2Status3" class="text-emerald-400">SINCRONIZADA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Emprendedores en Colombia -->
+        <div id="panel-colombia" class="usecase-panel hidden grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span data-i18n="cases.p3Badge" class="font-mono text-xs px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+              EVOLUCIÓN CON NEXUS SYNOR · COLOMBIA
+            </span>
+            <h3 data-i18n="cases.p3Title" class="font-display font-bold text-2xl sm:text-3xl text-white">
+              Estructura o escala tu empresa digital en Colombia con agentes de IA
+            </h3>
+            <p data-i18n-html="cases.p3Desc" class="text-slate-300 leading-relaxed">
+              Tanto si estás lanzando un nuevo negocio digital como si buscas optimizar una empresa en marcha, <strong>NEXUS SYNOR</strong> ofrece oficinas virtuales donde agentes de IA articulan la operación, la administración y las finanzas bajo tu dirección.
+            </p>
+            <div class="grid sm:grid-cols-3 gap-3 pt-2">
+              <div class="p-3.5 rounded-xl bg-obsidian-900 border border-emerald-500/20">
+                <p data-i18n="cases.p3Box1Label" class="font-mono text-[11px] text-emerald-400">ÁREA OPERATIVA</p>
+                <p data-i18n="cases.p3Box1Text" class="text-xs text-slate-300 mt-1">Coordina entregas, seguimiento y flujos de servicio sin cuellos de botella.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-obsidian-900 border border-emerald-500/20">
+                <p data-i18n="cases.p3Box2Label" class="font-mono text-[11px] text-emerald-400">ÁREA ADMINISTRATIVA</p>
+                <p data-i18n="cases.p3Box2Text" class="text-xs text-slate-300 mt-1">Ordena documentación, procesos internos y control de gestión.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-obsidian-900 border border-emerald-500/20">
+                <p data-i18n="cases.p3Box3Label" class="font-mono text-[11px] text-emerald-400">ÁREA FINANCIERA</p>
+                <p data-i18n="cases.p3Box3Text" class="text-xs text-slate-300 mt-1">Monitorea flujo de caja, facturación y metas del negocio.</p>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="rounded-xl bg-obsidian-900 border border-emerald-400/35 p-5 font-mono text-xs space-y-3">
+              <div class="flex justify-between text-slate-400 border-b border-white/10 pb-2">
+                <span data-i18n="cases.p3TermHeader">OFICINA_VIRTUAL // CO</span>
+                <span data-i18n="cases.p3TermStatus" class="text-emerald-400">AGENTES COORDINADOS</span>
+              </div>
+              <div class="space-y-2 text-slate-300">
+                <p data-i18n-html="cases.p3TermLine1"><span class="text-emerald-400">Operación:</span> Flujos diarios ejecutándose según prioridad.</p>
+                <p data-i18n-html="cases.p3TermLine2"><span class="text-emerald-400">Administración:</span> Registros y procesos al día sin reprocesos.</p>
+                <p data-i18n-html="cases.p3TermLine3"><span class="text-emerald-400">Finanzas:</span> Indicadores consolidados listos para decisión.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. SECCIÓN DESTACADA: NEXUS SYNOR EARLY ACCESS ==================== -->
+  <section id="nexus-synor" class="py-20 lg:py-28 bg-obsidian-900 border-t border-white/[0.06] relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="relative rounded-3xl border border-emerald-500/35 p-7 sm:p-12 lg:p-14 overflow-hidden shadow-emerald-glow"
+           style="background: radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.16), rgba(13, 19, 23, 0.96) 55%), #0D1317;">
+        
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
+          
+          <!-- Left Pitch -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 font-mono text-xs text-emerald-300">
+              <span data-i18n="nexus.badge">🇨🇴 EN DESARROLLO · ACCESO ANTICIPADO COLOMBIA</span>
+            </div>
+
+            <h2 data-i18n="nexus.title" class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight leading-tight">
+              Oficinas virtuales con agentes de IA para crear y escalar empresas en Colombia.
+            </h2>
+
+            <p data-i18n-html="nexus.desc" class="text-slate-300 text-base leading-relaxed">
+              <strong>NEXUS SYNOR</strong> lleva nuestra filosofía de optimización al siguiente nivel: un entorno virtual donde agentes de inteligencia artificial conectan y ejecutan las tareas clave de operación, administración y finanzas para que emprendedores y empresas en Colombia crezcan con estructura real.
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-4 pt-2">
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h4 data-i18n="nexus.feat1Title" class="font-semibold text-sm text-white">Áreas Conectadas</h4>
+                  <p data-i18n="nexus.feat1Desc" class="text-xs text-slate-400 mt-0.5">Operación, administración y finanzas trabajando alineadas sin silos.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h4 data-i18n="nexus.feat2Title" class="font-semibold text-sm text-white">Dirección Humana</h4>
+                  <p data-i18n="nexus.feat2Desc" class="text-xs text-slate-400 mt-0.5">Los agentes optimizan la ejecución mientras tú mantienes el criterio y control.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Early Access Form -->
+          <div class="lg:col-span-6">
+            <div class="rounded-2xl bg-obsidian-950/90 border border-white/10 p-6 sm:p-8 backdrop-blur-md">
+              <h3 data-i18n="nexus.formTitle" class="font-display font-bold text-xl text-white">Únete a la lista anticipada de NEXUS SYNOR</h3>
+              <p data-i18n="nexus.formSubtitle" class="text-xs sm:text-sm text-slate-400 mt-1 mb-6">
+                Regístrate para participar como empresa piloto en Colombia o conocer cómo podemos integrarlo a tu proyecto.
+              </p>
+
+              <form id="nexus-form" class="space-y-4">
+                <div>
+                  <label for="nx-name" data-i18n="nexus.labelName" class="block text-xs font-mono text-slate-300 uppercase mb-1.5">Tu nombre *</label>
+                  <input type="text" id="nx-name" required data-i18n-placeholder="nexus.phName" placeholder="Ej. Camila Restrepo"
+                         class="w-full px-4 py-3 rounded-xl bg-obsidian-800 border border-white/10 focus:border-emerald-400 focus:outline-none text-sm text-white placeholder-slate-500 transition-colors" />
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="nx-company" data-i18n="nexus.labelCompany" class="block text-xs font-mono text-slate-300 uppercase mb-1.5">Tu empresa o proyecto *</label>
+                    <input type="text" id="nx-company" required data-i18n-placeholder="nexus.phCompany" placeholder="Ej. Grupo Empresarial S.A.S."
+                           class="w-full px-4 py-3 rounded-xl bg-obsidian-800 border border-white/10 focus:border-emerald-400 focus:outline-none text-sm text-white placeholder-slate-500 transition-colors" />
+                  </div>
+                  <div>
+                    <label for="nx-email" data-i18n="nexus.labelEmail" class="block text-xs font-mono text-slate-300 uppercase mb-1.5">Correo electrónico *</label>
+                    <input type="email" id="nx-email" required data-i18n-placeholder="nexus.phEmail" placeholder="camila@empresa.com.co"
+                           class="w-full px-4 py-3 rounded-xl bg-obsidian-800 border border-white/10 focus:border-emerald-400 focus:outline-none text-sm text-white placeholder-slate-500 transition-colors" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="nx-profile" data-i18n="nexus.labelProfile" class="block text-xs font-mono text-slate-300 uppercase mb-1.5">¿Cómo te gustaría participar?</label>
+                  <select id="nx-profile" class="w-full px-4 py-3 rounded-xl bg-obsidian-800 border border-white/10 focus:border-emerald-400 focus:outline-none text-sm text-white transition-colors">
+                    <option value="piloto" data-i18n="nexus.opt1">Quiero ser empresa piloto en Colombia</option>
+                    <option value="emprendedor" data-i18n="nexus.opt2">Estoy creando una empresa digital desde cero</option>
+                    <option value="integracion" data-i18n="nexus.opt3">Busco integrar agentes de IA a mi operación actual</option>
+                    <option value="aliado" data-i18n="nexus.opt4">Soy aliado estratégico o inversionista</option>
+                  </select>
+                </div>
+
+                <button type="submit" data-i18n="nexus.submit" class="w-full py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-semibold text-sm transition-all shadow-emerald-subtle hover:shadow-emerald-glow cursor-pointer">
+                  Solicitar acceso anticipado
+                </button>
+              </form>
+
+              <div id="nexus-confirmation" class="hidden mt-4 p-4 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-sm text-emerald-200">
+                <p data-i18n="nexus.confirmTitle" class="font-semibold text-white">¡Solicitud registrada en NEXUS SYNOR!</p>
+                <p id="nexus-confirmation-text" class="text-xs mt-1"></p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. NOTICIAS DE TECNOLOGÍA Y NEWSLETTER ==================== -->
+  <section id="noticias" class="py-20 lg:py-28 bg-obsidian-850 border-t border-white/[0.06] relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Encabezado de Noticias -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+        <div class="max-w-3xl">
+          <span data-i18n="news.eyebrow" class="font-mono text-xs font-medium tracking-widest text-emerald-400 uppercase">// Actualidad & Tendencias Tech</span>
+          <h2 data-i18n="news.title" class="font-display font-bold text-3xl sm:text-4xl text-white mt-2.5 tracking-tight">
+            Noticias de tecnología, medios e inteligencia artificial
+          </h2>
+          <p data-i18n="news.subtitle" class="text-slate-400 mt-3 text-base sm:text-lg">
+            Análisis prácticos sobre automatización en televisión, modernización de empresas sin detener operaciones y el avance de los agentes de IA en Colombia.
+          </p>
+        </div>
+        <span data-i18n="news.badge" class="self-start lg:self-end font-mono text-xs px-3 py-1.5 rounded-full bg-obsidian-900 border border-emerald-500/30 text-emerald-300">
+          EDICIÓN NOVIEMBRE 2026
+        </span>
+      </div>
+
+      <!-- Grid de 3 Noticias en Tarjetas Rectangulares Horizontales -->
+      <div class="grid grid-cols-1 gap-6 mb-16">
+        
+        <!-- Noticia 1 -->
+        <article class="group rounded-2xl bg-obsidian-800 border border-white/10 hover:border-emerald-500/45 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 flex flex-col md:flex-row">
+          <!-- Imagen lateral horizontal -->
+          <div class="relative md:w-80 lg:w-96 shrink-0 h-52 md:h-auto overflow-hidden bg-obsidian-900">
+            <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=80"
+                 onerror="this.onerror=null;this.src='https://placehold.co/800x520/0D1317/10B981?text=InTake+Suite+%C2%B7+Broadcast';"
+                 alt="Sala de control y flujos híbridos en televisión"
+                 class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 opacity-90" />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-obsidian-800/80 via-obsidian-800/20 to-transparent"></div>
+            <span data-i18n="news.n1Cat" class="absolute top-4 left-4 font-mono text-[11px] px-2.5 py-1 rounded-lg bg-obsidian-950/85 text-emerald-300 border border-emerald-500/35 backdrop-blur-sm">
+              BROADCAST & TV
+            </span>
+          </div>
+
+          <!-- Contenido -->
+          <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-2.5 font-mono text-[11px] text-slate-400">
+                <span data-i18n="news.n1Date">22 NOV 2026</span>
+                <span class="text-emerald-500/50">•</span>
+                <span data-i18n="news.n1ReadTime">4 MIN DE LECTURA</span>
+              </div>
+              <h3 data-i18n="news.n1Title" class="font-display font-bold text-xl sm:text-2xl text-white group-hover:text-emerald-300 transition-colors leading-snug">
+                Flujos híbridos en televisión: cómo automatizar la ingesta sin cambiar tus islas de edición
+              </h3>
+              <p data-i18n="news.n1Summary" class="text-sm sm:text-base text-slate-300/90 leading-relaxed mt-3">
+                Los canales regionales y productoras están reduciendo hasta un 65% los tiempos de recepción de corresponsales conectando capas inteligentes sobre sus servidores actuales.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/[0.07] flex items-center justify-between">
+              <span class="font-mono text-[11px] text-emerald-400/80 uppercase">InTake Suite</span>
+              <button type="button" onclick="openNewsModal('n1')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer">
+                <span data-i18n="news.readMore">Leer nota</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Noticia 2 -->
+        <article class="group rounded-2xl bg-obsidian-800 border border-white/10 hover:border-emerald-500/45 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 flex flex-col md:flex-row">
+          <!-- Imagen lateral horizontal -->
+          <div class="relative md:w-80 lg:w-96 shrink-0 h-52 md:h-auto overflow-hidden bg-obsidian-900">
+            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80"
+                 onerror="this.onerror=null;this.src='https://placehold.co/800x520/0D1317/10B981?text=NEXUS+SYNOR+%C2%B7+IA';"
+                 alt="Oficinas virtuales con agentes de inteligencia artificial en Colombia"
+                 class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 opacity-90" />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-obsidian-800/80 via-obsidian-800/20 to-transparent"></div>
+            <span data-i18n="news.n2Cat" class="absolute top-4 left-4 font-mono text-[11px] px-2.5 py-1 rounded-lg bg-obsidian-950/85 text-emerald-300 border border-emerald-500/35 backdrop-blur-sm">
+              IA EMPRESARIAL · CO
+            </span>
+          </div>
+
+          <!-- Contenido -->
+          <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-2.5 font-mono text-[11px] text-slate-400">
+                <span data-i18n="news.n2Date">18 NOV 2026</span>
+                <span class="text-emerald-500/50">•</span>
+                <span data-i18n="news.n2ReadTime">5 MIN DE LECTURA</span>
+              </div>
+              <h3 data-i18n="news.n2Title" class="font-display font-bold text-xl sm:text-2xl text-white group-hover:text-emerald-300 transition-colors leading-snug">
+                De los chatbots aislados a oficinas virtuales con agentes coordinados en Colombia
+              </h3>
+              <p data-i18n="news.n2Summary" class="text-sm sm:text-base text-slate-300/90 leading-relaxed mt-3">
+                Las pymes y empresas digitales colombianas dan el salto hacia agentes especializados que articulan operación, administración y finanzas bajo supervisión humana.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/[0.07] flex items-center justify-between">
+              <span class="font-mono text-[11px] text-emerald-400/80 uppercase">NEXUS SYNOR</span>
+              <button type="button" onclick="openNewsModal('n2')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer">
+                <span data-i18n="news.readMore">Leer nota</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Noticia 3 -->
+        <article class="group rounded-2xl bg-obsidian-800 border border-white/10 hover:border-emerald-500/45 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 flex flex-col md:flex-row">
+          <!-- Imagen lateral horizontal -->
+          <div class="relative md:w-80 lg:w-96 shrink-0 h-52 md:h-auto overflow-hidden bg-obsidian-900">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80"
+                 onerror="this.onerror=null;this.src='https://placehold.co/800x520/0D1317/10B981?text=MediaHub+%C2%B7+Integraci%C3%B3n';"
+                 alt="Modernización por capas e integración de sistemas empresariales"
+                 class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 opacity-90" />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-obsidian-800/80 via-obsidian-800/20 to-transparent"></div>
+            <span data-i18n="news.n3Cat" class="absolute top-4 left-4 font-mono text-[11px] px-2.5 py-1 rounded-lg bg-obsidian-950/85 text-emerald-300 border border-emerald-500/35 backdrop-blur-sm">
+              INTEGRACIÓN
+            </span>
+          </div>
+
+          <!-- Contenido -->
+          <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-2.5 font-mono text-[11px] text-slate-400">
+                <span data-i18n="news.n3Date">12 NOV 2026</span>
+                <span class="text-emerald-500/50">•</span>
+                <span data-i18n="news.n3ReadTime">3 MIN DE LECTURA</span>
+              </div>
+              <h3 data-i18n="news.n3Title" class="font-display font-bold text-xl sm:text-2xl text-white group-hover:text-emerald-300 transition-colors leading-snug">
+                Por qué modernizar sistemas por capas supera a reemplazar todo el software desde cero
+              </h3>
+              <p data-i18n="news.n3Summary" class="text-sm sm:text-base text-slate-300/90 leading-relaxed mt-3">
+                Conectar las herramientas que tu equipo ya domina evita meses de parálisis operativa y protege la inversión tecnológica previa de grupos multisede.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/[0.07] flex items-center justify-between">
+              <span class="font-mono text-[11px] text-emerald-400/80 uppercase">MediaHub</span>
+              <button type="button" onclick="openNewsModal('n3')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer">
+                <span data-i18n="news.readMore">Leer nota</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Bloque de Suscripción al Newsletter -->
+      <div class="rounded-3xl bg-gradient-to-r from-obsidian-900 via-obsidian-800 to-emerald-950/30 border border-emerald-500/35 p-7 sm:p-10 lg:p-12 shadow-emerald-subtle">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          
+          <div class="lg:col-span-6 space-y-2.5">
+            <span data-i18n="nl.badge" class="inline-block font-mono text-[11px] px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 uppercase">
+              Boletín Quincenal · SynorCloud Insights
+            </span>
+            <h3 data-i18n="nl.title" class="font-display font-bold text-2xl sm:text-3xl text-white">
+              Recibe guías prácticas sobre automatización, medios e IA en tu correo
+            </h3>
+            <p data-i18n="nl.subtitle" class="text-sm text-slate-300/90 leading-relaxed">
+              Sin spam ni tecnicismos innecesarios. Casos reales de optimización operativa y novedades de NEXUS SYNOR directamente cada quince días.
+            </p>
+          </div>
+
+          <div class="lg:col-span-6">
+            <form id="newsletter-form" class="space-y-3">
+              <div class="flex flex-col sm:flex-row gap-3">
+                <input type="email" id="nl-email" required data-i18n-placeholder="nl.phEmail" placeholder="tu.correo@empresa.com"
+                       class="flex-1 px-4 py-3.5 rounded-xl bg-obsidian-950/90 border border-white/15 focus:border-emerald-400 focus:outline-none text-sm text-white placeholder-slate-500 transition-colors" />
+                <button type="submit" data-i18n="nl.submit" class="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-semibold text-sm transition-all shadow-emerald-subtle hover:shadow-emerald-glow whitespace-nowrap cursor-pointer">
+                  Suscribirme al boletín
+                </button>
+              </div>
+              <label class="flex items-start gap-2.5 text-xs text-slate-400 cursor-pointer select-none">
+                <input type="checkbox" id="nl-consent" required class="mt-0.5 rounded border-white/20 bg-obsidian-950 text-emerald-500 focus:ring-emerald-400" />
+                <span data-i18n-html="nl.consent">
+                  Autorizo el tratamiento de mi correo conforme a la <button type="button" onclick="openLegalModal('datos')" class="text-emerald-400 underline hover:text-emerald-300">Política de Datos (Ley 1581 de 2012)</button>.
+                </span>
+              </label>
+            </form>
+
+            <div id="newsletter-confirmation" class="hidden p-4 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-sm text-emerald-200">
+              <p data-i18n="nl.confirmTitle" class="font-semibold text-white">¡Suscripción confirmada!</p>
+              <p id="newsletter-confirmation-text" class="text-xs mt-1"></p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="relative z-10 bg-obsidian-950/95 border-t border-white/[0.06] py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-white/[0.06]">
+        
+        <!-- Columna 1: Marca e Identificación -->
+        <div class="lg:col-span-4 space-y-3">
+          <div>
+            <span class="font-display font-bold text-xl tracking-tight text-white">Synor<span class="text-emerald-400">Cloud</span></span>
+          </div>
+          <p data-i18n="footer.desc" class="text-sm text-slate-400 leading-relaxed max-w-sm">
+            Transformamos y optimizamos los procesos de tu empresa conectando soluciones a la medida con las herramientas que ya tienes en marcha.
+          </p>
+          <p data-i18n="footer.location" class="text-xs text-slate-500 font-mono pt-1">
+            Colombia 🇨🇴 · Integración Empresarial y de Medios
+          </p>
+        </div>
+
+        <!-- Columna 2: Soluciones -->
+        <div class="lg:col-span-2 space-y-3">
+          <h4 data-i18n="footer.colSolutions" class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">Soluciones</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><a href="#ecosistema" class="hover:text-emerald-400 transition-colors">InTake Suite</a></li>
+            <li><a href="#ecosistema" class="hover:text-emerald-400 transition-colors">MediaHub</a></li>
+            <li><a href="#nexus-synor" class="hover:text-emerald-400 transition-colors">NEXUS SYNOR</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna 3: Operación -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 data-i18n="footer.colOperation" class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">Operación</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><a href="#asi-operamos" data-i18n="footer.linkOperate" class="hover:text-emerald-400 transition-colors">Así es como operamos</a></li>
+            <li><a href="#como-funciona" data-i18n="footer.linkPhilosophy" class="hover:text-emerald-400 transition-colors">Nuestra Filosofía</a></li>
+            <li><a href="#casos-de-uso" data-i18n="footer.linkCases" class="hover:text-emerald-400 transition-colors">Casos de Uso</a></li>
+            <li><a href="#noticias" data-i18n="footer.linkNews" class="hover:text-emerald-400 transition-colors">Noticias y Newsletter</a></li>
+            <li>
+              <button onclick="openDiagnosticModal('evaluate')" data-i18n="footer.linkEvaluate" class="hover:text-emerald-400 transition-colors text-left cursor-pointer">
+                Evaluar mis procesos
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Columna 4: Legal y Normativa (Colombia) -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 data-i18n="footer.colLegal" class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">Legal y Normativa</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li>
+              <button type="button" onclick="openLegalModal('terminos')" data-i18n="footer.linkTerms" class="hover:text-emerald-400 transition-colors text-left cursor-pointer">
+                Términos y Condiciones
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="openLegalModal('datos')" data-i18n="footer.linkData" class="hover:text-emerald-400 transition-colors text-left cursor-pointer">
+                Política de Tratamiento de Datos (Ley 1581 de 2012)
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="openLegalModal('privacidad')" data-i18n="footer.linkPrivacy" class="hover:text-emerald-400 transition-colors text-left cursor-pointer">
+                Aviso de Privacidad y Cookies
+              </button>
+            </li>
+            <li>
+              <a href="https://www.sic.gov.co" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-emerald-400 transition-colors">
+                <span data-i18n="footer.linkSic">Canal de PQR y SIC (Colombia)</span>
+                <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p data-i18n="footer.rights">© 2026 SynorCloud. Todos los derechos reservados.</p>
+        <p data-i18n-html="footer.focus" class="font-mono text-[11px] text-slate-500">ENFOQUE: <span class="text-emerald-400">INTEGRACIÓN SIN EMPEZAR DESDE CERO</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL 1: CÓMO SE INTEGRA CADA SOLUCIÓN ==================== -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="relative w-full max-w-xl rounded-2xl bg-obsidian-800 border border-emerald-500/40 p-6 sm:p-8 shadow-2xl">
+      <button onclick="closeProductModal()" aria-label="Cerrar" class="absolute top-5 right-5 p-2 rounded-lg bg-obsidian-900 text-slate-400 hover:text-white border border-white/10 cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <span id="pm-badge" class="inline-block font-mono text-xs px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-3"></span>
+      <h3 id="pm-title" class="font-display font-bold text-2xl text-white"></h3>
+      <p id="pm-desc" class="text-sm text-slate-300 leading-relaxed mt-3"></p>
+
+      <div class="mt-6 pt-5 border-t border-white/10">
+        <p data-i18n="pm.sectionTitle" class="font-mono text-xs text-emerald-400 uppercase mb-3">Cómo Transforma y Optimiza Tu Operación Actual</p>
+        <ul id="pm-specs" class="space-y-2.5 text-sm text-slate-200"></ul>
+      </div>
+
+      <div class="mt-7 flex flex-col sm:flex-row gap-3">
+        <button id="pm-cta" data-i18n="pm.cta" class="flex-1 py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-semibold text-sm transition-all cursor-pointer">
+          Evaluar integración en mi empresa
+        </button>
+        <button onclick="closeProductModal()" data-i18n="modal.close" class="py-3 px-4 rounded-xl bg-obsidian-900 text-slate-300 border border-white/10 hover:border-white/25 text-sm cursor-pointer">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: EVALUAR MIS PROCESOS ==================== -->
+  <div id="diagnostic-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="relative w-full max-w-lg rounded-2xl bg-obsidian-800 border border-emerald-500/40 p-6 sm:p-8 shadow-2xl">
+      <button onclick="closeDiagnosticModal()" aria-label="Cerrar" class="absolute top-5 right-5 p-2 rounded-lg bg-obsidian-900 text-slate-400 hover:text-white border border-white/10 cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <span data-i18n="dm.eyebrow" class="font-mono text-xs text-emerald-400 uppercase">// Diagnóstico de Integración</span>
+      <h3 id="dm-title" class="font-display font-bold text-2xl text-white mt-1">Evaluar mis procesos</h3>
+      <p data-i18n="dm.subtitle" class="text-xs sm:text-sm text-slate-400 mt-1 mb-5">
+        Cuéntanos qué herramientas usas hoy y qué cuello de botella quieres resolver sin empezar desde cero.
+      </p>
+
+      <form id="diagnostic-form" class="space-y-4">
+        <div>
+          <label data-i18n="dm.labelName" class="block text-xs font-mono text-slate-300 uppercase mb-1">Tu nombre y rol *</label>
+          <input type="text" required data-i18n-placeholder="dm.phName" placeholder="Ej. Andrés Mejía - Director de Operaciones"
+                 class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-white/10 focus:border-emerald-400 focus:outline-none text-sm text-white" />
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label data-i18n="dm.labelCompany" class="block text-xs font-mono text-slate-300 uppercase mb-1">Empresa o canal *</label>
+            <input type="text" required data-i18n-placeholder="dm.phCompany" placeholder="Nombre de tu organización"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-white/10 focus:border-emerald-400 focus:outline-none text-sm text-white" />
+          </div>
+          <div>
+            <label data-i18n="dm.labelEmail" class="block text-xs font-mono text-slate-300 uppercase mb-1">Correo de contacto *</label>
+            <input type="email" required data-i18n-placeholder="dm.phEmail" placeholder="nombre@empresa.com"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-white/10 focus:border-emerald-400 focus:outline-none text-sm text-white" />
+          </div>
+        </div>
+        <div>
+          <label data-i18n="dm.labelArea" class="block text-xs font-mono text-slate-300 uppercase mb-1">¿Qué área quieres optimizar?</label>
+          <select id="dm-solution" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-white/10 focus:border-emerald-400 focus:outline-none text-sm text-white">
+            <option value="InTake Suite" data-i18n="dm.opt1">InTake Suite (Integrar y automatizar ingestas de TV)</option>
+            <option value="MediaHub" data-i18n="dm.opt2">MediaHub (Conectar y centralizar sedes o empresas)</option>
+            <option value="NEXUS SYNOR" data-i18n="dm.opt3">NEXUS SYNOR (Oficinas virtuales con agentes de IA en Colombia)</option>
+            <option value="Integración a medida" data-i18n="dm.opt4">Integración a medida sobre mis herramientas actuales</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="dm.labelDetails" class="block text-xs font-mono text-slate-300 uppercase mb-1">¿Con qué herramientas trabajas hoy y qué deseas mejorar?</label>
+          <textarea rows="3" data-i18n-placeholder="dm.phDetails" placeholder="Ej. Ya tenemos almacenamiento y edición en el canal, pero la recepción de material externo sigue siendo manual..."
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-white/10 focus:border-emerald-400 focus:outline-none text-sm text-white"></textarea>
+        </div>
+        <button type="submit" data-i18n="dm.submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-semibold text-sm transition-all cursor-pointer">
+          Solicitar evaluación de procesos
+        </button>
+      </form>
+
+      <div id="diagnostic-confirmation" class="hidden mt-4 p-4 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-sm text-emerald-200">
+        <p data-i18n="dm.confirmTitle" class="font-semibold text-white">¡Recibimos los datos de tu operación!</p>
+        <p data-i18n="dm.confirmText" class="text-xs mt-1">Un especialista de SynorCloud revisará tu caso para proponerte cómo integrar y optimizar tus procesos actuales sin empezar desde cero.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: DOCUMENTOS LEGALES (COLOMBIA) ==================== -->
+  <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl max-h-[85vh] flex flex-col rounded-2xl bg-obsidian-800 border border-emerald-500/40 shadow-2xl overflow-hidden">
+      <!-- Header fijo del modal legal -->
+      <div class="flex items-start justify-between gap-4 p-6 border-b border-white/10 bg-obsidian-850">
+        <div>
+          <span id="lm-badge" class="inline-block font-mono text-[11px] px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-1.5"></span>
+          <h3 id="lm-title" class="font-display font-bold text-xl sm:text-2xl text-white"></h3>
+          <p id="lm-updated" class="font-mono text-[11px] text-slate-400 mt-1"></p>
+        </div>
+        <button type="button" onclick="closeLegalModal()" aria-label="Cerrar documento legal" class="p-2 rounded-lg bg-obsidian-900 text-slate-400 hover:text-white border border-white/10 cursor-pointer shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Contenido desplazable -->
+      <div id="lm-body" class="p-6 overflow-y-auto space-y-5 text-sm text-slate-300 leading-relaxed"></div>
+
+      <!-- Footer fijo del modal legal -->
+      <div class="p-4 sm:px-6 border-t border-white/10 bg-obsidian-850 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <span data-i18n="lm.footerNote" class="font-mono text-[11px] text-slate-400">República de Colombia · Normativa Vigente</span>
+        <button type="button" onclick="closeLegalModal()" data-i18n="lm.closeBtn" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-semibold text-sm transition-all cursor-pointer">
+          Entendido y cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: LECTURA DE NOTICIA ==================== -->
+  <div id="news-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl max-h-[85vh] flex flex-col rounded-2xl bg-obsidian-800 border border-emerald-500/40 shadow-2xl overflow-hidden">
+      <div class="flex items-start justify-between gap-4 p-6 border-b border-white/10 bg-obsidian-850">
+        <div>
+          <div class="flex items-center gap-2.5 mb-2">
+            <span id="nm-cat" class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"></span>
+            <span id="nm-date" class="font-mono text-[11px] text-slate-400"></span>
+          </div>
+          <h3 id="nm-title" class="font-display font-bold text-xl sm:text-2xl text-white leading-snug"></h3>
+        </div>
+        <button type="button" onclick="closeNewsModal()" aria-label="Cerrar artículo" class="p-2 rounded-lg bg-obsidian-900 text-slate-400 hover:text-white border border-white/10 cursor-pointer shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="nm-body" class="p-6 overflow-y-auto space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed"></div>
+
+      <div class="p-4 sm:px-6 border-t border-white/10 bg-obsidian-850 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <button type="button" onclick="closeNewsModal(); openDiagnosticModal('evaluate');" data-i18n="nm.cta" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-semibold text-sm transition-all cursor-pointer">
+          Aplicar esto en mi empresa
+        </button>
+        <button type="button" onclick="closeNewsModal()" data-i18n="modal.close" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-obsidian-900 text-slate-300 border border-white/10 hover:border-white/25 text-sm cursor-pointer">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BOTÓN FLOTANTE DE WHATSAPP ==================== -->
+  <div class="fixed bottom-6 right-6 z-50 group flex items-center gap-3">
+    <!-- Tooltip discreto al pasar el cursor -->
+    <span data-i18n="whatsapp.tooltip" class="pointer-events-none opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 px-3 py-1.5 rounded-xl bg-obsidian-800/95 text-slate-100 text-xs font-medium border border-emerald-500/35 shadow-lg whitespace-nowrap backdrop-blur-md">
+      Hablar por WhatsApp
+    </span>
+
+    <a id="whatsapp-link"
+       href="https://wa.me/573165778674?text=Hola%20SynorCloud,%20me%20gustar%C3%ADa%20conocer%20c%C3%B3mo%20integrar%20y%20optimizar%20los%20procesos%20de%20mi%20empresa."
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Hablar por WhatsApp con SynorCloud"
+       class="relative w-14 h-14 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-obsidian-950 border border-emerald-300/50 shadow-emerald-glow flex items-center justify-center transition-transform duration-200 hover:scale-105 active:scale-95">
+      <!-- Anillo de pulso sutil -->
+      <span class="pulse-ring pointer-events-none absolute inset-0 rounded-full border-2 border-emerald-400"></span>
+      <!-- Icono oficial de WhatsApp limpio -->
+      <svg class="w-7 h-7 fill-current relative z-10" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.93 9.93 0 0 0 4.843 1.258h.004c5.515 0 9.968-4.453 9.968-9.969A9.91 9.91 0 0 0 19.08 4.91 9.903 9.903 0 0 0 12.031 2zm5.816 14.262c-.246.693-1.433 1.326-1.988 1.409-.508.076-1.15.108-1.856-.116-.429-.136-.979-.318-1.685-.623-2.965-1.281-4.901-4.266-5.049-4.463-.148-.197-1.206-1.604-1.206-3.06 0-1.456.763-2.172 1.033-2.468.271-.296.591-.37.788-.37.197 0 .394.002.566.01.182.009.426-.069.666.508.246.592.837 2.047.911 2.195.074.148.123.32.025.517-.099.197-.148.32-.296.493-.148.173-.311.386-.444.518-.148.148-.302.309-.13.605.173.296.767 1.265 1.647 2.049 1.132 1.009 2.086 1.322 2.382 1.47.296.148.468.123.641-.074.173-.197.739-.862.936-1.158.197-.296.394-.247.665-.148.271.099 1.724.813 2.02.961.296.148.493.222.567.345.074.123.074.714-.172 1.407z"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- ==================== SCRIPTS INTERACTIVOS Y BILINGÜES ==================== -->
+  <script>
+    let currentLang = 'es';
+    let currentNodeKey = 'all';
+
+    const i18n = {
+      es: {
+        pageTitle: 'SynorCloud | Soluciones de Software, Gestión Empresarial y Asistentes de IA',
+        'preloader.status': 'Conectando ecosistema...',
+        'nav.tagline': 'Integración y Optimización',
+        'nav.howWeOperate': 'Así operamos',
+        'nav.solutions': 'Soluciones',
+        'nav.philosophy': 'Nuestra Filosofía',
+        'nav.useCases': 'Para Quién Es',
+        'nav.news': 'Noticias',
+        'nav.nexusMobile': 'NEXUS SYNOR (Lista Anticipada)',
+        'nav.cta': 'Hablar con un asesor',
+        'hero.badge': 'Integración · Transformación · Optimización de Procesos',
+        'hero.title': 'Transformamos y optimizamos los procesos de tu empresa <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-emerald-400 to-teal-300">sin empezar desde cero.</span>',
+        'hero.subtitle': 'Creamos soluciones a la medida de tus necesidades reales e integramos nuestras herramientas con lo que tu organización ya tiene funcionando: desde la recepción de video en televisión y la gestión de múltiples sedes, hasta oficinas virtuales con agentes de IA en Colombia.',
+        'hero.ctaPrimary': 'Evaluar mis procesos',
+        'hero.ctaSecondary': 'Conocer nuestra filosofía',
+        'hero.pillar1Label': 'Sin Reemplazos',
+        'hero.pillar1Text': 'Aprovecha lo que ya tienes',
+        'hero.pillar2Label': 'A Tu Medida',
+        'hero.pillar2Text': 'Resuelve tu necesidad real',
+        'hero.pillar3Label': 'Mayor Fluidez',
+        'hero.pillar3Text': 'Optimiza lo que ya opera',
+        'diagram.header': 'CONEXIÓN CON TU OPERACIÓN',
+        'diagram.badge': 'INTEGRACIÓN REAL',
+        'diagram.baseLabel': 'Tu base actual: Sistemas, equipos y flujos en marcha',
+        'diagram.baseStatus': 'SE CONSERVA',
+        'diagram.node1Tag': 'TV Y VIDEO',
+        'diagram.node1Desc': 'Se conecta a tus equipos actuales para ordenar ingestas',
+        'diagram.node2Tag': 'GESTIÓN CENTRAL',
+        'diagram.node2Desc': 'Une tus sedes o marcas adaptándose a tu estructura',
+        'diagram.node3Tag': 'IA · COLOMBIA',
+        'diagram.node3Desc': 'Oficinas virtuales con agentes de IA para escalar',
+        'diagram.node3Status': 'PRONTO',
+        'diagram.resultTitle': 'Resultado sobre tu operación',
+        'diagram.resultTag': 'SIN FRICCIÓN',
+        'metrics.m1Title': 'Interrupción operativa',
+        'metrics.m1Desc': 'Nos conectamos a tus flujos sin detener la producción diaria.',
+        'metrics.m2Title': 'Velocidad de entrega',
+        'metrics.m2Desc': 'Menos tiempos muertos en recepción audiovisual y gestión.',
+        'metrics.m3Title': 'Compatibilidad previa',
+        'metrics.m3Desc': 'Aprovechamos los equipos y sistemas que ya adquiriste.',
+        'metrics.m4Title': 'Operación regional',
+        'metrics.m4Desc': 'Soluciones adaptadas al ritmo de medios y empresas locales.',
+        'sectors.label': 'Sectores donde transformamos procesos:',
+        'sectors.s1': 'Canales Regionales y Nacionales',
+        'sectors.s2': 'Productoras Audiovisuales',
+        'sectors.s3': 'Grupos Multisede y Marcas',
+        'sectors.s4': 'Empresas Digitales en Colombia',
+        'flow.eyebrow': '// Metodología de Integración',
+        'flow.title': 'Así es como operamos: integramos sin frenar tu negocio',
+        'flow.subtitle': 'Seguimos un proceso ordenado en 5 pasos para acoplar nuestras soluciones a tus herramientas actuales, garantizando continuidad operativa desde el primer día.',
+        'flow.cta': 'Iniciar con el Paso 01',
+        'flow.s1Tag': 'Levantamiento',
+        'flow.s1Title': 'Diagnóstico de lo que ya tienes',
+        'flow.s1Desc': 'Revisamos tus sistemas, equipos y flujos actuales sin detener tu operación diaria para detectar qué conservar y dónde optimizar.',
+        'flow.s1Footer': 'SIN INTERRUPCIONES',
+        'flow.s2Tag': 'Conexión',
+        'flow.s2Title': 'Diseño del puente de integración',
+        'flow.s2Desc': 'Definimos exactamente cómo conectar tus herramientas existentes con nuestra capa de automatización para eliminar reprocesos.',
+        'flow.s2Footer': 'A TU MEDIDA',
+        'flow.s3Tag': 'Validación',
+        'flow.s3Title': 'Implementación por etapas en paralelo',
+        'flow.s3Desc': 'Activamos y probamos el flujo en un entorno seguro mientras tu equipo sigue operando con normalidad y cero riesgos.',
+        'flow.s3Footer': 'ENTORNO SEGURO',
+        'flow.s4Tag': 'Adopción',
+        'flow.s4Title': 'Puesta en marcha y acompañamiento',
+        'flow.s4Desc': 'Realizamos una transición fluida con capacitación práctica para tus áreas operativa, administrativa o de producción.',
+        'flow.s4Footer': 'SOPORTE CERCANO',
+        'flow.s5Tag': 'Evolución',
+        'flow.s5Title': 'Medición y crecimiento continuo',
+        'flow.s5Desc': 'Evaluamos los tiempos ahorrados y preparamos el terreno para escalar con nuevas automatizaciones o agentes de IA.',
+        'flow.s5Footer': 'ESCALA CONTINUA',
+        'eco.eyebrow': '// Soluciones a Necesidades Reales',
+        'eco.title': 'Soluciones diseñadas para integrarse y potenciar lo que ya haces',
+        'eco.subtitle': 'No vendemos paquetes rígidos que te obligan a cambiar tu forma de trabajar. Conectamos cada solución con las herramientas que tu equipo ya domina para resolver cuellos de botella concretos.',
+        'eco.c1Badge': 'Televisión y Video',
+        'eco.c1Desc': 'Se integra a los flujos y equipos actuales del canal o productora para ordenar y automatizar la recepción de material interno y externo sin frenar la operación diaria.',
+        'eco.c1Bullet1': 'Conecta tus fuentes internas y envíos externos con las islas de edición y archivo que ya utilizas.',
+        'eco.c1Bullet2': 'Valida y estandariza cada clip automáticamente para eliminar retrasos antes de salir al aire.',
+        'eco.c1Bullet3': 'Mantiene trazabilidad completa de qué llegó, quién lo envió y en qué etapa del flujo está.',
+        'eco.c2Badge': 'Gestión Multitenant',
+        'eco.c2Desc': 'Centraliza y conecta la operación de distintas sedes, marcas o empresas en un solo lugar, adaptándose a la estructura administrativa que ya maneja la organización.',
+        'eco.c2Bullet1': 'Respeta la independencia de cada empresa o sucursal mientras unifica la visibilidad global.',
+        'eco.c2Bullet2': 'Optimiza el seguimiento operativo, administrativo y financiero sin duplicar registros manuales.',
+        'eco.c2Bullet3': 'Consolida indicadores clave al instante para tomar decisiones sobre datos reales de tu negocio.',
+        'eco.c3Badge': 'Acceso Anticipado · Colombia',
+        'eco.c3Desc': 'Oficinas virtuales con agentes de IA para crear, estructurar y escalar empresas digitales en Colombia, conectando las áreas operativa, administrativa y financiera.',
+        'eco.c3Bullet1': 'Agentes especializados que ejecutan y coordinan tareas operativas, administrativas y financieras.',
+        'eco.c3Bullet2': 'Estructura tu empresa digital con flujos ordenados desde el primer día o potencia tu operación actual.',
+        'eco.c3Bullet3': 'Diseñado para responder a las necesidades y dinámicas del tejido empresarial en Colombia.',
+        'eco.seeIntegration': 'Ver cómo se integra',
+        'eco.c3Cta': 'Unirme a la lista anticipada',
+        'phil.eyebrow': '// Filosofía SynorCloud',
+        'phil.title': 'No te pedimos empezar desde cero. Nos integramos a lo que ya tienes.',
+        'phil.subtitle': 'Nuestra filosofía es clara: entendemos tu necesidad, aprovechamos tus herramientas actuales y conectamos soluciones que eliminan cuellos de botella y hacen fluir tu operación.',
+        'phil.p1Tag': 'Pilar 01 // Diagnóstico Real',
+        'phil.p1Title': 'Partimos de tu realidad actual',
+        'phil.p1Desc': 'Analizamos cómo trabaja hoy tu equipo y qué herramientas ya usas, sin tirar a la basura tu inversión previa.',
+        'phil.p2Tag': 'Pilar 02 // Conexión sin Fricción',
+        'phil.p2Title': 'Integramos y conectamos',
+        'phil.p2Desc': 'Unimos tus sistemas existentes con nuestras soluciones (InTake Suite, MediaHub o NEXUS SYNOR) para que la información y el trabajo fluyan sin fricciones.',
+        'phil.p3Tag': 'Pilar 03 // Evolución Operativa',
+        'phil.p3Title': 'Transformamos y optimizamos',
+        'phil.p3Desc': 'Automatizamos tareas repetitivas y ordenamos cada etapa para que tu empresa opere con mayor velocidad, control y rentabilidad.',
+        'cases.eyebrow': '// Soluciones Según Tu Necesidad',
+        'cases.title': 'Adaptamos la solución a la operación que ya tienes en marcha',
+        'cases.tab1': 'Canales de TV y Productoras',
+        'cases.tab2': 'Empresas con Varias Sedes o Marcas',
+        'cases.tab3': 'Emprendedores y Pymes en Colombia',
+        'cases.p1Badge': 'INTEGRACIÓN CON INTAKE SUITE',
+        'cases.p1Title': 'Ordena la recepción de videos sin cambiar tus islas de edición ni tu almacenamiento',
+        'cases.p1Desc': '<strong>InTake Suite</strong> se acopla a la infraestructura que ya tiene tu canal o productora. Automatiza la entrada de grabaciones internas y envíos externos, verifica su calidad y los entrega ordenados directamente en el flujo de trabajo que tu equipo ya conoce.',
+        'cases.p1Box1Label': 'INGESTA EXTERNA',
+        'cases.p1Box1Text': 'Conecta envíos de corresponsales, agencias y clientes sin pasos manuales ni archivos extraviados.',
+        'cases.p1Box2Label': 'INGESTA INTERNA',
+        'cases.p1Box2Text': 'Integra tus cabinas y estudios con tus servidores y salas de edición actuales.',
+        'cases.p1TermHeader': 'FLUJO_INTEGRADO_TV',
+        'cases.p1TermStatus': '● CONECTADO',
+        'cases.p1TermLine1': '<span class="text-emerald-400">[OK]</span> Material externo recibido sin frenar cabina',
+        'cases.p1TermLine2': '<span class="text-emerald-400">[OK]</span> Formato y audio ajustados automáticamente',
+        'cases.p1TermLine3': '<span class="text-emerald-400">[OK]</span> Sincronizado con almacenamiento existente',
+        'cases.p1TermLine4': '<span class="text-emerald-300">[→]</span> Disponible en sala de edición actual',
+        'cases.p2Badge': 'INTEGRACIÓN CON MEDIAHUB',
+        'cases.p2Title': 'Conecta tus sedes, marcas o empresas respetando la forma en que ya operas',
+        'cases.p2Desc': 'En lugar de obligarte a reestructurar toda tu organización, <strong>MediaHub</strong> se adapta al organigrama y procesos que ya funcionan en cada empresa o sucursal, centralizando el control operativo y administrativo en un solo entorno.',
+        'cases.p2Box1Label': 'ESTRUCTURA RESPETADA',
+        'cases.p2Box1Text': 'Cada empresa o sede conserva sus reglas, equipos y datos aislados de forma segura.',
+        'cases.p2Box2Label': 'OPERACIÓN OPTIMIZADA',
+        'cases.p2Box2Text': 'Elimina reprocesos entre áreas y consolida reportes ejecutivos en tiempo real.',
+        'cases.p2TermHeader': 'OPERACIÓN_MULTITENANT',
+        'cases.p2TermStatus': '3 EMPRESAS',
+        'cases.p2Unit1': 'Unidad 1 // Operación Central',
+        'cases.p2Status1': 'INTEGRADA',
+        'cases.p2Unit2': 'Unidad 2 // División Medios',
+        'cases.p2Status2': 'INTEGRADA',
+        'cases.p2Unit3': 'Unidad 3 // Sede Regional',
+        'cases.p2Status3': 'SINCRONIZADA',
+        'cases.p3Badge': 'EVOLUCIÓN CON NEXUS SYNOR · COLOMBIA',
+        'cases.p3Title': 'Estructura o escala tu empresa digital en Colombia con agentes de IA',
+        'cases.p3Desc': 'Tanto si estás lanzando un nuevo negocio digital como si buscas optimizar una empresa en marcha, <strong>NEXUS SYNOR</strong> ofrece oficinas virtuales donde agentes de IA articulan la operación, la administración y las finanzas bajo tu dirección.',
+        'cases.p3Box1Label': 'ÁREA OPERATIVA',
+        'cases.p3Box1Text': 'Coordina entregas, seguimiento y flujos de servicio sin cuellos de botella.',
+        'cases.p3Box2Label': 'ÁREA ADMINISTRATIVA',
+        'cases.p3Box2Text': 'Ordena documentación, procesos internos y control de gestión.',
+        'cases.p3Box3Label': 'ÁREA FINANCIERA',
+        'cases.p3Box3Text': 'Monitorea flujo de caja, facturación y metas del negocio.',
+        'cases.p3TermHeader': 'OFICINA_VIRTUAL // CO',
+        'cases.p3TermStatus': 'AGENTES COORDINADOS',
+        'cases.p3TermLine1': '<span class="text-emerald-400">Operación:</span> Flujos diarios ejecutándose según prioridad.',
+        'cases.p3TermLine2': '<span class="text-emerald-400">Administración:</span> Registros y procesos al día sin reprocesos.',
+        'cases.p3TermLine3': '<span class="text-emerald-400">Finanzas:</span> Indicadores consolidados listos para decisión.',
+        'nexus.badge': '🇨🇴 EN DESARROLLO · ACCESO ANTICIPADO COLOMBIA',
+        'nexus.title': 'Oficinas virtuales con agentes de IA para crear y escalar empresas en Colombia.',
+        'nexus.desc': '<strong>NEXUS SYNOR</strong> lleva nuestra filosofía de optimización al siguiente nivel: un entorno virtual donde agentes de inteligencia artificial conectan y ejecutan las tareas clave de operación, administración y finanzas para que emprendedores y empresas en Colombia crezcan con estructura real.',
+        'nexus.feat1Title': 'Áreas Conectadas',
+        'nexus.feat1Desc': 'Operación, administración y finanzas trabajando alineadas sin silos.',
+        'nexus.feat2Title': 'Dirección Humana',
+        'nexus.feat2Desc': 'Los agentes optimizan la ejecución mientras tú mantienes el criterio y control.',
+        'nexus.formTitle': 'Únete a la lista anticipada de NEXUS SYNOR',
+        'nexus.formSubtitle': 'Regístrate para participar como empresa piloto en Colombia o conocer cómo podemos integrarlo a tu proyecto.',
+        'nexus.labelName': 'Tu nombre *',
+        'nexus.phName': 'Ej. Camila Restrepo',
+        'nexus.labelCompany': 'Tu empresa o proyecto *',
+        'nexus.phCompany': 'Ej. Grupo Empresarial S.A.S.',
+        'nexus.labelEmail': 'Correo electrónico *',
+        'nexus.phEmail': 'camila@empresa.com.co',
+        'nexus.labelProfile': '¿Cómo te gustaría participar?',
+        'nexus.opt1': 'Quiero ser empresa piloto en Colombia',
+        'nexus.opt2': 'Estoy creando una empresa digital desde cero',
+        'nexus.opt3': 'Busco integrar agentes de IA a mi operación actual',
+        'nexus.opt4': 'Soy aliado estratégico o inversionista',
+        'nexus.submit': 'Solicitar acceso anticipado',
+        'nexus.confirmTitle': '¡Solicitud registrada en NEXUS SYNOR!',
+        'news.eyebrow': '// Actualidad & Tendencias Tech',
+        'news.title': 'Noticias de tecnología, medios e inteligencia artificial',
+        'news.subtitle': 'Análisis prácticos sobre automatización en televisión, modernización de empresas sin detener operaciones y el avance de los agentes de IA en Colombia.',
+        'news.badge': 'EDICIÓN NOVIEMBRE 2026',
+        'news.n1Cat': 'BROADCAST & TV',
+        'news.n1Date': '22 NOV 2026',
+        'news.n1Title': 'Flujos híbridos en televisión: cómo automatizar la ingesta sin cambiar tus islas de edición',
+        'news.n1Summary': 'Los canales regionales y productoras están reduciendo hasta un 65% los tiempos de recepción de corresponsales conectando capas inteligentes sobre sus servidores actuales.',
+        'news.n1ReadTime': '4 MIN DE LECTURA',
+        'news.n2Cat': 'IA EMPRESARIAL · CO',
+        'news.n2Date': '18 NOV 2026',
+        'news.n2Title': 'De los chatbots aislados a oficinas virtuales con agentes coordinados en Colombia',
+        'news.n2Summary': 'Las pymes y empresas digitales colombianas dan el salto hacia agentes especializados que articulan operación, administración y finanzas bajo supervisión humana.',
+        'news.n2ReadTime': '5 MIN DE LECTURA',
+        'news.n3Cat': 'INTEGRACIÓN',
+        'news.n3Date': '12 NOV 2026',
+        'news.n3Title': 'Por qué modernizar sistemas por capas supera a reemplazar todo el software desde cero',
+        'news.n3Summary': 'Conectar las herramientas que tu equipo ya domina evita meses de parálisis operativa y protege la inversión tecnológica previa de grupos multisede.',
+        'news.n3ReadTime': '3 MIN DE LECTURA',
+        'news.readMore': 'Leer nota',
+        'nl.badge': 'Boletín Quincenal · SynorCloud Insights',
+        'nl.title': 'Recibe guías prácticas sobre automatización, medios e IA en tu correo',
+        'nl.subtitle': 'Sin spam ni tecnicismos innecesarios. Casos reales de optimización operativa y novedades de NEXUS SYNOR directamente cada quince días.',
+        'nl.phEmail': 'tu.correo@empresa.com',
+        'nl.submit': 'Suscribirme al boletín',
+        'nl.consent': 'Autorizo el tratamiento de mi correo conforme a la <button type="button" onclick="openLegalModal(\'datos\')" class="text-emerald-400 underline hover:text-emerald-300">Política de Datos (Ley 1581 de 2012)</button>.',
+        'nl.confirmTitle': '¡Suscripción confirmada!',
+        'nm.cta': 'Aplicar esto en mi empresa',
+        'footer.desc': 'Transformamos y optimizamos los procesos de tu empresa conectando soluciones a la medida con las herramientas que ya tienes en marcha.',
+        'footer.location': 'Colombia 🇨🇴 · Integración Empresarial y de Medios',
+        'footer.colSolutions': 'Soluciones',
+        'footer.colOperation': 'Operación',
+        'footer.linkOperate': 'Así es como operamos',
+        'footer.linkPhilosophy': 'Nuestra Filosofía',
+        'footer.linkCases': 'Casos de Uso',
+        'footer.linkNews': 'Noticias y Newsletter',
+        'footer.linkEvaluate': 'Evaluar mis procesos',
+        'footer.colLegal': 'Legal y Normativa',
+        'footer.linkTerms': 'Términos y Condiciones',
+        'footer.linkData': 'Política de Tratamiento de Datos (Ley 1581 de 2012)',
+        'footer.linkPrivacy': 'Aviso de Privacidad y Cookies',
+        'footer.linkSic': 'Canal de PQR y SIC (Colombia)',
+        'footer.rights': '© 2026 SynorCloud. Todos los derechos reservados.',
+        'footer.focus': 'ENFOQUE: <span class="text-emerald-400">INTEGRACIÓN SIN EMPEZAR DESDE CERO</span>',
+        'pm.sectionTitle': 'Cómo Transforma y Optimiza Tu Operación Actual',
+        'pm.cta': 'Evaluar integración en mi empresa',
+        'modal.close': 'Cerrar',
+        'dm.eyebrow': '// Diagnóstico de Integración',
+        'dm.subtitle': 'Cuéntanos qué herramientas usas hoy y qué cuello de botella quieres resolver sin empezar desde cero.',
+        'dm.labelName': 'Tu nombre y rol *',
+        'dm.phName': 'Ej. Andrés Mejía - Director de Operaciones',
+        'dm.labelCompany': 'Empresa o canal *',
+        'dm.phCompany': 'Nombre de tu organización',
+        'dm.labelEmail': 'Correo de contacto *',
+        'dm.phEmail': 'nombre@empresa.com',
+        'dm.labelArea': '¿Qué área quieres optimizar?',
+        'dm.opt1': 'InTake Suite (Integrar y automatizar ingestas de TV)',
+        'dm.opt2': 'MediaHub (Conectar y centralizar sedes o empresas)',
+        'dm.opt3': 'NEXUS SYNOR (Oficinas virtuales con agentes de IA en Colombia)',
+        'dm.opt4': 'Integración a medida sobre mis herramientas actuales',
+        'dm.labelDetails': '¿Con qué herramientas trabajas hoy y qué deseas mejorar?',
+        'dm.phDetails': 'Ej. Ya tenemos almacenamiento y edición en el canal, pero la recepción de material externo sigue siendo manual...',
+        'dm.submit': 'Solicitar evaluación de procesos',
+        'dm.confirmTitle': '¡Recibimos los datos de tu operación!',
+        'dm.confirmText': 'Un especialista de SynorCloud revisará tu caso para proponerte cómo integrar y optimizar tus procesos actuales sin empezar desde cero.',
+        'lm.footerNote': 'República de Colombia · Normativa Vigente',
+        'lm.closeBtn': 'Entendido y cerrar',
+        'whatsapp.tooltip': 'Hablar por WhatsApp',
+        whatsappUrl: 'https://wa.me/573165778674?text=Hola%20SynorCloud,%20me%20gustar%C3%ADa%20conocer%20c%C3%B3mo%20integrar%20y%20optimizar%20los%20procesos%20de%20mi%20empresa.'
+      },
+      en: {
+        pageTitle: 'SynorCloud | Software Solutions, Enterprise Management & AI Agents',
+        'preloader.status': 'Connecting ecosystem...',
+        'nav.tagline': 'Integration & Optimization',
+        'nav.howWeOperate': 'How We Operate',
+        'nav.solutions': 'Solutions',
+        'nav.philosophy': 'Our Philosophy',
+        'nav.useCases': 'Who It’s For',
+        'nav.news': 'News',
+        'nav.nexusMobile': 'NEXUS SYNOR (Early Access)',
+        'nav.cta': 'Talk to an advisor',
+        'hero.badge': 'Integration · Transformation · Process Optimization',
+        'hero.title': 'We transform and optimize your company’s processes <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-emerald-400 to-teal-300">without starting from scratch.</span>',
+        'hero.subtitle': 'We build tailored solutions for your real business needs and integrate our tools with what your organization already runs: from TV video ingest and multi-branch management to AI-powered virtual offices in Colombia.',
+        'hero.ctaPrimary': 'Assess my processes',
+        'hero.ctaSecondary': 'Discover our philosophy',
+        'hero.pillar1Label': 'No Replacements',
+        'hero.pillar1Text': 'Leverage what you already have',
+        'hero.pillar2Label': 'Tailor-Made',
+        'hero.pillar2Text': 'Solve your real operational need',
+        'hero.pillar3Label': 'Greater Flow',
+        'hero.pillar3Text': 'Optimize what already runs',
+        'diagram.header': 'CONNECTION WITH YOUR OPERATION',
+        'diagram.badge': 'REAL INTEGRATION',
+        'diagram.baseLabel': 'Your current foundation: Running systems, gear & workflows',
+        'diagram.baseStatus': 'PRESERVED',
+        'diagram.node1Tag': 'TV & VIDEO',
+        'diagram.node1Desc': 'Connects to your existing gear to streamline ingests',
+        'diagram.node2Tag': 'CENTRAL OPS',
+        'diagram.node2Desc': 'Unifies your branches or brands adapting to your structure',
+        'diagram.node3Tag': 'AI · COLOMBIA',
+        'diagram.node3Desc': 'Virtual offices with AI agents built to scale',
+        'diagram.node3Status': 'SOON',
+        'diagram.resultTitle': 'Impact on your operation',
+        'diagram.resultTag': 'FRICTIONLESS',
+        'metrics.m1Title': 'Operational downtime',
+        'metrics.m1Desc': 'We connect to your workflows without halting daily production.',
+        'metrics.m2Title': 'Delivery speed',
+        'metrics.m2Desc': 'Less dead time in broadcast reception and business operations.',
+        'metrics.m3Title': 'Prior compatibility',
+        'metrics.m3Desc': 'We make full use of the equipment and systems you already own.',
+        'metrics.m4Title': 'Regional operation',
+        'metrics.m4Desc': 'Solutions tailored to the pace of local broadcasters and enterprises.',
+        'sectors.label': 'Industries where we transform processes:',
+        'sectors.s1': 'Regional & National TV Channels',
+        'sectors.s2': 'Audiovisual Production Houses',
+        'sectors.s3': 'Multi-Branch Groups & Brands',
+        'sectors.s4': 'Digital Companies in Colombia',
+        'flow.eyebrow': '// Integration Methodology',
+        'flow.title': 'How we operate: we integrate without slowing your business down',
+        'flow.subtitle': 'We follow an orderly 5-step process to couple our solutions with your current tools, guaranteeing operational continuity from day one.',
+        'flow.cta': 'Start with Step 01',
+        'flow.s1Tag': 'Assessment',
+        'flow.s1Title': 'Diagnosis of what you already have',
+        'flow.s1Desc': 'We review your current systems, gear, and workflows without stopping daily operations to spot what to keep and where to optimize.',
+        'flow.s1Footer': 'ZERO DOWNTIME',
+        'flow.s2Tag': 'Connection',
+        'flow.s2Title': 'Integration bridge design',
+        'flow.s2Desc': 'We define exactly how to connect your existing tools with our automation layer to eliminate redundant work.',
+        'flow.s2Footer': 'TAILOR-MADE',
+        'flow.s3Tag': 'Validation',
+        'flow.s3Title': 'Phased parallel deployment',
+        'flow.s3Desc': 'We activate and test the workflow in a safe environment while your team continues operating normally with zero risk.',
+        'flow.s3Footer': 'SAFE SANDBOX',
+        'flow.s4Tag': 'Adoption',
+        'flow.s4Title': 'Go-live and hands-on onboarding',
+        'flow.s4Desc': 'We execute a smooth transition with practical training for your operational, administrative, or production teams.',
+        'flow.s4Footer': 'CLOSE SUPPORT',
+        'flow.s5Tag': 'Evolution',
+        'flow.s5Title': 'Measurement and continuous growth',
+        'flow.s5Desc': 'We measure time saved and prepare the groundwork to scale with new automations or AI agents.',
+        'flow.s5Footer': 'CONTINUOUS SCALE',
+        'eco.eyebrow': '// Solutions for Real Needs',
+        'eco.title': 'Solutions engineered to integrate and supercharge what you already do',
+        'eco.subtitle': 'We don’t sell rigid packages that force you to change how you work. We connect every solution with the tools your team already masters to clear real bottlenecks.',
+        'eco.c1Badge': 'Television & Video',
+        'eco.c1Desc': 'Integrates into your channel or production house’s current workflows and gear to organize and automate internal and external media ingest without halting daily operations.',
+        'eco.c1Bullet1': 'Connects internal feeds and external submissions directly to the editing suites and storage you already use.',
+        'eco.c1Bullet2': 'Automatically validates and standardizes every clip to eliminate delays before going on air.',
+        'eco.c1Bullet3': 'Maintains full traceability of what arrived, who sent it, and what workflow stage it is in.',
+        'eco.c2Badge': 'Multitenant Management',
+        'eco.c2Desc': 'Centralizes and connects operations across multiple branches, brands, or companies in one place, adapting to your organization’s existing administrative structure.',
+        'eco.c2Bullet1': 'Respects the independence of each company or branch while unifying global visibility.',
+        'eco.c2Bullet2': 'Streamlines operational, administrative, and financial tracking without duplicating manual records.',
+        'eco.c2Bullet3': 'Consolidates key metrics instantly so you make decisions backed by real business data.',
+        'eco.c3Badge': 'Early Access · Colombia',
+        'eco.c3Desc': 'Virtual offices powered by AI agents to launch, structure, and scale digital companies in Colombia, connecting operational, administrative, and financial areas.',
+        'eco.c3Bullet1': 'Specialized agents that execute and coordinate operational, administrative, and financial tasks.',
+        'eco.c3Bullet2': 'Structure your digital company with orderly workflows from day one or supercharge your current operation.',
+        'eco.c3Bullet3': 'Designed to meet the realities and dynamics of Colombia’s business ecosystem.',
+        'eco.seeIntegration': 'See how it integrates',
+        'eco.c3Cta': 'Join early access list',
+        'phil.eyebrow': '// SynorCloud Philosophy',
+        'phil.title': 'We don’t ask you to start from scratch. We integrate with what you have.',
+        'phil.subtitle': 'Our philosophy is clear: we understand your need, leverage your existing tools, and connect solutions that remove bottlenecks and keep your operation flowing.',
+        'phil.p1Tag': 'Pillar 01 // Real Diagnosis',
+        'phil.p1Title': 'We start from your current reality',
+        'phil.p1Desc': 'We analyze how your team works today and which tools you already rely on—without throwing away your previous investment.',
+        'phil.p2Tag': 'Pillar 02 // Frictionless Connection',
+        'phil.p2Title': 'We integrate and connect',
+        'phil.p2Desc': 'We link your existing systems with our solutions (InTake Suite, MediaHub, or NEXUS SYNOR) so data and work flow seamlessly.',
+        'phil.p3Tag': 'Pillar 03 // Operational Evolution',
+        'phil.p3Title': 'We transform and optimize',
+        'phil.p3Desc': 'We automate repetitive tasks and organize every stage so your company runs with greater speed, control, and profitability.',
+        'cases.eyebrow': '// Solutions By Industry Need',
+        'cases.title': 'We adapt the solution to the operation you already have running',
+        'cases.tab1': 'TV Channels & Production Houses',
+        'cases.tab2': 'Multi-Branch or Multi-Brand Companies',
+        'cases.tab3': 'Entrepreneurs & SMBs in Colombia',
+        'cases.p1Badge': 'INTAKE SUITE INTEGRATION',
+        'cases.p1Title': 'Streamline video ingest without changing your editing suites or storage',
+        'cases.p1Desc': '<strong>InTake Suite</strong> couples with the infrastructure your channel or production house already owns. It automates internal recordings and external submissions, verifies quality, and delivers organized assets straight into your team’s familiar workflow.',
+        'cases.p1Box1Label': 'EXTERNAL INGEST',
+        'cases.p1Box1Text': 'Connects feeds from correspondents, agencies, and clients without manual steps or lost files.',
+        'cases.p1Box2Label': 'INTERNAL INGEST',
+        'cases.p1Box2Text': 'Integrates your control rooms and studios with your current servers and editing bays.',
+        'cases.p1TermHeader': 'TV_INTEGRATED_FLOW',
+        'cases.p1TermStatus': '● CONNECTED',
+        'cases.p1TermLine1': '<span class="text-emerald-400">[OK]</span> External media received without stalling booth',
+        'cases.p1TermLine2': '<span class="text-emerald-400">[OK]</span> Format and audio levels automatically standardized',
+        'cases.p1TermLine3': '<span class="text-emerald-400">[OK]</span> Synced with existing storage infrastructure',
+        'cases.p1TermLine4': '<span class="text-emerald-300">[→]</span> Ready in current editing suite',
+        'cases.p2Badge': 'MEDIAHUB INTEGRATION',
+        'cases.p2Title': 'Connect your branches, brands, or companies while respecting how you already operate',
+        'cases.p2Desc': 'Instead of forcing you to restructure your entire organization, <strong>MediaHub</strong> adapts to the org chart and processes already working in each company or branch, centralizing operational and administrative control in a single environment.',
+        'cases.p2Box1Label': 'RESPECTED STRUCTURE',
+        'cases.p2Box1Text': 'Each company or branch keeps its own rules, teams, and data safely isolated.',
+        'cases.p2Box2Label': 'OPTIMIZED OPERATION',
+        'cases.p2Box2Text': 'Eliminates cross-department rework and consolidates executive reports in real time.',
+        'cases.p2TermHeader': 'MULTITENANT_OPS',
+        'cases.p2TermStatus': '3 COMPANIES',
+        'cases.p2Unit1': 'Unit 1 // Central Operations',
+        'cases.p2Status1': 'INTEGRATED',
+        'cases.p2Unit2': 'Unit 2 // Media Division',
+        'cases.p2Status2': 'INTEGRATED',
+        'cases.p2Unit3': 'Unit 3 // Regional Branch',
+        'cases.p2Status3': 'SYNCED',
+        'cases.p3Badge': 'EVOLUTION WITH NEXUS SYNOR · COLOMBIA',
+        'cases.p3Title': 'Structure or scale your digital company in Colombia with AI agents',
+        'cases.p3Desc': 'Whether you are launching a new digital venture or optimizing an active business, <strong>NEXUS SYNOR</strong> provides virtual offices where AI agents coordinate operations, administration, and finance under your leadership.',
+        'cases.p3Box1Label': 'OPERATIONS AREA',
+        'cases.p3Box1Text': 'Coordinates deliveries, follow-ups, and service workflows without bottlenecks.',
+        'cases.p3Box2Label': 'ADMINISTRATION AREA',
+        'cases.p3Box2Text': 'Organizes documentation, internal processes, and management control.',
+        'cases.p3Box3Label': 'FINANCE AREA',
+        'cases.p3Box3Text': 'Monitors cash flow, invoicing, and business targets.',
+        'cases.p3TermHeader': 'VIRTUAL_OFFICE // CO',
+        'cases.p3TermStatus': 'COORDINATED AGENTS',
+        'cases.p3TermLine1': '<span class="text-emerald-400">Operations:</span> Daily workflows running by priority.',
+        'cases.p3TermLine2': '<span class="text-emerald-400">Administration:</span> Records and processes up to date without rework.',
+        'cases.p3TermLine3': '<span class="text-emerald-400">Finance:</span> Consolidated KPIs ready for decision-making.',
+        'nexus.badge': '🇨🇴 IN DEVELOPMENT · EARLY ACCESS COLOMBIA',
+        'nexus.title': 'AI-powered virtual offices to build and scale companies in Colombia.',
+        'nexus.desc': '<strong>NEXUS SYNOR</strong> takes our optimization philosophy to the next level: a virtual environment where AI agents connect and execute key operational, administrative, and financial tasks so entrepreneurs and businesses in Colombia grow with real structure.',
+        'nexus.feat1Title': 'Connected Departments',
+        'nexus.feat1Desc': 'Operations, administration, and finance working aligned without silos.',
+        'nexus.feat2Title': 'Human Direction',
+        'nexus.feat2Desc': 'Agents optimize execution while you retain judgment and full control.',
+        'nexus.formTitle': 'Join the NEXUS SYNOR early access list',
+        'nexus.formSubtitle': 'Sign up to join as a pilot company in Colombia or explore how we can integrate it into your project.',
+        'nexus.labelName': 'Your name *',
+        'nexus.phName': 'e.g. Camila Restrepo',
+        'nexus.labelCompany': 'Your company or project *',
+        'nexus.phCompany': 'e.g. Enterprise Group S.A.S.',
+        'nexus.labelEmail': 'Email address *',
+        'nexus.phEmail': 'camila@company.com.co',
+        'nexus.labelProfile': 'How would you like to participate?',
+        'nexus.opt1': 'I want to be a pilot company in Colombia',
+        'nexus.opt2': 'I am building a digital company from scratch',
+        'nexus.opt3': 'I want to integrate AI agents into my current operation',
+        'nexus.opt4': 'I am a strategic partner or investor',
+        'nexus.submit': 'Request early access',
+        'nexus.confirmTitle': 'Request registered in NEXUS SYNOR!',
+        'news.eyebrow': '// Tech News & Trends',
+        'news.title': 'Technology, broadcast, and artificial intelligence news',
+        'news.subtitle': 'Practical insights on TV automation, modernizing companies without halting operations, and the rise of AI agents in Colombia.',
+        'news.badge': 'NOVEMBER 2026 EDITION',
+        'news.n1Cat': 'BROADCAST & TV',
+        'news.n1Date': 'NOV 22, 2026',
+        'news.n1Title': 'Hybrid TV workflows: how to automate ingest without replacing your editing suites',
+        'news.n1Summary': 'Regional broadcasters and production houses are cutting correspondent reception times by up to 65% by connecting smart layers on top of their current servers.',
+        'news.n1ReadTime': '4 MIN READ',
+        'news.n2Cat': 'ENTERPRISE AI · CO',
+        'news.n2Date': 'NOV 18, 2026',
+        'news.n2Title': 'From isolated chatbots to virtual offices with coordinated AI agents in Colombia',
+        'news.n2Summary': 'Colombian SMBs and digital companies are moving toward specialized agents that coordinate operations, administration, and finance under human oversight.',
+        'news.n2ReadTime': '5 MIN READ',
+        'news.n3Cat': 'INTEGRATION',
+        'news.n3Date': 'NOV 12, 2026',
+        'news.n3Title': 'Why layered system modernization outperforms replacing all software from scratch',
+        'news.n3Summary': 'Connecting the tools your team already knows prevents months of operational downtime and protects prior technology investments across multi-branch groups.',
+        'news.n3ReadTime': '3 MIN READ',
+        'news.readMore': 'Read article',
+        'nl.badge': 'Biweekly Digest · SynorCloud Insights',
+        'nl.title': 'Get practical guides on automation, media, and AI straight to your inbox',
+        'nl.subtitle': 'No spam or unnecessary jargon. Real-world operational optimization cases and NEXUS SYNOR updates delivered every two weeks.',
+        'nl.phEmail': 'your.email@company.com',
+        'nl.submit': 'Subscribe to newsletter',
+        'nl.consent': 'I authorize the processing of my email under the <button type="button" onclick="openLegalModal(\'datos\')" class="text-emerald-400 underline hover:text-emerald-300">Personal Data Policy (Law 1581 of 2012)</button>.',
+        'nl.confirmTitle': 'Subscription confirmed!',
+        'nm.cta': 'Apply this to my company',
+        'footer.desc': 'We transform and optimize your company’s processes by connecting custom solutions with the tools you already have running.',
+        'footer.location': 'Colombia 🇨🇴 · Enterprise & Broadcast Integration',
+        'footer.colSolutions': 'Solutions',
+        'footer.colOperation': 'Operation',
+        'footer.linkOperate': 'How we operate',
+        'footer.linkPhilosophy': 'Our Philosophy',
+        'footer.linkCases': 'Use Cases',
+        'footer.linkNews': 'News & Newsletter',
+        'footer.linkEvaluate': 'Assess my processes',
+        'footer.colLegal': 'Legal & Compliance',
+        'footer.linkTerms': 'Terms & Conditions',
+        'footer.linkData': 'Personal Data Policy (Law 1581 of 2012)',
+        'footer.linkPrivacy': 'Privacy & Cookie Notice',
+        'footer.linkSic': 'PQR & SIC Channel (Colombia)',
+        'footer.rights': '© 2026 SynorCloud. All rights reserved.',
+        'footer.focus': 'FOCUS: <span class="text-emerald-400">INTEGRATION WITHOUT STARTING FROM SCRATCH</span>',
+        'pm.sectionTitle': 'How It Transforms & Optimizes Your Current Operation',
+        'pm.cta': 'Assess integration in my company',
+        'modal.close': 'Close',
+        'dm.eyebrow': '// Integration Assessment',
+        'dm.subtitle': 'Tell us which tools you use today and what bottleneck you want to solve without starting from scratch.',
+        'dm.labelName': 'Your name and role *',
+        'dm.phName': 'e.g. Andrew Mejia - Operations Director',
+        'dm.labelCompany': 'Company or channel *',
+        'dm.phCompany': 'Your organization name',
+        'dm.labelEmail': 'Contact email *',
+        'dm.phEmail': 'name@company.com',
+        'dm.labelArea': 'Which area do you want to optimize?',
+        'dm.opt1': 'InTake Suite (Integrate and automate TV ingests)',
+        'dm.opt2': 'MediaHub (Connect and centralize branches or companies)',
+        'dm.opt3': 'NEXUS SYNOR (AI-powered virtual offices in Colombia)',
+        'dm.opt4': 'Custom integration on top of my current tools',
+        'dm.labelDetails': 'What tools do you work with today and what would you like to improve?',
+        'dm.phDetails': 'e.g. We already have storage and editing at the channel, but external media reception is still manual...',
+        'dm.submit': 'Request process assessment',
+        'dm.confirmTitle': 'We received your operation details!',
+        'dm.confirmText': 'A SynorCloud specialist will review your case to propose how to integrate and optimize your current processes without starting from scratch.',
+        'lm.footerNote': 'Republic of Colombia · Applicable Regulations',
+        'lm.closeBtn': 'Understood and close',
+        'whatsapp.tooltip': 'Chat on WhatsApp',
+        whatsappUrl: 'https://wa.me/573165778674?text=Hello%20SynorCloud,%20I%20would%20like%20to%20learn%20how%20to%20integrate%20and%20optimize%20my%20company%27s%20processes.'
+      }
+    };
+
+    const telemetryMessages = {
+      es: {
+        all: 'SynorCloud: Conectamos tus flujos de medios, sedes empresariales y agentes de IA sobre lo que ya tienes operando.',
+        intake: 'InTake Suite: Se integra a tus cabinas y recepción actual para automatizar ingestas sin frenar el canal.',
+        mediahub: 'MediaHub: Conecta tus sedes o empresas respetando la estructura administrativa que ya manejas.',
+        nexus: 'NEXUS SYNOR: Oficinas virtuales con agentes de IA para crear o escalar tu empresa en Colombia.'
+      },
+      en: {
+        all: 'SynorCloud: We connect your broadcast workflows, business branches, and AI agents onto what you already have running.',
+        intake: 'InTake Suite: Integrates into your current booths and reception to automate ingests without slowing the channel.',
+        mediahub: 'MediaHub: Connects your branches or companies while respecting the administrative structure you already run.',
+        nexus: 'NEXUS SYNOR: Virtual offices with AI agents to launch or scale your company in Colombia.'
+      }
+    };
+
+    const productData = {
+      es: {
+        intake: {
+          badge: 'Televisión y Producción de Video',
+          title: 'InTake Suite',
+          desc: 'Se integra a la infraestructura, cabinas y salas de edición que tu canal o productora ya tiene en marcha para automatizar la recepción de material interno y externo sin interrumpir la operación.',
+          specs: [
+            'Aprovecha tus servidores, almacenamiento y herramientas de edición actuales conectándolos en un flujo continuo.',
+            'Automatiza la recepción de señales y archivos tanto de producción interna como de corresponsales y clientes externos.',
+            'Verifica formato, calidad y audio antes de entregar el material listo a edición o emisión.',
+            'Brinda trazabilidad completa sobre cada ingreso sin obligar a tu equipo a cambiar su forma de editar.'
+          ],
+          solutionOption: 'InTake Suite'
+        },
+        mediahub: {
+          badge: 'Gestión Empresarial Multitenant',
+          title: 'MediaHub',
+          desc: 'Centraliza y conecta la operación de distintas sedes, marcas o empresas en un solo lugar, adaptándose a la estructura administrativa que ya maneja tu organización.',
+          specs: [
+            'Respeta las reglas, equipos y datos aislados de cada empresa o sucursal sin forzar cambios bruscos.',
+            'Conecta la gestión operativa, administrativa y financiera para eliminar tareas duplicadas entre áreas.',
+            'Consolida indicadores y reportes en tiempo real sobre lo que ya ocurre en cada unidad de negocio.',
+            'Escala contigo permitiendo incorporar nuevas sedes o líneas de negocio sobre una base ordenada.'
+          ],
+          solutionOption: 'MediaHub'
+        }
+      },
+      en: {
+        intake: {
+          badge: 'Television & Video Production',
+          title: 'InTake Suite',
+          desc: 'Integrates into the infrastructure, control rooms, and editing bays your channel or production house already runs to automate internal and external media ingest without interrupting operations.',
+          specs: [
+            'Leverages your existing servers, storage, and editing tools by connecting them into one continuous workflow.',
+            'Automates signal and file reception from both internal production and external correspondents or clients.',
+            'Verifies format, quality, and audio levels before delivering ready-to-use assets to editing or broadcast.',
+            'Provides end-to-end traceability on every asset without forcing your team to change how they edit.'
+          ],
+          solutionOption: 'InTake Suite'
+        },
+        mediahub: {
+          badge: 'Multitenant Enterprise Management',
+          title: 'MediaHub',
+          desc: 'Centralizes and connects operations across multiple branches, brands, or companies in a single workspace, adapting to the administrative structure your organization already uses.',
+          specs: [
+            'Respects the isolated rules, teams, and data of each company or branch without forcing abrupt changes.',
+            'Connects operational, administrative, and financial management to eliminate duplicate work across departments.',
+            'Consolidates real-time metrics and executive reports on what is happening in every business unit.',
+            'Scales with you, allowing new branches or business lines to be onboarded onto a structured foundation.'
+          ],
+          solutionOption: 'MediaHub'
+        }
+      }
+    };
+
+    const diagnosticModalTitles = {
+      es: {
+        default: 'Hablar con un asesor',
+        evaluate: 'Evaluar mis procesos',
+        step1: 'Iniciar paso 1: Diagnóstico'
+      },
+      en: {
+        default: 'Talk to an advisor',
+        evaluate: 'Assess my processes',
+        step1: 'Start Step 01: Assessment'
+      }
+    };
+
+    const legalDocuments = {
+      es: {
+        terminos: {
+          badge: 'ESTABLECIMIENTO COMERCIAL E INTEGRACIONES · COLOMBIA',
+          title: 'Términos y Condiciones de Uso y Contratación',
+          updated: 'Vigencia: 2026 · Sujeto a las leyes de la República de Colombia (Ley 1480 de 2011 y Código de Comercio)',
+          sections: [
+            {
+              heading: '1. Identificación del Prestador',
+              text: 'SynorCloud, establecimiento de comercio / sociedad domiciliada en la República de Colombia, pone a disposición este portal web para informar, diagnosticar y contratar soluciones de integración tecnológica, automatización de medios (InTake Suite), gestión empresarial multitenant (MediaHub) y entornos virtuales asistidos por inteligencia artificial (NEXUS SYNOR).'
+            },
+            {
+              heading: '2. Filosofía de Integración y Alcance del Servicio',
+              text: 'Los servicios de integración se ejecutan conforme a la propuesta técnica y comercial (Statement of Work) aprobada por el Cliente. SynorCloud conecta y optimiza los flujos sobre la infraestructura, servidores o herramientas que el Cliente ya posee, sin asumir responsabilidad por fallas preexistentes, vencimiento de licencias de terceros, cortes de conectividad o modificaciones efectuadas por personal no autorizado.'
+            },
+            {
+              heading: '3. Propiedad Intelectual y Custodia de Datos',
+              text: 'El código fuente, conectores propietarios, arquitecturas, interfaces y marcas de SynorCloud son de su exclusiva propiedad intelectual. El Cliente recibe una licencia de uso no exclusiva e intransferible durante la vigencia del contrato. Toda la información operativa, financiera o audiovisual procesada sigue siendo propiedad 100% del Cliente.'
+            },
+            {
+              heading: '4. Alcance de Agentes de IA (NEXUS SYNOR)',
+              text: 'Las herramientas de inteligencia artificial operan como asistentes de automatización y coordinación administrativa, operativa y financiera. Las decisiones críticas de negocio, tributarias o legales derivadas de sus sugerencias requieren validación y supervisión humana por parte del Cliente.'
+            },
+            {
+              heading: '5. Precios, Retracto y Atención de PQR',
+              text: 'Los valores cotizados se expresan en pesos colombianos (COP) o dólares estadounidenses (USD) según acuerdo comercial e indican los impuestos aplicables conforme a la normativa DIAN. En servicios de software diseñado o integrado a la medida cuya ejecución haya iniciado con aprobación del Cliente, aplican las excepciones al derecho de retracto previstas en el artículo 47 de la Ley 1480 de 2011. Las Peticiones, Quejas y Reclamos (PQR) serán atendidas en un plazo máximo de quince (15) días hábiles.'
+            }
+          ]
+        },
+        datos: {
+          badge: 'HABEAS DATA · LEY 1581 DE 2012',
+          title: 'Política de Tratamiento de Datos Personales',
+          updated: 'Cumplimiento Decreto 1377 de 2013 y régimen general de protección de datos en Colombia',
+          sections: [
+            {
+              heading: '1. Responsable del Tratamiento',
+              text: 'SynorCloud actúa como Responsable del Tratamiento de los datos personales recolectados a través de sus formularios de diagnóstico, listas de acceso anticipado y canales de atención comercial en Colombia.'
+            },
+            {
+              heading: '2. Finalidades del Tratamiento',
+              text: 'Los datos suministrados (nombre, cargo, empresa, correo electrónico y teléfono) se utilizan exclusivamente para: (a) evaluar necesidades de integración tecnológica y enviar propuestas comerciales; (b) gestionar el acceso prioritario a programas piloto de NEXUS SYNOR; (c) prestar soporte técnico y acompañamiento operativo; y (d) dar respuesta a consultas o PQR.'
+            },
+            {
+              heading: '3. Derechos de los Titulares (Derechos ARCO)',
+              text: 'Como titular de los datos personales tienes derecho a conocer, actualizar, rectificar y solicitar la supresión de tu información, así como a revocar la autorización otorgada mediante comunicación escrita a nuestros canales oficiales de atención, salvo cuando exista un deber legal o contractual que exija su conservación.'
+            },
+            {
+              heading: '4. Seguridad y Confidencialidad',
+              text: 'SynorCloud implementa controles técnicos, administrativos y acuerdos de confidencialidad para proteger la información frente a acceso no autorizado, pérdida o adulteración, absteniéndose de vender o ceder bases de datos a terceros sin autorización previa.'
+            }
+          ]
+        },
+        privacidad: {
+          badge: 'TRANSPARENCIA DIGITAL',
+          title: 'Aviso de Privacidad y Uso de Cookies',
+          updated: 'Información sobre navegación y almacenamiento técnico en el portal',
+          sections: [
+            {
+              heading: '1. Uso de Cookies y Tecnologías Similares',
+              text: 'Este sitio web emplea almacenamiento técnico esencial en el navegador para garantizar la correcta visualización de la interfaz, la continuidad de los formularios de contacto y el rendimiento general de la experiencia.'
+            },
+            {
+              heading: '2. Control del Usuario',
+              text: 'Puedes configurar tu navegador en cualquier momento para bloquear o eliminar las cookies almacenadas sin que ello impida consultar la información pública de nuestras soluciones.'
+            },
+            {
+              heading: '3. Enlaces a Terceros',
+              text: 'El portal incluye accesos directos hacia canales de comunicación externos (como WhatsApp y la Superintendencia de Industria y Comercio - SIC), los cuales se rigen por sus propias políticas de privacidad.'
+            }
+          ]
+        }
+      },
+      en: {
+        terminos: {
+          badge: 'COMMERCIAL ESTABLISHMENT & INTEGRATIONS · COLOMBIA',
+          title: 'Terms & Conditions of Use and Contracting',
+          updated: 'Effective: 2026 · Governed by the laws of the Republic of Colombia (Law 1480 of 2011 & Commercial Code)',
+          sections: [
+            {
+              heading: '1. Provider Identification',
+              text: 'SynorCloud, a commercial establishment / company domiciled in the Republic of Colombia, provides this web portal to inform, assess, and contract technology integration solutions, broadcast automation (InTake Suite), multitenant enterprise management (MediaHub), and AI-assisted virtual environments (NEXUS SYNOR).'
+            },
+            {
+              heading: '2. Integration Philosophy & Scope of Service',
+              text: 'Integration services are executed according to the technical and commercial proposal (Statement of Work) approved by the Client. SynorCloud connects and optimizes workflows on top of the infrastructure, servers, or tools the Client already owns, without assuming liability for pre-existing failures, expired third-party licenses, connectivity outages, or modifications made by unauthorized personnel.'
+            },
+            {
+              heading: '3. Intellectual Property & Data Custody',
+              text: 'Source code, proprietary connectors, architectures, interfaces, and trademarks of SynorCloud remain its exclusive intellectual property. The Client receives a non-exclusive, non-transferable license of use for the duration of the agreement. All operational, financial, or audiovisual data processed remains 100% the property of the Client.'
+            },
+            {
+              heading: '4. Scope of AI Agents (NEXUS SYNOR)',
+              text: 'Artificial intelligence tools operate as automation and coordination assistants for administrative, operational, and financial tasks. Critical business, tax, or legal decisions derived from their outputs require human review and supervision by the Client.'
+            },
+            {
+              heading: '5. Pricing, Right of Withdrawal & PQR Handling',
+              text: 'Quoted fees are stated in Colombian Pesos (COP) or US Dollars (USD) as agreed commercially and specify applicable taxes under DIAN regulations. For custom-designed or tailored software integration services whose execution has begun with Client approval, statutory exceptions to the right of withdrawal under Article 47 of Law 1480 of 2011 apply. Petitions, Complaints, and Claims (PQR) are answered within a maximum of fifteen (15) business days.'
+            }
+          ]
+        },
+        datos: {
+          badge: 'HABEAS DATA · LAW 1581 OF 2012',
+          title: 'Personal Data Processing Policy',
+          updated: 'Compliance with Decree 1377 of 2013 and Colombia’s general data protection framework',
+          sections: [
+            {
+              heading: '1. Data Controller',
+              text: 'SynorCloud acts as Data Controller for personal information collected through its assessment forms, early-access waitlists, and commercial service channels in Colombia.'
+            },
+            {
+              heading: '2. Purposes of Processing',
+              text: 'Submitted data (name, role, company, email, and phone) is used exclusively to: (a) evaluate technology integration needs and send commercial proposals; (b) manage priority access to NEXUS SYNOR pilot programs; (c) provide technical support and operational onboarding; and (d) respond to inquiries or PQRs.'
+            },
+            {
+              heading: '3. Data Subject Rights (ARCO Rights)',
+              text: 'As the owner of personal data, you have the right to know, update, rectify, and request the deletion of your information, as well as revoke consent via written communication to our official service channels, except where a legal or contractual duty requires retention.'
+            },
+            {
+              heading: '4. Security & Confidentiality',
+              text: 'SynorCloud enforces technical and administrative safeguards along with confidentiality agreements to protect data against unauthorized access, loss, or alteration, and never sells or transfers databases to third parties without prior authorization.'
+            }
+          ]
+        },
+        privacidad: {
+          badge: 'DIGITAL TRANSPARENCY',
+          title: 'Privacy & Cookie Notice',
+          updated: 'Information regarding browsing and technical storage on the portal',
+          sections: [
+            {
+              heading: '1. Use of Cookies & Similar Technologies',
+              text: 'This website uses essential browser technical storage to ensure proper interface rendering, contact form continuity, and overall performance.'
+            },
+            {
+              heading: '2. User Control',
+              text: 'You may configure your browser at any time to block or delete stored cookies without preventing access to public information about our solutions.'
+            },
+            {
+              heading: '3. Third-Party Links',
+              text: 'This portal includes direct links to external communication channels (such as WhatsApp and Colombia’s Superintendence of Industry and Commerce - SIC), which are governed by their own privacy policies.'
+            }
+          ]
+        }
+      }
+    };
+
+    const newsArticles = {
+      es: {
+        n1: {
+          cat: 'BROADCAST & TV',
+          date: '22 NOV 2026 · 4 MIN DE LECTURA',
+          image: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1000&q=80',
+          fallback: 'https://placehold.co/900x420/0D1317/10B981?text=InTake+Suite+%C2%B7+Broadcast',
+          title: 'Flujos híbridos en televisión: cómo automatizar la ingesta sin cambiar tus islas de edición',
+          paragraphs: [
+            'En la operación diaria de canales de televisión y productoras, uno de los mayores cuellos de botella sigue ocurriendo antes de editar: recibir material de corresponsales, móviles y estudios internos en múltiples formatos, renombrarlo manualmente y verificar niveles de audio.',
+            'La tendencia actual en ingeniería broadcast no consiste en desechar las islas de edición ni el almacenamiento ya adquirido, sino en incorporar una capa intermedia inteligente como InTake Suite que estandariza, valida y enruta cada archivo apenas ingresa.',
+            'Con este enfoque de integración sobre infraestructura existente, los equipos técnicos eliminan errores humanos en vivo y ganan hasta un 65% de velocidad entre la captura y la emisión.'
+          ]
+        },
+        n2: {
+          cat: 'IA EMPRESARIAL · COLOMBIA',
+          date: '18 NOV 2026 · 5 MIN DE LECTURA',
+          image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=80',
+          fallback: 'https://placehold.co/900x420/0D1317/10B981?text=NEXUS+SYNOR+%C2%B7+IA',
+          title: 'De los chatbots aislados a oficinas virtuales con agentes coordinados en Colombia',
+          paragraphs: [
+            'Durante los últimos años muchas empresas adoptaron herramientas de inteligencia artificial aisladas que respondían preguntas sueltas pero no ejecutaban procesos reales ni se comunicaban entre áreas.',
+            'En Colombia está tomando fuerza un modelo distinto: oficinas virtuales estructuradas donde agentes especializados colaboran entre sí bajo supervisión humana para mantener alineadas la operación, la administración y las finanzas.',
+            'Con NEXUS SYNOR, tanto emprendedores que lanzan una empresa digital como pymes en expansión pueden articular sus flujos diarios sin multiplicar costos operativos.'
+          ]
+        },
+        n3: {
+          cat: 'INTEGRACIÓN EMPRESARIAL',
+          date: '12 NOV 2026 · 3 MIN DE LECTURA',
+          image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
+          fallback: 'https://placehold.co/900x420/0D1317/10B981?text=MediaHub+%C2%B7+Integraci%C3%B3n',
+          title: 'Por qué modernizar sistemas por capas supera a reemplazar todo el software desde cero',
+          paragraphs: [
+            'Intentar sustituir de golpe todos los sistemas de una compañía suele derivar en meses de sobrecostos, curvas de aprendizaje traumáticas y resistencia interna.',
+            'La modernización por capas permite conservar aquello que ya funciona en cada sede o unidad de negocio mientras se conectan puentes de automatización y visibilidad centralizada como MediaHub.',
+            'De esta manera, la transformación digital ocurre en paralelo a la operación diaria, protegiendo tanto la continuidad del servicio como la inversión previa de la empresa.'
+          ]
+        }
+      },
+      en: {
+        n1: {
+          cat: 'BROADCAST & TV',
+          date: 'NOV 22, 2026 · 4 MIN READ',
+          image: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1000&q=80',
+          fallback: 'https://placehold.co/900x420/0D1317/10B981?text=InTake+Suite+%C2%B7+Broadcast',
+          title: 'Hybrid TV workflows: how to automate ingest without replacing your editing suites',
+          paragraphs: [
+            'In the daily operations of television channels and production houses, one of the biggest bottlenecks still occurs before editing even begins: receiving footage from correspondents, field crews, and internal studios in multiple formats, renaming files manually, and checking audio levels.',
+            'Today’s leading broadcast engineering approach does not discard existing editing bays or storage; instead, it introduces an intelligent middle layer like InTake Suite that standardizes, validates, and routes every file the moment it arrives.',
+            'By integrating directly onto existing infrastructure, technical teams eliminate live human errors and gain up to 65% faster turnaround from capture to broadcast.'
+          ]
+        },
+        n2: {
+          cat: 'ENTERPRISE AI · COLOMBIA',
+          date: 'NOV 18, 2026 · 5 MIN READ',
+          image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=80',
+          fallback: 'https://placehold.co/900x420/0D1317/10B981?text=NEXUS+SYNOR+%C2%B7+IA',
+          title: 'From isolated chatbots to virtual offices with coordinated AI agents in Colombia',
+          paragraphs: [
+            'Over the past few years, many companies adopted isolated AI tools that answered standalone questions but failed to execute real processes or communicate across departments.',
+            'In Colombia, a new model is gaining momentum: structured virtual offices where specialized agents collaborate under human supervision to keep operations, administration, and finance aligned.',
+            'With NEXUS SYNOR, both entrepreneurs launching a digital business and growing SMBs can coordinate daily workflows without multiplying operational overhead.'
+          ]
+        },
+        n3: {
+          cat: 'ENTERPRISE INTEGRATION',
+          date: 'NOV 12, 2026 · 3 MIN READ',
+          image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
+          fallback: 'https://placehold.co/900x420/0D1317/10B981?text=MediaHub+%C2%B7+Integration',
+          title: 'Why layered system modernization outperforms replacing all software from scratch',
+          paragraphs: [
+            'Attempting to rip and replace every system across a company at once often leads to months of cost overruns, steep learning curves, and internal friction.',
+            'Layered modernization preserves what already works in each branch or business unit while connecting automation bridges and centralized visibility such as MediaHub.',
+            'As a result, digital transformation unfolds alongside daily operations—protecting both service continuity and the company’s prior technology investment.'
+          ]
+        }
+      }
+    };
+
+    function setLanguage(lang) {
+      if (!i18n[lang]) return;
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.title = i18n[lang].pageTitle;
+
+      // Actualizar estado visual de botones ES / EN (escritorio y móvil)
+      ['es', 'en'].forEach(code => {
+        const isActive = code === lang;
+        ['', '-mobile'].forEach(suffix => {
+          const btn = document.getElementById(`lang-btn-${code}${suffix}`);
+          if (!btn) return;
+          if (isActive) {
+            btn.classList.add('bg-emerald-500', 'text-obsidian-950', 'font-bold');
+            btn.classList.remove('text-slate-400', 'hover:text-white', 'font-medium');
+          } else {
+            btn.classList.remove('bg-emerald-500', 'text-obsidian-950', 'font-bold');
+            btn.classList.add('text-slate-400', 'hover:text-white', 'font-medium');
+          }
+        });
+      });
+
+      // Traducir textos simples
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key] !== undefined) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+
+      // Traducir elementos con HTML interno
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (i18n[lang][key] !== undefined) {
+          el.innerHTML = i18n[lang][key];
+        }
+      });
+
+      // Traducir placeholders
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (i18n[lang][key] !== undefined) {
+          el.setAttribute('placeholder', i18n[lang][key]);
+        }
+      });
+
+      // Actualizar telemetría activa del diagrama Hero
+      const telemetryEl = document.getElementById('core-telemetry');
+      if (telemetryEl && telemetryMessages[lang][currentNodeKey]) {
+        telemetryEl.textContent = telemetryMessages[lang][currentNodeKey];
+      }
+
+      // Actualizar enlace de WhatsApp
+      const waLink = document.getElementById('whatsapp-link');
+      if (waLink && i18n[lang].whatsappUrl) {
+        waLink.href = i18n[lang].whatsappUrl;
+      }
+
+      try {
+        localStorage.setItem('synor_lang', lang);
+      } catch (e) {}
+    }
+
+    // 0. Preloader Minimalista (Fade-out suave)
+    window.addEventListener('load', () => {
+      const preloader = document.getElementById('synor-preloader');
+      if (!preloader) return;
+      setTimeout(() => {
+        preloader.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+          preloader.remove();
+        }, 520);
+      }, 1050);
+    });
+
+    // 1. Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // 2. Hero Interactive Integration Selector
+    function highlightNode(key) {
+      currentNodeKey = key;
+      document.querySelectorAll('.node-card').forEach(card => {
+        card.classList.remove('border-emerald-400', 'bg-emerald-950/25');
+        card.classList.add('border-white/10');
+      });
+      const activeCard = document.getElementById(`node-${key}`);
+      if (activeCard) {
+        activeCard.classList.remove('border-white/10');
+        activeCard.classList.add('border-emerald-400', 'bg-emerald-950/25');
+      }
+      const telemetryEl = document.getElementById('core-telemetry');
+      if (telemetryEl && telemetryMessages[currentLang][key]) {
+        telemetryEl.textContent = telemetryMessages[currentLang][key];
+      }
+    }
+
+    // 3. Interactive Use Case Tabs
+    function switchUseCase(tabKey) {
+      document.querySelectorAll('.usecase-tab').forEach(btn => {
+        btn.classList.remove('bg-emerald-500', 'text-obsidian-950', 'font-semibold');
+        btn.classList.add('text-slate-300');
+        btn.setAttribute('aria-selected', 'false');
+      });
+      const activeTab = document.getElementById(`tab-${tabKey}`);
+      activeTab.classList.remove('text-slate-300');
+      activeTab.classList.add('bg-emerald-500', 'text-obsidian-950', 'font-semibold');
+      activeTab.setAttribute('aria-selected', 'true');
+
+      document.querySelectorAll('.usecase-panel').forEach(panel => {
+        panel.classList.add('hidden');
+      });
+      document.getElementById(`panel-${tabKey}`).classList.remove('hidden');
+    }
+
+    // 4. Product Details Modal Logic
+    const productModal = document.getElementById('product-modal');
+    function openProductModal(key) {
+      const langPack = productData[currentLang] || productData.es;
+      const data = langPack[key];
+      if (!data) return;
+
+      document.getElementById('pm-badge').textContent = data.badge;
+      document.getElementById('pm-title').textContent = data.title;
+      document.getElementById('pm-desc').textContent = data.desc;
+
+      const specsList = document.getElementById('pm-specs');
+      specsList.innerHTML = '';
+      data.specs.forEach(spec => {
+        const li = document.createElement('li');
+        li.className = 'flex items-start gap-2.5';
+        li.innerHTML = `
+          <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/>
+          </svg>
+          <span>${spec}</span>
+        `;
+        specsList.appendChild(li);
+      });
+
+      document.getElementById('pm-cta').onclick = () => {
+        closeProductModal();
+        const prefix = currentLang === 'en' ? 'Assess integration' : 'Evaluar integración';
+        openDiagnosticModal(`${prefix} · ${data.title}`, data.solutionOption);
+      };
+
+      productModal.classList.remove('hidden');
+      productModal.classList.add('flex');
+    }
+
+    function closeProductModal() {
+      productModal.classList.add('hidden');
+      productModal.classList.remove('flex');
+    }
+
+    // 5. Advisor Modal Logic
+    const diagnosticModal = document.getElementById('diagnostic-modal');
+    function openDiagnosticModal(titleKeyOrText = 'evaluate', defaultSolution = null) {
+      const titleMap = diagnosticModalTitles[currentLang] || diagnosticModalTitles.es;
+      const resolvedTitle = titleMap[titleKeyOrText] || titleKeyOrText;
+
+      document.getElementById('dm-title').textContent = resolvedTitle;
+      document.getElementById('diagnostic-confirmation').classList.add('hidden');
+      document.getElementById('diagnostic-form').classList.remove('hidden');
+
+      if (defaultSolution) {
+        document.getElementById('dm-solution').value = defaultSolution;
+      }
+
+      diagnosticModal.classList.remove('hidden');
+      diagnosticModal.classList.add('flex');
+      mobileMenu.classList.add('hidden');
+    }
+
+    function closeDiagnosticModal() {
+      diagnosticModal.classList.add('hidden');
+      diagnosticModal.classList.remove('flex');
+    }
+
+    // Handle Advisor Form Submit
+    document.getElementById('diagnostic-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      this.classList.add('hidden');
+      document.getElementById('diagnostic-confirmation').classList.remove('hidden');
+    });
+
+    // 6. NEXUS SYNOR Early Access Form Submit
+    const nexusForm = document.getElementById('nexus-form');
+    if (nexusForm) {
+      nexusForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('nx-name').value.trim();
+        const company = document.getElementById('nx-company').value.trim();
+        const profileSelect = document.getElementById('nx-profile');
+        const profileLabel = profileSelect.options[profileSelect.selectedIndex].text;
+
+        const confirmBox = document.getElementById('nexus-confirmation');
+        const confirmText = document.getElementById('nexus-confirmation-text');
+        if (currentLang === 'en') {
+          confirmText.textContent = `Thank you, ${name}. We registered "${company}" under: "${profileLabel}". We will notify you as soon as pilot spots open in Colombia.`;
+        } else {
+          confirmText.textContent = `Gracias, ${name}. Registramos a "${company}" con la opción: "${profileLabel}". Te avisaremos cuando abramos cupos en Colombia.`;
+        }
+
+        confirmBox.classList.remove('hidden');
+        this.reset();
+      });
+    }
+
+    // 7. Legal Documents Modal (Colombia)
+    const legalModal = document.getElementById('legal-modal');
+    function openLegalModal(docKey) {
+      const langDocs = legalDocuments[currentLang] || legalDocuments.es;
+      const doc = langDocs[docKey];
+      if (!doc || !legalModal) return;
+
+      document.getElementById('lm-badge').textContent = doc.badge;
+      document.getElementById('lm-title').textContent = doc.title;
+      document.getElementById('lm-updated').textContent = doc.updated;
+
+      const bodyEl = document.getElementById('lm-body');
+      bodyEl.innerHTML = '';
+      doc.sections.forEach(sec => {
+        const block = document.createElement('div');
+        block.className = 'p-4 rounded-xl bg-obsidian-900/90 border border-white/[0.07] space-y-1.5';
+        block.innerHTML = `
+          <h4 class="font-display font-bold text-base text-emerald-300">${sec.heading}</h4>
+          <p class="text-sm text-slate-300 leading-relaxed">${sec.text}</p>
+        `;
+        bodyEl.appendChild(block);
+      });
+
+      legalModal.classList.remove('hidden');
+      legalModal.classList.add('flex');
+    }
+
+    function closeLegalModal() {
+      if (!legalModal) return;
+      legalModal.classList.add('hidden');
+      legalModal.classList.remove('flex');
+    }
+
+    // 7.5 News Article Modal & Newsletter Subscription
+    const newsModal = document.getElementById('news-modal');
+    function openNewsModal(articleKey) {
+      const langPack = newsArticles[currentLang] || newsArticles.es;
+      const article = langPack[articleKey];
+      if (!article || !newsModal) return;
+
+      document.getElementById('nm-cat').textContent = article.cat;
+      document.getElementById('nm-date').textContent = article.date;
+      document.getElementById('nm-title').textContent = article.title;
+
+      const bodyEl = document.getElementById('nm-body');
+      bodyEl.innerHTML = '';
+
+      if (article.image) {
+        const imgWrapper = document.createElement('div');
+        imgWrapper.className = 'w-full h-48 sm:h-56 rounded-xl overflow-hidden bg-obsidian-900 border border-white/10 mb-2';
+        imgWrapper.innerHTML = `<img src="${article.image}" onerror="this.onerror=null;this.src='${article.fallback}';" alt="${article.title}" class="w-full h-full object-cover" />`;
+        bodyEl.appendChild(imgWrapper);
+      }
+
+      article.paragraphs.forEach(pText => {
+        const p = document.createElement('p');
+        p.textContent = pText;
+        bodyEl.appendChild(p);
+      });
+
+      newsModal.classList.remove('hidden');
+      newsModal.classList.add('flex');
+    }
+
+    function closeNewsModal() {
+      if (!newsModal) return;
+      newsModal.classList.add('hidden');
+      newsModal.classList.remove('flex');
+    }
+
+    const newsletterForm = document.getElementById('newsletter-form');
+    if (newsletterForm) {
+      newsletterForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = document.getElementById('nl-email').value.trim();
+        const confirmBox = document.getElementById('newsletter-confirmation');
+        const confirmText = document.getElementById('newsletter-confirmation-text');
+
+        if (currentLang === 'en') {
+          confirmText.textContent = `We registered ${email} to SynorCloud Insights. You will receive our next biweekly edition with tech news and practical automation guides.`;
+        } else {
+          confirmText.textContent = `Registramos ${email} en SynorCloud Insights. Recibirás nuestra próxima edición quincenal con noticias tech y guías prácticas de automatización.`;
+        }
+
+        this.classList.add('hidden');
+        confirmBox.classList.remove('hidden');
+      });
+    }
+
+    // 8. Luz Glow Ambiental que sigue el cursor
+    const glowWrapper = document.getElementById('cursor-glow-wrapper');
+    const glowOuter = document.getElementById('cursor-glow-outer');
+    const glowInner = document.getElementById('cursor-glow-inner');
+
+    if (glowWrapper && glowOuter && glowInner) {
+      let targetX = window.innerWidth / 2;
+      let targetY = window.innerHeight / 2;
+      let currentX = targetX;
+      let currentY = targetY;
+
+      window.addEventListener('mousemove', (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+        glowWrapper.classList.remove('opacity-0');
+        glowWrapper.classList.add('opacity-100');
+      });
+
+      document.addEventListener('mouseleave', () => {
+        glowWrapper.classList.remove('opacity-100');
+        glowWrapper.classList.add('opacity-0');
+      });
+
+      function animateGlow() {
+        currentX += (targetX - currentX) * 0.12;
+        currentY += (targetY - currentY) * 0.12;
+        glowOuter.style.left = `${currentX}px`;
+        glowOuter.style.top = `${currentY}px`;
+        glowInner.style.left = `${currentX}px`;
+        glowInner.style.top = `${currentY}px`;
+        requestAnimationFrame(animateGlow);
+      }
+      animateGlow();
+    }
+
+    // Inicializar idioma guardado si existe
+    try {
+      const savedLang = localStorage.getItem('synor_lang');
+      if (savedLang && (savedLang === 'es' || savedLang === 'en')) {
+        setLanguage(savedLang);
+      }
+    } catch (e) {}
+
+    // Close modals on backdrop click or Escape key
+    window.addEventListener('click', (e) => {
+      if (e.target === productModal) closeProductModal();
+      if (e.target === diagnosticModal) closeDiagnosticModal();
+      if (e.target === legalModal) closeLegalModal();
+      if (e.target === newsModal) closeNewsModal();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProductModal();
+        closeDiagnosticModal();
+        closeLegalModal();
+        closeNewsModal();
+      }
+    });
+  </script>
+</body>
+</html>

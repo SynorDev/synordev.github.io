@@ -1,0 +1,103 @@
+  <!-- ==================== PANEL CMS DE NOTICIAS (ADMIN) ==================== -->
+  <div id="news-admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="relative w-full max-w-5xl max-h-[90vh] flex flex-col rounded-2xl bg-obsidian-800 border border-emerald-500/35 shadow-2xl overflow-hidden">
+      <!-- Header del Panel -->
+      <div class="p-5 sm:p-6 border-b border-white/[0.08] bg-obsidian-900/90 flex items-center justify-between gap-4">
+        <div>
+          <span class="font-mono text-[11px] text-emerald-400 uppercase tracking-widest">// SynorCloud CMS · Editor de Noticias</span>
+          <h3 class="font-display font-bold text-xl sm:text-2xl text-white mt-0.5">Crear y administrar noticias</h3>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="cms-export-btn" class="px-3.5 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-emerald-500/35 text-emerald-300 font-mono text-xs transition-all cursor-pointer">
+            Exportar news.json
+          </button>
+          <button type="button" onclick="closeNewsAdmin()" aria-label="Cerrar" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cuerpo del CMS -->
+      <div class="p-5 sm:p-6 overflow-y-auto grid lg:grid-cols-12 gap-6">
+        <!-- Columna Izquierda: Formulario de Redacción -->
+        <form id="cms-news-form" class="lg:col-span-7 space-y-4">
+          <input type="hidden" id="cms-id" />
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Producto / Etiqueta</label>
+              <input type="text" id="cms-product" required placeholder="Ej. InTake Suite, MediaHub, NEXUS SYNOR"
+                     class="w-full px-3.5 py-2 rounded-xl bg-obsidian-900 border border-white/10 focus:border-emerald-400 focus:outline-none text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">URL de Imagen</label>
+              <input type="url" id="cms-image" placeholder="https://images.unsplash.com/..."
+                     class="w-full px-3.5 py-2 rounded-xl bg-obsidian-900 border border-white/10 focus:border-emerald-400 focus:outline-none text-sm text-white" />
+            </div>
+          </div>
+
+          <!-- Bloque Español -->
+          <div class="p-4 rounded-xl bg-obsidian-900/70 border border-white/[0.07] space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-emerald-400 uppercase">Contenido en Español (ES)</span>
+            </div>
+            <div class="grid sm:grid-cols-3 gap-2.5">
+              <input type="text" id="cms-es-cat" required placeholder="Categoría (ej. IA · CO)"
+                     class="px-3 py-2 rounded-lg bg-obsidian-800 border border-white/10 focus:border-emerald-400 focus:outline-none text-xs text-white" />
+              <input type="text" id="cms-es-date" required placeholder="Fecha (ej. 25 NOV 2026)"
+                     class="px-3 py-2 rounded-lg bg-obsidian-800 border border-white/10 focus:border-emerald-400 focus:outline-none text-xs text-white" />
+              <input type="text" id="cms-es-read" required placeholder="Lectura (ej. 4 MIN DE LECTURA)"
+                     class="px-3 py-2 rounded-lg bg-obsidian-800 border border-white/10 focus:border-emerald-400 focus:outline-none text-xs text-white" />
+            </div>
+            <input type="text" id="cms-es-title" required placeholder="Título de la noticia (ES) *"
+                   class="w-full px-3 py-2 rounded-lg bg-obsidian-800 border border-white/10 focus:border-emerald-400 focus:outline-none text-sm text-white" />
+            <textarea id="cms-es-summary" rows="2" required placeholder="Resumen corto para la tarjeta (ES) *"
+                      class="w-full px-3 py-2 rounded-lg bg-obsidian-800 border border-white/10 focus:border-emerald-400 focus:outline-none text-xs text-white"></textarea>
+            <textarea id="cms-es-paragraphs" rows="4" required placeholder="Cuerpo del artículo (ES). Separa cada párrafo con una línea en blanco."
+                      class="w-full px-3 py-2 rounded-lg bg-obsidian-800 border border-white/10 focus:border-emerald-400 focus:outline-none text-xs text-white"></textarea>
+          </div>
+
+          <!-- Bloque Inglés (opcional: si se deja vacío usa ES) -->
+          <details class="p-4 rounded-xl bg-obsidian-900/50 border border-white/[0.07]">
+            <summary class="font-mono text-xs text-slate-300 uppercase cursor-pointer select-none">
+              Contenido en Inglés (EN) — opcional (si se omite usa ES)
+            </summary>
+            <div class="space-y-3 mt-3">
+              <div class="grid sm:grid-cols-3 gap-2.5">
+                <input type="text" id="cms-en-cat" placeholder="Category (e.g. AI · CO)"
+                       class="px-3 py-2 rounded-lg bg-obsidian-800 border border-white/10 focus:border-emerald-400 focus:outline-none text-xs text-white" />
+                <input type="text" id="cms-en-date" placeholder="Date (e.g. NOV 25, 2026)"
+                       class="px-3 py-2 rounded-lg bg-obsidian-800 border border-white/10 focus:border-emerald-400 focus:outline-none text-xs text-white" />
+                <input type="text" id="cms-en-read" placeholder="Read time (e.g. 4 MIN READ)"
+                       class="px-3 py-2 rounded-lg bg-obsidian-800 border border-white/10 focus:border-emerald-400 focus:outline-none text-xs text-white" />
+              </div>
+              <input type="text" id="cms-en-title" placeholder="Article title (EN)"
+                     class="w-full px-3 py-2 rounded-lg bg-obsidian-800 border border-white/10 focus:border-emerald-400 focus:outline-none text-sm text-white" />
+              <textarea id="cms-en-summary" rows="2" placeholder="Short summary (EN)"
+                        class="w-full px-3 py-2 rounded-lg bg-obsidian-800 border border-white/10 focus:border-emerald-400 focus:outline-none text-xs text-white"></textarea>
+              <textarea id="cms-en-paragraphs" rows="3" placeholder="Article paragraphs (EN), separated by blank lines."
+                        class="w-full px-3 py-2 rounded-lg bg-obsidian-800 border border-white/10 focus:border-emerald-400 focus:outline-none text-xs text-white"></textarea>
+            </div>
+          </details>
+
+          <div class="flex items-center gap-3">
+            <button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-semibold text-sm transition-all shadow-emerald-subtle cursor-pointer">
+              Publicar noticia en la web
+            </button>
+            <button type="button" id="cms-reset-btn" class="px-4 py-3 rounded-xl bg-obsidian-900 hover:bg-obsidian-700 border border-white/10 text-slate-300 text-sm cursor-pointer">
+              Limpiar
+            </button>
+          </div>
+          <p id="cms-status-msg" class="hidden text-xs text-emerald-300 font-mono"></p>
+        </form>
+
+        <!-- Columna Derecha: Lista de Noticias Existentes -->
+        <div class="lg:col-span-5 flex flex-col">
+          <h4 class="font-display font-bold text-sm text-white uppercase tracking-wider mb-3">Noticias publicadas</h4>
+          <div id="cms-articles-list" class="space-y-3 overflow-y-auto pr-1 max-h-[520px]"></div>
+        </div>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,4 @@
+/* CursorGlow component styles */
+#cursor-glow-wrapper {
+  will-change: opacity;
+}

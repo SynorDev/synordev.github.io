@@ -1,0 +1,157 @@
+  <!-- ==================== 2.8 ASÍ ES COMO OPERAMOS (FLUJO EN 5 PASOS) ==================== -->
+  <section id="asi-operamos" class="py-20 lg:py-28 bg-obsidian-900 border-t border-white/[0.06] relative overflow-hidden">
+    <!-- Glow ambiental sutil -->
+    <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[260px] bg-emerald-500/[0.06] blur-[120px] rounded-full"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- Encabezado de sección -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+        <div class="max-w-3xl">
+          <span data-i18n="flow.eyebrow" class="font-mono text-xs font-medium tracking-widest text-emerald-400 uppercase">// Metodología de Integración</span>
+          <h2 data-i18n="flow.title" class="font-display font-bold text-3xl sm:text-4xl text-white mt-2.5 tracking-tight">
+            Así es como operamos: integramos sin frenar tu negocio
+          </h2>
+          <p data-i18n="flow.subtitle" class="text-slate-400 mt-3 text-base sm:text-lg">
+            Seguimos un proceso ordenado en 5 pasos para acoplar nuestras soluciones a tus herramientas actuales, garantizando continuidad operativa desde el primer día.
+          </p>
+        </div>
+
+        <button onclick="openDiagnosticModal('step1')" class="self-start lg:self-end px-5 py-3 rounded-xl bg-obsidian-800 hover:bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 hover:border-emerald-400 font-medium text-sm transition-all flex items-center gap-2 shrink-0 cursor-pointer">
+          <span data-i18n="flow.cta">Iniciar con el Paso 01</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Flujo Visual de 5 Pasos Conectados -->
+      <div class="relative">
+        <!-- Línea conectora horizontal en pantallas grandes -->
+        <div class="hidden xl:block absolute top-11 left-[9%] right-[9%] h-px bg-gradient-to-r from-emerald-500/20 via-emerald-400/60 to-emerald-500/20 z-0"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 relative z-10">
+          
+          <!-- Paso 1 -->
+          <div class="group rounded-2xl bg-obsidian-800/95 border border-white/10 hover:border-emerald-500/50 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="w-10 h-10 rounded-xl bg-obsidian-950 border border-emerald-500/45 text-emerald-400 font-mono font-bold text-sm flex items-center justify-center shadow-emerald-subtle group-hover:bg-emerald-500 group-hover:text-obsidian-950 transition-colors">
+                  01
+                </span>
+                <span data-i18n="flow.s1Tag" class="font-mono text-[10px] tracking-wider uppercase text-slate-400 px-2 py-0.5 rounded bg-obsidian-900 border border-white/[0.06]">
+                  Levantamiento
+                </span>
+              </div>
+              <h3 data-i18n="flow.s1Title" class="font-display font-bold text-lg text-white leading-snug">
+                Diagnóstico de lo que ya tienes
+              </h3>
+              <p data-i18n="flow.s1Desc" class="text-sm text-slate-300/90 leading-relaxed mt-2.5">
+                Revisamos tus sistemas, equipos y flujos actuales sin detener tu operación diaria para detectar qué conservar y dónde optimizar.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-white/[0.06] flex items-center justify-between text-[11px] font-mono text-emerald-400">
+              <span data-i18n="flow.s1Footer">SIN INTERRUPCIONES</span>
+              <span>→</span>
+            </div>
+          </div>
+
+          <!-- Paso 2 -->
+          <div class="group rounded-2xl bg-obsidian-800/95 border border-white/10 hover:border-emerald-500/50 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="w-10 h-10 rounded-xl bg-obsidian-950 border border-emerald-500/45 text-emerald-400 font-mono font-bold text-sm flex items-center justify-center shadow-emerald-subtle group-hover:bg-emerald-500 group-hover:text-obsidian-950 transition-colors">
+                  02
+                </span>
+                <span data-i18n="flow.s2Tag" class="font-mono text-[10px] tracking-wider uppercase text-slate-400 px-2 py-0.5 rounded bg-obsidian-900 border border-white/[0.06]">
+                  Conexión
+                </span>
+              </div>
+              <h3 data-i18n="flow.s2Title" class="font-display font-bold text-lg text-white leading-snug">
+                Diseño del puente de integración
+              </h3>
+              <p data-i18n="flow.s2Desc" class="text-sm text-slate-300/90 leading-relaxed mt-2.5">
+                Definimos exactamente cómo conectar tus herramientas existentes con nuestra capa de automatización para eliminar reprocesos.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-white/[0.06] flex items-center justify-between text-[11px] font-mono text-emerald-400">
+              <span data-i18n="flow.s2Footer">A TU MEDIDA</span>
+              <span>→</span>
+            </div>
+          </div>
+
+          <!-- Paso 3 -->
+          <div class="group rounded-2xl bg-obsidian-800/95 border border-white/10 hover:border-emerald-500/50 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="w-10 h-10 rounded-xl bg-obsidian-950 border border-emerald-500/45 text-emerald-400 font-mono font-bold text-sm flex items-center justify-center shadow-emerald-subtle group-hover:bg-emerald-500 group-hover:text-obsidian-950 transition-colors">
+                  03
+                </span>
+                <span data-i18n="flow.s3Tag" class="font-mono text-[10px] tracking-wider uppercase text-slate-400 px-2 py-0.5 rounded bg-obsidian-900 border border-white/[0.06]">
+                  Validación
+                </span>
+              </div>
+              <h3 data-i18n="flow.s3Title" class="font-display font-bold text-lg text-white leading-snug">
+                Implementación por etapas en paralelo
+              </h3>
+              <p data-i18n="flow.s3Desc" class="text-sm text-slate-300/90 leading-relaxed mt-2.5">
+                Activamos y probamos el flujo en un entorno seguro mientras tu equipo sigue operando con normalidad y cero riesgos.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-white/[0.06] flex items-center justify-between text-[11px] font-mono text-emerald-400">
+              <span data-i18n="flow.s3Footer">ENTORNO SEGURO</span>
+              <span>→</span>
+            </div>
+          </div>
+
+          <!-- Paso 4 -->
+          <div class="group rounded-2xl bg-obsidian-800/95 border border-white/10 hover:border-emerald-500/50 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="w-10 h-10 rounded-xl bg-obsidian-950 border border-emerald-500/45 text-emerald-400 font-mono font-bold text-sm flex items-center justify-center shadow-emerald-subtle group-hover:bg-emerald-500 group-hover:text-obsidian-950 transition-colors">
+                  04
+                </span>
+                <span data-i18n="flow.s4Tag" class="font-mono text-[10px] tracking-wider uppercase text-slate-400 px-2 py-0.5 rounded bg-obsidian-900 border border-white/[0.06]">
+                  Adopción
+                </span>
+              </div>
+              <h3 data-i18n="flow.s4Title" class="font-display font-bold text-lg text-white leading-snug">
+                Puesta en marcha y acompañamiento
+              </h3>
+              <p data-i18n="flow.s4Desc" class="text-sm text-slate-300/90 leading-relaxed mt-2.5">
+                Realizamos una transición fluida con capacitación práctica para tus áreas operativa, administrativa o de producción.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-white/[0.06] flex items-center justify-between text-[11px] font-mono text-emerald-400">
+              <span data-i18n="flow.s4Footer">SOPORTE CERCANO</span>
+              <span>→</span>
+            </div>
+          </div>
+
+          <!-- Paso 5 -->
+          <div class="group rounded-2xl bg-gradient-to-b from-emerald-950/30 to-obsidian-800/95 border border-emerald-500/40 hover:border-emerald-400 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-emerald-subtle">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="w-10 h-10 rounded-xl bg-emerald-500 text-obsidian-950 font-mono font-bold text-sm flex items-center justify-center shadow-emerald-subtle">
+                  05
+                </span>
+                <span data-i18n="flow.s5Tag" class="font-mono text-[10px] tracking-wider uppercase text-emerald-300 px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30">
+                  Evolución
+                </span>
+              </div>
+              <h3 data-i18n="flow.s5Title" class="font-display font-bold text-lg text-white leading-snug">
+                Medición y crecimiento continuo
+              </h3>
+              <p data-i18n="flow.s5Desc" class="text-sm text-slate-200/90 leading-relaxed mt-2.5">
+                Evaluamos los tiempos ahorrados y preparamos el terreno para escalar con nuevas automatizaciones o agentes de IA.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-emerald-500/20 flex items-center justify-between text-[11px] font-mono text-emerald-300">
+              <span data-i18n="flow.s5Footer">ESCALA CONTINUA</span>
+              <span>✓</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>

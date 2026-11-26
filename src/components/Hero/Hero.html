@@ -1,0 +1,177 @@
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 tech-grid overflow-hidden">
+    <!-- Glows ambientales esmeralda -->
+    <div class="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[680px] h-[340px] bg-emerald-500/10 blur-[120px] rounded-full"></div>
+    <div class="pointer-events-none absolute top-1/3 right-0 w-[360px] h-[360px] bg-emerald-400/5 blur-[100px] rounded-full"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-7">
+          <!-- Badge claro -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 shadow-emerald-subtle">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span data-i18n="hero.badge" class="font-mono text-[11px] sm:text-xs font-medium tracking-wider text-emerald-300 uppercase">
+              Integración · Transformación · Optimización de Procesos
+            </span>
+          </div>
+
+          <h1 data-i18n-html="hero.title" class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] text-white tracking-tight leading-[1.12]">
+            Transformamos y optimizamos los procesos de tu empresa <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-emerald-400 to-teal-300">sin empezar desde cero.</span>
+          </h1>
+
+          <p data-i18n="hero.subtitle" class="text-base sm:text-lg text-slate-300/90 leading-relaxed max-w-2xl">
+            Creamos soluciones a la medida de tus necesidades reales e integramos nuestras herramientas con lo que tu organización ya tiene funcionando: desde la recepción de video en televisión y la gestión de múltiples sedes, hasta oficinas virtuales con agentes de IA en Colombia.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-1">
+            <button onclick="openDiagnosticModal('evaluate')" class="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-semibold text-sm sm:text-base transition-all shadow-emerald-glow flex items-center justify-center gap-2 cursor-pointer">
+              <span data-i18n="hero.ctaPrimary">Evaluar mis procesos</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+              </svg>
+            </button>
+
+            <a href="#como-funciona" class="px-6 py-3.5 rounded-xl bg-obsidian-800/90 hover:bg-obsidian-700 text-slate-200 border border-white/10 hover:border-emerald-500/40 font-medium text-sm sm:text-base transition-all flex items-center justify-center gap-2">
+              <span data-i18n="hero.ctaSecondary">Conocer nuestra filosofía</span>
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Pilares de filosofía rápida -->
+          <div class="pt-4 grid grid-cols-3 gap-4 border-t border-white/[0.07] max-w-xl">
+            <div>
+              <p data-i18n="hero.pillar1Label" class="font-mono text-xs text-emerald-400 uppercase">Sin Reemplazos</p>
+              <p data-i18n="hero.pillar1Text" class="text-sm font-medium text-slate-200 mt-0.5">Aprovecha lo que ya tienes</p>
+            </div>
+            <div>
+              <p data-i18n="hero.pillar2Label" class="font-mono text-xs text-emerald-400 uppercase">A Tu Medida</p>
+              <p data-i18n="hero.pillar2Text" class="text-sm font-medium text-slate-200 mt-0.5">Resuelve tu necesidad real</p>
+            </div>
+            <div>
+              <p data-i18n="hero.pillar3Label" class="font-mono text-xs text-emerald-400 uppercase">Mayor Fluidez</p>
+              <p data-i18n="hero.pillar3Text" class="text-sm font-medium text-slate-200 mt-0.5">Optimiza lo que ya opera</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Integration Diagram -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-2xl bg-obsidian-800/90 border border-white/10 p-5 sm:p-6 shadow-2xl backdrop-blur-sm">
+            <!-- Top Window Bar -->
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/[0.07]">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span data-i18n="diagram.header" class="font-mono text-xs text-slate-300">CONEXIÓN CON TU OPERACIÓN</span>
+              </div>
+              <span data-i18n="diagram.badge" class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                INTEGRACIÓN REAL
+              </span>
+            </div>
+
+            <!-- Interactive Solution Buttons -->
+            <div class="relative space-y-4">
+              <!-- Base actual de la empresa -->
+              <div class="p-3 rounded-xl bg-obsidian-950/90 border border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+                  <span data-i18n="diagram.baseLabel" class="font-mono text-[11px] text-slate-300 uppercase">Tu base actual: Sistemas, equipos y flujos en marcha</span>
+                </div>
+                <span data-i18n="diagram.baseStatus" class="font-mono text-[10px] text-emerald-400">SE CONSERVA</span>
+              </div>
+
+              <div class="grid grid-cols-1 gap-3.5 relative z-10">
+                
+                <!-- Option 1: InTake Suite -->
+                <button type="button" onclick="highlightNode('intake')" id="node-intake" class="node-card text-left w-full p-3.5 rounded-xl bg-obsidian-900/90 border border-white/10 hover:border-emerald-400 transition-all flex items-center justify-between group cursor-pointer">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="font-display font-bold text-sm text-white">InTake Suite</span>
+                        <span data-i18n="diagram.node1Tag" class="font-mono text-[10px] px-1.5 py-0.2 bg-emerald-500/15 text-emerald-300 rounded">TV Y VIDEO</span>
+                      </div>
+                      <p data-i18n="diagram.node1Desc" class="text-xs text-slate-400 mt-0.5">Se conecta a tus equipos actuales para ordenar ingestas</p>
+                    </div>
+                  </div>
+                  <span class="relative flex h-2.5 w-2.5">
+                    <span class="pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+                  </span>
+                </button>
+
+                <!-- Option 2: MediaHub -->
+                <button type="button" onclick="highlightNode('mediahub')" id="node-mediahub" class="node-card text-left w-full p-3.5 rounded-xl bg-obsidian-900/90 border border-white/10 hover:border-emerald-400/70 transition-all flex items-center justify-between group cursor-pointer">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="font-display font-bold text-sm text-white">MediaHub</span>
+                        <span data-i18n="diagram.node2Tag" class="font-mono text-[10px] px-1.5 py-0.2 bg-slate-800 text-slate-300 border border-white/10 rounded">GESTIÓN CENTRAL</span>
+                      </div>
+                      <p data-i18n="diagram.node2Desc" class="text-xs text-slate-400 mt-0.5">Une tus sedes o marcas adaptándose a tu estructura</p>
+                    </div>
+                  </div>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                </button>
+
+                <!-- Option 3: NEXUS SYNOR -->
+                <button type="button" onclick="highlightNode('nexus')" id="node-nexus" class="node-card text-left w-full p-3.5 rounded-xl bg-gradient-to-r from-obsidian-900 to-emerald-950/30 border border-emerald-500/30 hover:border-emerald-400 transition-all flex items-center justify-between group cursor-pointer">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="font-display font-bold text-sm text-white">NEXUS SYNOR</span>
+                        <span data-i18n="diagram.node3Tag" class="font-mono text-[10px] px-1.5 py-0.2 bg-emerald-500/20 text-emerald-300 rounded">IA · COLOMBIA</span>
+                      </div>
+                      <p data-i18n="diagram.node3Desc" class="text-xs text-slate-400 mt-0.5">Oficinas virtuales con agentes de IA para escalar</p>
+                    </div>
+                  </div>
+                  <span data-i18n="diagram.node3Status" class="font-mono text-[10px] text-emerald-400">PRONTO</span>
+                </button>
+              </div>
+
+              <!-- Animated Connector Bridge -->
+              <div class="flex justify-center py-1">
+                <svg class="w-24 h-7 text-emerald-500" viewBox="0 0 100 28" fill="none">
+                  <line x1="20" y1="0" x2="50" y2="26" stroke="currentColor" stroke-width="1.5" class="animate-dash"/>
+                  <line x1="50" y1="0" x2="50" y2="26" stroke="currentColor" stroke-width="1.5" class="animate-dash"/>
+                  <line x1="80" y1="0" x2="50" y2="26" stroke="currentColor" stroke-width="1.5" class="animate-dash"/>
+                </svg>
+              </div>
+
+              <!-- SynorCloud Summary Box -->
+              <div class="p-4 rounded-xl bg-gradient-to-br from-emerald-500/15 via-obsidian-900 to-obsidian-900 border border-emerald-400/50 shadow-emerald-subtle">
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <p data-i18n="diagram.resultTitle" class="font-display font-bold text-sm text-white">Resultado sobre tu operación</p>
+                    <p id="core-telemetry" class="font-mono text-[11px] text-emerald-300 mt-0.5">
+                      SynorCloud: Conectamos tus flujos de medios, sedes empresariales y agentes de IA sobre lo que ya tienes operando.
+                    </p>
+                  </div>
+                  <span data-i18n="diagram.resultTag" class="font-mono text-[10px] text-slate-400 hidden sm:inline shrink-0">SIN FRICCIÓN</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>

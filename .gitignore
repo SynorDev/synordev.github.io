@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+*.log
+
+# Home Server
+home-server/node_modules/
+home-server/.env
+home-server/data/
+
+# Home Workstation
+home-workstation/whisper/.venv/
+home-workstation/whisper/venv/
+home-workstation/whisper/.env
+home-workstation/whisper/__pycache__/

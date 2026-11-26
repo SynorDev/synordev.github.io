@@ -1,0 +1,22 @@
+  <!-- ==================== PRELOADER MINIMALISTA ==================== -->
+  <div id="synor-preloader" aria-live="polite" class="fixed inset-0 z-[100] bg-obsidian-900 flex flex-col items-center justify-center transition-opacity duration-500 ease-out">
+    <!-- Glow sutil de fondo -->
+    <div class="pointer-events-none absolute w-64 h-64 bg-emerald-500/10 blur-[90px] rounded-full"></div>
+
+    <div class="relative flex flex-col items-center">
+      <!-- Nombre de marca -->
+      <span class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-white">
+        Synor<span class="text-emerald-400">Cloud</span>
+      </span>
+
+      <!-- Línea de progreso minimalista -->
+      <div class="w-40 h-[2px] bg-white/10 rounded-full overflow-hidden mt-4">
+        <div class="w-full h-full bg-gradient-to-r from-transparent via-emerald-400 to-transparent animate-preloader-bar"></div>
+      </div>
+
+      <!-- Indicador breve de estado -->
+      <p data-i18n="preloader.status" class="font-mono text-[11px] tracking-widest text-slate-400 uppercase mt-3">
+        Conectando ecosistema...
+      </p>
+    </div>
+  </div>

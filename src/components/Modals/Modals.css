@@ -1,0 +1,5 @@
+/* Modals component styles */
+#nm-body,
+#lm-body {
+  -webkit-overflow-scrolling: touch;
+}

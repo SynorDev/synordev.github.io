@@ -1,0 +1,4 @@
+/* Preloader component styles */
+#synor-preloader {
+  will-change: opacity;
+}

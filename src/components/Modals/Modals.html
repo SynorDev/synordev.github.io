@@ -1,0 +1,148 @@
+  <!-- ==================== MODAL 1: CÓMO SE INTEGRA CADA SOLUCIÓN ==================== -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="relative w-full max-w-xl rounded-2xl bg-obsidian-800 border border-emerald-500/40 p-6 sm:p-8 shadow-2xl">
+      <button onclick="closeProductModal()" aria-label="Cerrar" class="absolute top-5 right-5 p-2 rounded-lg bg-obsidian-900 text-slate-400 hover:text-white border border-white/10 cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <span id="pm-badge" class="inline-block font-mono text-xs px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-3"></span>
+      <h3 id="pm-title" class="font-display font-bold text-2xl text-white"></h3>
+      <p id="pm-desc" class="text-sm text-slate-300 leading-relaxed mt-3"></p>
+
+      <div class="mt-6 pt-5 border-t border-white/10">
+        <p data-i18n="pm.sectionTitle" class="font-mono text-xs text-emerald-400 uppercase mb-3">Cómo Transforma y Optimiza Tu Operación Actual</p>
+        <ul id="pm-specs" class="space-y-2.5 text-sm text-slate-200"></ul>
+      </div>
+
+      <div class="mt-7 flex flex-col sm:flex-row gap-3">
+        <button id="pm-cta" data-i18n="pm.cta" class="flex-1 py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-semibold text-sm transition-all cursor-pointer">
+          Evaluar integración en mi empresa
+        </button>
+        <button onclick="closeProductModal()" data-i18n="modal.close" class="py-3 px-4 rounded-xl bg-obsidian-900 text-slate-300 border border-white/10 hover:border-white/25 text-sm cursor-pointer">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: EVALUAR MIS PROCESOS ==================== -->
+  <div id="diagnostic-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="relative w-full max-w-lg rounded-2xl bg-obsidian-800 border border-emerald-500/40 p-6 sm:p-8 shadow-2xl">
+      <button onclick="closeDiagnosticModal()" aria-label="Cerrar" class="absolute top-5 right-5 p-2 rounded-lg bg-obsidian-900 text-slate-400 hover:text-white border border-white/10 cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <span data-i18n="dm.eyebrow" class="font-mono text-xs text-emerald-400 uppercase">// Diagnóstico de Integración</span>
+      <h3 id="dm-title" class="font-display font-bold text-2xl text-white mt-1">Evaluar mis procesos</h3>
+      <p data-i18n="dm.subtitle" class="text-xs sm:text-sm text-slate-400 mt-1 mb-5">
+        Cuéntanos qué herramientas usas hoy y qué cuello de botella quieres resolver sin empezar desde cero.
+      </p>
+
+      <form id="diagnostic-form" class="space-y-4">
+        <div>
+          <label data-i18n="dm.labelName" class="block text-xs font-mono text-slate-300 uppercase mb-1">Tu nombre y rol *</label>
+          <input type="text" required data-i18n-placeholder="dm.phName" placeholder="Ej. Andrés Mejía - Director de Operaciones"
+                 class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-white/10 focus:border-emerald-400 focus:outline-none text-sm text-white" />
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label data-i18n="dm.labelCompany" class="block text-xs font-mono text-slate-300 uppercase mb-1">Empresa o canal *</label>
+            <input type="text" required data-i18n-placeholder="dm.phCompany" placeholder="Nombre de tu organización"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-white/10 focus:border-emerald-400 focus:outline-none text-sm text-white" />
+          </div>
+          <div>
+            <label data-i18n="dm.labelEmail" class="block text-xs font-mono text-slate-300 uppercase mb-1">Correo de contacto *</label>
+            <input type="email" required data-i18n-placeholder="dm.phEmail" placeholder="nombre@empresa.com"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-white/10 focus:border-emerald-400 focus:outline-none text-sm text-white" />
+          </div>
+        </div>
+        <div>
+          <label data-i18n="dm.labelArea" class="block text-xs font-mono text-slate-300 uppercase mb-1">¿Qué área quieres optimizar?</label>
+          <select id="dm-solution" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-white/10 focus:border-emerald-400 focus:outline-none text-sm text-white">
+            <option value="InTake Suite" data-i18n="dm.opt1">InTake Suite (Integrar y automatizar ingestas de TV)</option>
+            <option value="MediaHub" data-i18n="dm.opt2">MediaHub (Conectar y centralizar sedes o empresas)</option>
+            <option value="NEXUS SYNOR" data-i18n="dm.opt3">NEXUS SYNOR (Oficinas virtuales con agentes de IA en Colombia)</option>
+            <option value="Integración a medida" data-i18n="dm.opt4">Integración a medida sobre mis herramientas actuales</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="dm.labelDetails" class="block text-xs font-mono text-slate-300 uppercase mb-1">¿Con qué herramientas trabajas hoy y qué deseas mejorar?</label>
+          <textarea rows="3" data-i18n-placeholder="dm.phDetails" placeholder="Ej. Ya tenemos almacenamiento y edición en el canal, pero la recepción de material externo sigue siendo manual..."
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-white/10 focus:border-emerald-400 focus:outline-none text-sm text-white"></textarea>
+        </div>
+        <button type="submit" data-i18n="dm.submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-semibold text-sm transition-all cursor-pointer">
+          Solicitar evaluación de procesos
+        </button>
+      </form>
+
+      <div id="diagnostic-confirmation" class="hidden mt-4 p-4 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-sm text-emerald-200">
+        <p data-i18n="dm.confirmTitle" class="font-semibold text-white">¡Recibimos los datos de tu operación!</p>
+        <p data-i18n="dm.confirmText" class="text-xs mt-1">Un especialista de SynorCloud revisará tu caso para proponerte cómo integrar y optimizar tus procesos actuales sin empezar desde cero.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: DOCUMENTOS LEGALES (COLOMBIA) ==================== -->
+  <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-sm overscroll-contain">
+    <div class="relative w-full max-w-2xl max-h-[92dvh] sm:max-h-[85vh] flex flex-col rounded-2xl bg-obsidian-800 border border-emerald-500/40 shadow-2xl overflow-hidden">
+      <!-- Header fijo del modal legal -->
+      <div class="flex items-start justify-between gap-4 p-4 sm:p-6 border-b border-white/10 bg-obsidian-850 shrink-0">
+        <div>
+          <span id="lm-badge" class="inline-block font-mono text-[11px] px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-1.5"></span>
+          <h3 id="lm-title" class="font-display font-bold text-lg sm:text-2xl text-white"></h3>
+          <p id="lm-updated" class="font-mono text-[11px] text-slate-400 mt-1"></p>
+        </div>
+        <button type="button" onclick="closeLegalModal()" aria-label="Cerrar documento legal" class="p-2 rounded-lg bg-obsidian-900 text-slate-400 hover:text-white border border-white/10 cursor-pointer shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Contenido desplazable -->
+      <div id="lm-body" class="flex-1 min-h-0 p-4 sm:p-6 overflow-y-auto overscroll-contain touch-pan-y space-y-5 text-sm text-slate-300 leading-relaxed"></div>
+
+      <!-- Footer fijo del modal legal -->
+      <div class="p-3 sm:p-4 sm:px-6 border-t border-white/10 bg-obsidian-850 shrink-0 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3">
+        <span data-i18n="lm.footerNote" class="font-mono text-[11px] text-slate-400">República de Colombia · Normativa Vigente</span>
+        <button type="button" onclick="closeLegalModal()" data-i18n="lm.closeBtn" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-semibold text-sm transition-all cursor-pointer">
+          Entendido y cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: LECTURA DE NOTICIA ==================== -->
+  <div id="news-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-sm overscroll-contain">
+    <div class="relative w-full max-w-2xl max-h-[92dvh] sm:max-h-[85vh] flex flex-col rounded-2xl bg-obsidian-800 border border-emerald-500/40 shadow-2xl overflow-hidden">
+      <div class="flex items-start justify-between gap-3 sm:gap-4 p-4 sm:p-6 border-b border-white/10 bg-obsidian-850 shrink-0">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1.5 sm:mb-2">
+            <span id="nm-cat" class="font-mono text-[10px] sm:text-[11px] px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"></span>
+            <span id="nm-date" class="font-mono text-[10px] sm:text-[11px] text-slate-400"></span>
+          </div>
+          <h3 id="nm-title" class="font-display font-bold text-lg sm:text-2xl text-white leading-snug"></h3>
+        </div>
+        <button type="button" onclick="closeNewsModal()" aria-label="Cerrar artículo" class="p-2 rounded-lg bg-obsidian-900 text-slate-400 hover:text-white border border-white/10 cursor-pointer shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="nm-body" class="flex-1 min-h-0 p-4 sm:p-6 overflow-y-auto overscroll-contain touch-pan-y space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed"></div>
+
+      <div class="p-3 sm:p-4 sm:px-6 border-t border-white/10 bg-obsidian-850 shrink-0 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3">
+        <button type="button" onclick="closeNewsModal(); openDiagnosticModal('evaluate');" data-i18n="nm.cta" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-semibold text-sm transition-all cursor-pointer">
+          Aplicar esto en mi empresa
+        </button>
+        <button type="button" onclick="closeNewsModal()" data-i18n="modal.close" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-obsidian-900 text-slate-300 border border-white/10 hover:border-white/25 text-sm cursor-pointer">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>

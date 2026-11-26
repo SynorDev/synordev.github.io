@@ -1,0 +1,102 @@
+  <!-- ==================== 1. NAVBAR ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-obsidian-900/85 backdrop-blur-md border-b border-white/[0.06]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between">
+      <!-- Brand Logo (Solo tipográfico) -->
+      <a href="#" class="flex flex-col group focus:outline-none">
+        <span class="font-display font-bold text-xl tracking-tight text-white leading-none group-hover:text-emerald-50 transition-colors">
+          Synor<span class="text-emerald-400">Cloud</span>
+        </span>
+        <span data-i18n="nav.tagline" class="font-mono text-[10px] tracking-widest text-slate-400 uppercase mt-1">Integración y Optimización</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="./index.html#asi-operamos" data-i18n="nav.howWeOperate" class="hover:text-emerald-400 transition-colors">Así operamos</a>
+        <a href="./index.html#ecosistema" data-i18n="nav.solutions" class="hover:text-emerald-400 transition-colors">Soluciones</a>
+        <a href="./herramientas.html" data-i18n="nav.tools" class="hover:text-emerald-400 transition-colors">Herramientas</a>
+        <a href="./index.html#casos-de-uso" data-i18n="nav.useCases" class="hover:text-emerald-400 transition-colors">Para Quién Es</a>
+        <a href="./index.html#noticias" data-i18n="nav.news" class="hover:text-emerald-400 transition-colors">Noticias</a>
+        <a href="./index.html#nexus-synor" class="inline-flex items-center gap-1.5 hover:text-emerald-400 transition-colors">
+          <span>NEXUS SYNOR</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        </a>
+      </nav>
+
+      <!-- Action Buttons + Language Switcher -->
+      <div class="hidden sm:flex items-center gap-3">
+        <!-- Selector ES / EN -->
+        <div role="group" aria-label="Selector de idioma" class="inline-flex items-center p-1 rounded-xl bg-obsidian-800 border border-white/10 font-mono text-xs">
+          <button type="button" onclick="setLanguage('es')" id="lang-btn-es" class="lang-btn px-2.5 py-1 rounded-lg bg-emerald-500 text-obsidian-950 font-bold transition-all cursor-pointer">
+            ES
+          </button>
+          <button type="button" onclick="setLanguage('en')" id="lang-btn-en" class="lang-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white font-medium transition-all cursor-pointer">
+            EN
+          </button>
+        </div>
+
+        <!-- Auth / Cuenta -->
+        <button type="button" id="auth-open-btn" onclick="openAuthModal('login')" data-i18n="nav.login" class="px-3.5 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-white/10 hover:border-emerald-500/40 text-slate-200 font-medium text-xs transition-all cursor-pointer">
+          Acceder
+        </button>
+
+        <div id="auth-user-menu" class="hidden items-center gap-2">
+          <button type="button" id="auth-admin-btn" onclick="openNewsAdmin()" data-i18n="nav.adminPanel" class="hidden px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 font-mono text-xs transition-all cursor-pointer">
+            Panel Noticias
+          </button>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-obsidian-800 border border-white/10 text-xs text-slate-200">
+            <span id="auth-user-name" class="max-w-[110px] truncate font-medium"></span>
+            <button type="button" onclick="handleLogout()" data-i18n="nav.logout" class="text-slate-400 hover:text-rose-400 font-mono text-[11px] cursor-pointer">
+              Salir
+            </button>
+          </div>
+        </div>
+
+        <button onclick="openDiagnosticModal('default')" data-i18n="nav.cta" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-semibold text-sm transition-all shadow-emerald-subtle hover:shadow-emerald-glow active:scale-[0.98] cursor-pointer">
+          Hablar con un asesor
+        </button>
+      </div>
+
+      <!-- Mobile Controls -->
+      <div class="flex items-center gap-2 md:hidden">
+        <!-- Selector ES / EN Móvil -->
+        <div role="group" aria-label="Selector de idioma móvil" class="sm:hidden inline-flex items-center p-0.5 rounded-lg bg-obsidian-800 border border-white/10 font-mono text-[11px]">
+          <button type="button" onclick="setLanguage('es')" id="lang-btn-es-mobile" class="lang-btn px-2 py-1 rounded-md bg-emerald-500 text-obsidian-950 font-bold transition-all cursor-pointer">
+            ES
+          </button>
+          <button type="button" onclick="setLanguage('en')" id="lang-btn-en-mobile" class="lang-btn px-2 py-1 rounded-md text-slate-400 hover:text-white font-medium transition-all cursor-pointer">
+            EN
+          </button>
+        </div>
+
+        <button id="mobile-menu-btn" aria-label="Abrir menú" class="p-2.5 rounded-xl bg-obsidian-800 border border-white/10 text-slate-200 hover:border-emerald-500/40">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-obsidian-800 border-b border-white/10 px-4 pt-3 pb-5 space-y-3">
+      <a href="./index.html#asi-operamos" data-i18n="nav.howWeOperate" class="block py-2 text-sm text-slate-300 hover:text-emerald-400">Así operamos</a>
+      <a href="./index.html#ecosistema" data-i18n="nav.solutions" class="block py-2 text-sm text-slate-300 hover:text-emerald-400">Soluciones</a>
+      <a href="./herramientas.html" data-i18n="nav.tools" class="block py-2 text-sm text-emerald-300 font-medium hover:text-emerald-400">Herramientas</a>
+      <a href="./index.html#casos-de-uso" data-i18n="nav.useCases" class="block py-2 text-sm text-slate-300 hover:text-emerald-400">Para Quién Es</a>
+      <a href="./index.html#noticias" data-i18n="nav.news" class="block py-2 text-sm text-slate-300 hover:text-emerald-400">Noticias</a>
+      <a href="./index.html#nexus-synor" data-i18n="nav.nexusMobile" class="block py-2 text-sm text-emerald-400 font-medium">NEXUS SYNOR (Lista Anticipada)</a>
+      <div id="auth-mobile-actions" class="pt-2 border-t border-white/10 flex flex-wrap gap-2">
+        <button type="button" id="auth-open-btn-mobile" onclick="openAuthModal('login')" data-i18n="nav.login" class="flex-1 py-2.5 rounded-xl bg-obsidian-900 border border-white/10 text-slate-200 text-sm font-medium">
+          Acceder
+        </button>
+        <button type="button" id="auth-admin-btn-mobile" onclick="openNewsAdmin()" data-i18n="nav.adminPanel" class="hidden flex-1 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-sm font-mono">
+          Panel Noticias
+        </button>
+        <button type="button" id="auth-logout-btn-mobile" onclick="handleLogout()" data-i18n="nav.logout" class="hidden py-2.5 px-4 rounded-xl bg-obsidian-900 border border-white/10 text-rose-300 text-sm">
+          Salir
+        </button>
+      </div>
+      <button onclick="openDiagnosticModal('default')" data-i18n="nav.cta" class="w-full mt-2 py-3 rounded-xl bg-emerald-500 text-obsidian-950 font-semibold text-sm">
+        Hablar con un asesor
+      </button>
+    </div>
+  </header>

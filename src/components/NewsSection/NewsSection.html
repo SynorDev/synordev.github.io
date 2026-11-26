@@ -1,0 +1,80 @@
+<!-- ==================== 7. NOTICIAS DE TECNOLOGÍA Y NEWSLETTER ==================== -->
+<section id="noticias" class="py-20 lg:py-28 bg-obsidian-850 border-t border-white/[0.06] relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Encabezado de Noticias -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+      <div class="max-w-3xl">
+        <span data-i18n="news.eyebrow"
+          class="font-mono text-xs font-medium tracking-widest text-emerald-400 uppercase">// Actualidad & Tendencias
+          Tech</span>
+        <h2 data-i18n="news.title" class="font-display font-bold text-3xl sm:text-4xl text-white mt-2.5 tracking-tight">
+          Noticias de tecnología, medios e inteligencia artificial
+        </h2>
+        <p data-i18n="news.subtitle" class="text-slate-400 mt-3 text-base sm:text-lg">
+          Análisis prácticos sobre automatización en televisión, modernización de empresas sin detener operaciones y el
+          avance de los agentes de IA en Colombia.
+        </p>
+      </div>
+      <span data-i18n="news.badge"
+        class="self-start lg:self-end font-mono text-xs px-3 py-1.5 rounded-full bg-obsidian-900 border border-emerald-500/30 text-emerald-300">
+        EDICIÓN NOVIEMBRE 2026
+      </span>
+    </div>
+
+    <!-- Grid Dinámico de Noticias -->
+    <div id="news-grid" class="grid grid-cols-1 gap-6 mb-16"></div>
+
+    <!-- Bloque de Suscripción al Newsletter -->
+    <div
+      class="rounded-3xl bg-gradient-to-r from-obsidian-900 via-obsidian-800 to-emerald-950/30 border border-emerald-500/35 p-7 sm:p-10 lg:p-12 shadow-emerald-subtle">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+
+        <div class="lg:col-span-6 space-y-2.5">
+          <span data-i18n="nl.badge"
+            class="inline-block font-mono text-[11px] px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 uppercase">
+            Boletín Quincenal · SynorCloud Insights
+          </span>
+          <h3 data-i18n="nl.title" class="font-display font-bold text-2xl sm:text-3xl text-white">
+            Recibe guías prácticas sobre automatización, medios e IA en tu correo
+          </h3>
+          <p data-i18n="nl.subtitle" class="text-sm text-slate-300/90 leading-relaxed">
+            Sin spam ni tecnicismos innecesarios. Casos reales de optimización operativa y novedades de NEXUS SYNOR
+            directamente cada quince días.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6">
+          <form id="newsletter-form" class="space-y-3">
+            <div class="flex flex-col sm:flex-row gap-3">
+              <input type="email" id="nl-email" required data-i18n-placeholder="nl.phEmail"
+                placeholder="tu.correo@empresa.com"
+                class="flex-1 px-4 py-3.5 rounded-xl bg-obsidian-950/90 border border-white/15 focus:border-emerald-400 focus:outline-none text-sm text-white placeholder-slate-500 transition-colors" />
+              <button type="submit" data-i18n="nl.submit"
+                class="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-semibold text-sm transition-all shadow-emerald-subtle hover:shadow-emerald-glow whitespace-nowrap cursor-pointer">
+                Suscribirme al boletín
+              </button>
+            </div>
+            <label class="flex items-start gap-2.5 text-xs text-slate-400 cursor-pointer select-none">
+              <input type="checkbox" id="nl-consent" required
+                class="mt-0.5 rounded border-white/20 bg-obsidian-950 text-emerald-500 focus:ring-emerald-400" />
+              <span data-i18n-html="nl.consent">
+                Autorizo el tratamiento de mi correo conforme a la <button type="button"
+                  onclick="openLegalModal('datos')" class="text-emerald-400 underline hover:text-emerald-300">Política
+                  de Datos (Ley 1581 de 2012)</button>.
+              </span>
+            </label>
+          </form>
+
+          <div id="newsletter-confirmation"
+            class="hidden p-4 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-sm text-emerald-200">
+            <p data-i18n="nl.confirmTitle" class="font-semibold text-white">¡Suscripción confirmada!</p>
+            <p id="newsletter-confirmation-text" class="text-xs mt-1"></p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>

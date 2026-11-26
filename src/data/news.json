@@ -1,0 +1,100 @@
+{
+  "articles": [
+    {
+      "id": "n1",
+      "product": "InTake Suite",
+      "image": "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1000&q=80",
+      "fallback": "https://placehold.co/900x420/0D1317/10B981?text=InTake+Suite+%C2%B7+Broadcast",
+      "es": {
+        "cat": "BROADCAST & TV",
+        "date": "22 NOV 2026",
+        "readTime": "4 MIN DE LECTURA",
+        "alt": "Sala de control y flujos híbridos en televisión",
+        "title": "Flujos híbridos en televisión: cómo automatizar la ingesta sin cambiar tus islas de edición",
+        "summary": "Los canales regionales y productoras están reduciendo hasta un 65% los tiempos de recepción de corresponsales conectando capas inteligentes sobre sus servidores actuales.",
+        "paragraphs": [
+          "En la operación diaria de canales de televisión y productoras, uno de los mayores cuellos de botella sigue ocurriendo antes de editar: recibir material de corresponsales, móviles y estudios internos en múltiples formatos, renombrarlo manualmente y verificar niveles de audio.",
+          "La tendencia actual en ingeniería broadcast no consiste en desechar las islas de edición ni el almacenamiento ya adquirido, sino en incorporar una capa intermedia inteligente como InTake Suite que estandariza, valida y enruta cada archivo apenas ingresa.",
+          "Con este enfoque de integración sobre infraestructura existente, los equipos técnicos eliminan errores humanos en vivo y ganan hasta un 65% de velocidad entre la captura y la emisión."
+        ]
+      },
+      "en": {
+        "cat": "BROADCAST & TV",
+        "date": "NOV 22, 2026",
+        "readTime": "4 MIN READ",
+        "alt": "Broadcast control room and hybrid TV workflows",
+        "title": "Hybrid TV workflows: how to automate ingest without replacing your editing suites",
+        "summary": "Regional broadcasters and production houses are cutting correspondent reception times by up to 65% by connecting smart layers on top of their current servers.",
+        "paragraphs": [
+          "In the daily operations of television channels and production houses, one of the biggest bottlenecks still occurs before editing even begins: receiving footage from correspondents, field crews, and internal studios in multiple formats, renaming files manually, and checking audio levels.",
+          "Today’s leading broadcast engineering approach does not discard existing editing bays or storage; instead, it introduces an intelligent middle layer like InTake Suite that standardizes, validates, and routes every file the moment it arrives.",
+          "By integrating directly onto existing infrastructure, technical teams eliminate live human errors and gain up to 65% faster turnaround from capture to broadcast."
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "product": "NEXUS SYNOR",
+      "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=80",
+      "fallback": "https://placehold.co/900x420/0D1317/10B981?text=NEXUS+SYNOR+%C2%B7+IA",
+      "es": {
+        "cat": "IA EMPRESARIAL · CO",
+        "date": "18 NOV 2026",
+        "readTime": "5 MIN DE LECTURA",
+        "alt": "Oficinas virtuales con agentes de inteligencia artificial en Colombia",
+        "title": "De los chatbots aislados a oficinas virtuales con agentes coordinados en Colombia",
+        "summary": "Las pymes y empresas digitales colombianas dan el salto hacia agentes especializados que articulan operación, administración y finanzas bajo supervisión humana.",
+        "paragraphs": [
+          "Durante los últimos años muchas empresas adoptaron herramientas de inteligencia artificial aisladas que respondían preguntas sueltas pero no ejecutaban procesos reales ni se comunicaban entre áreas.",
+          "En Colombia está tomando fuerza un modelo distinto: oficinas virtuales estructuradas donde agentes especializados colaboran entre sí bajo supervisión humana para mantener alineadas la operación, la administración y las finanzas.",
+          "Con NEXUS SYNOR, tanto emprendedores que lanzan una empresa digital como pymes en expansión pueden articular sus flujos diarios sin multiplicar costos operativos."
+        ]
+      },
+      "en": {
+        "cat": "ENTERPRISE AI · CO",
+        "date": "NOV 18, 2026",
+        "readTime": "5 MIN READ",
+        "alt": "Virtual offices with coordinated AI agents in Colombia",
+        "title": "From isolated chatbots to virtual offices with coordinated AI agents in Colombia",
+        "summary": "Colombian SMBs and digital companies are moving toward specialized agents that coordinate operations, administration, and finance under human oversight.",
+        "paragraphs": [
+          "Over the past few years, many companies adopted isolated AI tools that answered standalone questions but failed to execute real processes or communicate across departments.",
+          "In Colombia, a new model is gaining momentum: structured virtual offices where specialized agents collaborate under human supervision to keep operations, administration, and finance aligned.",
+          "With NEXUS SYNOR, both entrepreneurs launching a digital business and growing SMBs can coordinate daily workflows without multiplying operational overhead."
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "product": "MediaHub",
+      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80",
+      "fallback": "https://placehold.co/900x420/0D1317/10B981?text=MediaHub+%C2%B7+Integraci%C3%B3n",
+      "es": {
+        "cat": "INTEGRACIÓN",
+        "date": "12 NOV 2026",
+        "readTime": "3 MIN DE LECTURA",
+        "alt": "Modernización por capas e integración de sistemas empresariales",
+        "title": "Por qué modernizar sistemas por capas supera a reemplazar todo el software desde cero",
+        "summary": "Conectar las herramientas que tu equipo ya domina evita meses de parálisis operativa y protege la inversión tecnológica previa de grupos multisede.",
+        "paragraphs": [
+          "Intentar sustituir de golpe todos los sistemas de una compañía suele derivar en meses de sobrecostos, curvas de aprendizaje traumáticas y resistencia interna.",
+          "La modernización por capas permite conservar aquello que ya funciona en cada sede o unidad de negocio mientras se conectan puentes de automatización y visibilidad centralizada como MediaHub.",
+          "De esta manera, la transformación digital ocurre en paralelo a la operación diaria, protegiendo tanto la continuidad del servicio como la inversión previa de la empresa."
+        ]
+      },
+      "en": {
+        "cat": "INTEGRATION",
+        "date": "NOV 12, 2026",
+        "readTime": "3 MIN READ",
+        "alt": "Layered system modernization and enterprise integration",
+        "title": "Why layered system modernization outperforms replacing all software from scratch",
+        "summary": "Connecting the tools your team already knows prevents months of operational downtime and protects prior technology investments across multi-branch groups.",
+        "paragraphs": [
+          "Attempting to rip and replace every system across a company at once often leads to months of cost overruns, steep learning curves, and internal friction.",
+          "Layered modernization preserves what already works in each branch or business unit while connecting automation bridges and centralized visibility such as MediaHub.",
+          "As a result, digital transformation unfolds alongside daily operations—protecting both service continuity and the company’s prior technology investment."
+        ]
+      }
+    }
+  ]
+}
