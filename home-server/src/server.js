@@ -1,14 +1,29 @@
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { seedInitialData } from './db.js';
 import authRoutes from './routes/auth.js';
 import newsRoutes from './routes/news.js';
 import transcribeRoutes from './routes/transcribe.js';
 import extractAudioRoutes from './routes/extractAudio.js';
 import splitMediaRoutes from './routes/splitMedia.js';
+import paymentsRoutes from './routes/payments.js';
 
 seedInitialData();
+
+// Limpia archivos temporales huérfanos en data/uploads al iniciar el servidor
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const uploadsDir = path.resolve(__dirname, '../data/uploads');
+if (fs.existsSync(uploadsDir)) {
+  for (const entry of fs.readdirSync(uploadsDir)) {
+    try {
+      fs.rmSync(path.join(uploadsDir, entry), { recursive: true, force: true });
+    } catch (e) {}
+  }
+}
 
 const app = express();
 const PORT = Number(process.env.PORT || 4000);
@@ -46,6 +61,7 @@ app.use('/api/news', newsRoutes);
 app.use('/api/transcribe', transcribeRoutes);
 app.use('/api/extract-audio', extractAudioRoutes);
 app.use('/api/split-media', splitMediaRoutes);
+app.use('/api/payments', paymentsRoutes);
 
 // Manejador global de errores (incluyendo MulterError)
 app.use((err, req, res, next) => {

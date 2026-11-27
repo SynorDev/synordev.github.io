@@ -94,6 +94,14 @@ function runExtractionJob(jobId, inputPath, mp3Path) {
         job.status = 'completed';
         job.progress = 100;
         job.sizeBytes = fs.statSync(mp3Path).size;
+
+        // Auto-limpieza si el usuario cierra la pestaña sin descargar (30 min)
+        setTimeout(() => {
+          try {
+            if (fs.existsSync(mp3Path)) fs.unlinkSync(mp3Path);
+          } catch (e) {}
+          extractJobs.delete(jobId);
+        }, 30 * 60 * 1000);
       } else {
         job.status = 'failed';
         job.errorMessage = stderrBuf.slice(-300) || `FFmpeg exited with code ${code}`;

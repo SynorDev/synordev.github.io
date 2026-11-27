@@ -14,6 +14,7 @@ export default defineConfig({
         transcripciones: resolve(import.meta.dirname, 'transcripciones.html'),
         videoAAudio: resolve(import.meta.dirname, 'video-a-audio.html'),
         dividirMedia: resolve(import.meta.dirname, 'dividir-media.html'),
+        planes: resolve(import.meta.dirname, 'planes.html'),
       },
     },
   },

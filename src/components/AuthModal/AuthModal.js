@@ -76,12 +76,6 @@ export function init() {
   const modal = document.getElementById('auth-modal');
   const loginForm = document.getElementById('auth-login-form');
   const regForm = document.getElementById('auth-register-form');
-  const fillAdminBtn = document.getElementById('auth-fill-admin');
-
-  fillAdminBtn?.addEventListener('click', () => {
-    document.getElementById('auth-login-email').value = 'admin@synorcloud.co';
-    document.getElementById('auth-login-password').value = 'SynorAdmin2026!';
-  });
 
   loginForm?.addEventListener('submit', async (e) => {
     e.preventDefault();

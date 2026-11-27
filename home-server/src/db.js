@@ -41,6 +41,8 @@ db.exec(`
 
   CREATE TABLE IF NOT EXISTS transcription_jobs (
     id TEXT PRIMARY KEY,
+    user_id TEXT DEFAULT '',
+    client_ip TEXT DEFAULT '',
     filename TEXT NOT NULL,
     language TEXT NOT NULL DEFAULT 'es',
     status TEXT NOT NULL DEFAULT 'queued',
@@ -51,12 +53,33 @@ db.exec(`
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL
   );
+
+  CREATE TABLE IF NOT EXISTS orders (
+    id TEXT PRIMARY KEY,
+    reference TEXT UNIQUE NOT NULL,
+    user_id TEXT NOT NULL,
+    items_json TEXT NOT NULL,
+    amount_in_cents INTEGER NOT NULL,
+    currency TEXT NOT NULL DEFAULT 'COP',
+    status TEXT NOT NULL DEFAULT 'PENDING',
+    wompi_transaction_id TEXT DEFAULT '',
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  );
 `);
 
-// Migración segura para bases de datos existentes sin columna phone
+// Migraciones seguras para bases de datos existentes
 const userCols = db.prepare("PRAGMA table_info('users')").all();
 if (!userCols.some((col) => col.name === 'phone')) {
   db.exec("ALTER TABLE users ADD COLUMN phone TEXT DEFAULT ''");
+}
+
+const jobCols = db.prepare("PRAGMA table_info('transcription_jobs')").all();
+if (!jobCols.some((col) => col.name === 'user_id')) {
+  db.exec("ALTER TABLE transcription_jobs ADD COLUMN user_id TEXT DEFAULT ''");
+}
+if (!jobCols.some((col) => col.name === 'client_ip')) {
+  db.exec("ALTER TABLE transcription_jobs ADD COLUMN client_ip TEXT DEFAULT ''");
 }
 
 export function seedInitialData() {

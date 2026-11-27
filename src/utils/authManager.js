@@ -2,24 +2,7 @@ const SESSION_KEY = 'synor_auth_session';
 const TOKEN_KEY = 'synor_auth_token';
 const USERS_KEY = 'synor_demo_users';
 
-const DEFAULT_DEMO_USERS = [
-  {
-    id: 'usr-admin-1',
-    name: 'Administrador SynorCloud',
-    email: 'admin@synorcloud.co',
-    password: 'SynorAdmin2026!',
-    company: 'SynorCloud',
-    role: 'admin',
-  },
-  {
-    id: 'usr-client-1',
-    name: 'Cliente Demo',
-    email: 'cliente@empresa.co',
-    password: 'Cliente2026!',
-    company: 'Empresa Demo S.A.S.',
-    role: 'client',
-  },
-];
+const DEFAULT_DEMO_USERS = [];
 
 function getApiBase() {
   return (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');

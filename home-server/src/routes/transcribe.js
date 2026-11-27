@@ -29,19 +29,81 @@ const router = Router();
 const jobQueue = [];
 let isWorkerBusy = false;
 
-// Rate limit suave por IP para invitados (máx 3 por hora)
-const guestIpHits = new Map();
+const DAILY_GUEST_LIMIT = 3; // máx 3 de hasta 30 min cada 24h por IP
+const DAILY_USER_LIMIT = 3; // máx 3 de hasta 50 min cada 24h por cuenta
+const DAILY_IP_SAFETY_CAP = 6; // techo por IP (por si crean múltiples cuentas desde la misma red)
 
-function checkGuestRateLimit(ip) {
-  const now = Date.now();
-  const windowMs = 60 * 60 * 1000;
-  const hits = (guestIpHits.get(ip) || []).filter((ts) => now - ts < windowMs);
-  if (hits.length >= 3) {
-    return false;
+function check24hQuota(user, clientIp) {
+  if (user?.role === 'admin') {
+    return { allowed: true };
   }
-  hits.push(now);
-  guestIpHits.set(ip, hits);
-  return true;
+
+  const sinceIso = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+
+  if (!user) {
+    const row = db
+      .prepare(
+        `SELECT COUNT(*) as total, MIN(created_at) as oldest
+         FROM transcription_jobs
+         WHERE client_ip = ? AND (user_id IS NULL OR user_id = '') AND status != 'failed' AND created_at >= ?`
+      )
+      .get(clientIp, sinceIso);
+
+    if (row.total >= DAILY_GUEST_LIMIT) {
+      return {
+        allowed: false,
+        oldest: row.oldest,
+        limit: DAILY_GUEST_LIMIT,
+        isGuest: true,
+      };
+    }
+    return { allowed: true };
+  }
+
+  const userRow = db
+    .prepare(
+      `SELECT COUNT(*) as total, MIN(created_at) as oldest
+       FROM transcription_jobs
+       WHERE user_id = ? AND status != 'failed' AND created_at >= ?`
+    )
+    .get(user.sub, sinceIso);
+
+  if (userRow.total >= DAILY_USER_LIMIT) {
+    return {
+      allowed: false,
+      oldest: userRow.oldest,
+      limit: DAILY_USER_LIMIT,
+      isGuest: false,
+    };
+  }
+
+  const ipRow = db
+    .prepare(
+      `SELECT COUNT(*) as total, MIN(created_at) as oldest
+       FROM transcription_jobs
+       WHERE client_ip = ? AND status != 'failed' AND created_at >= ?`
+    )
+    .get(clientIp, sinceIso);
+
+  if (ipRow.total >= DAILY_IP_SAFETY_CAP) {
+    return {
+      allowed: false,
+      oldest: ipRow.oldest,
+      limit: DAILY_IP_SAFETY_CAP,
+      isGuest: false,
+    };
+  }
+
+  return { allowed: true };
+}
+
+function formatRemainingTime(oldestIso) {
+  if (!oldestIso) return '24 horas';
+  const resetAt = new Date(oldestIso).getTime() + 24 * 60 * 60 * 1000;
+  const diffMs = Math.max(60 * 1000, resetAt - Date.now());
+  const hrs = Math.floor(diffMs / (60 * 60 * 1000));
+  const mins = Math.ceil((diffMs % (60 * 60 * 1000)) / (60 * 1000));
+  return hrs > 0 ? `${hrs}h ${mins}m` : `${mins} min`;
 }
 
 function getOptionalUser(req) {
@@ -218,6 +280,7 @@ router.post('/', upload.single('media'), (req, res) => {
   }
 
   const user = getOptionalUser(req);
+  const clientIp = (req.headers['cf-connecting-ip'] || req.ip || req.socket?.remoteAddress || 'unknown').toString();
   const cleanupUpload = () => {
     try {
       if (fs.existsSync(req.file.path)) fs.unlinkSync(req.file.path);
@@ -237,17 +300,21 @@ router.post('/', upload.single('media'), (req, res) => {
       cleanupUpload();
       return res.status(413).json({
         error: 'size_limit_guest',
-        message: 'Los invitados pueden subir audio de hasta 100 MB (30 min). Crea una cuenta gratis para subir hasta 1 GB.',
+        message: 'Los invitados pueden subir audio de hasta 100 MB (30 min). Crea una cuenta gratis para subir hasta 4 GB.',
       });
     }
-    const clientIp = req.ip || req.socket?.remoteAddress || 'unknown';
-    if (!checkGuestRateLimit(clientIp)) {
-      cleanupUpload();
-      return res.status(429).json({
-        error: 'rate_limit_guest',
-        message: 'Has alcanzado el límite temporal para invitados (3/hora). Crea una cuenta gratis para continuar.',
-      });
-    }
+  }
+
+  const quota = check24hQuota(user, clientIp);
+  if (!quota.allowed) {
+    cleanupUpload();
+    const waitStr = formatRemainingTime(quota.oldest);
+    return res.status(429).json({
+      error: quota.isGuest ? 'daily_limit_guest' : 'daily_limit_user',
+      message: quota.isGuest
+        ? `Alcanzaste el límite de ${quota.limit} transcripciones en 24h como invitado. Crea una cuenta gratis o vuelve en ${waitStr}.`
+        : `Alcanzaste tu límite gratuito de ${quota.limit} transcripciones de hasta 50 min en 24h. Tu cupo se renueva en ${waitStr}.`,
+    });
   }
 
   const jobId = `job-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -256,9 +323,9 @@ router.post('/', upload.single('media'), (req, res) => {
   const now = new Date().toISOString();
 
   db.prepare(
-    `INSERT INTO transcription_jobs (id, filename, language, status, progress, stage, created_at, updated_at)
-     VALUES (?, ?, ?, 'queued', 2, 'queued', ?, ?)`
-  ).run(jobId, filename, lang, now, now);
+    `INSERT INTO transcription_jobs (id, user_id, client_ip, filename, language, status, progress, stage, created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?, 'queued', 2, 'queued', ?, ?)`
+  ).run(jobId, user?.sub || '', clientIp, filename, lang, now, now);
 
   jobQueue.push({
     jobId,
