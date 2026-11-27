@@ -12,6 +12,15 @@ router.get('/', (req, res) => {
   return res.json({ articles: rows.map(mapNewsRow) });
 });
 
+// Público: obtener una noticia puntual por ID (para noticia.html?id=...)
+router.get('/:id', (req, res) => {
+  const row = db.prepare('SELECT * FROM news WHERE id = ?').get(req.params.id);
+  if (!row) {
+    return res.status(404).json({ error: 'news_not_found' });
+  }
+  return res.json({ article: mapNewsRow(row) });
+});
+
 // Protegido: solo Admin (JWT) o PC de Agentes (X-Agent-Key)
 router.post('/', requireAdminOrAgent, (req, res) => {
   const body = req.body || {};

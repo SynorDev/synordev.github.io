@@ -87,7 +87,12 @@ server.tool(
       content: [
         {
           type: 'text',
-          text: JSON.stringify({ ok: true, id: finalId, action: existing ? 'updated' : 'created' }),
+          text: JSON.stringify({
+            ok: true,
+            id: finalId,
+            action: existing ? 'updated' : 'created',
+            url: `https://synorcloud.online/noticia.html?id=${encodeURIComponent(finalId)}`,
+          }),
         },
       ],
     };

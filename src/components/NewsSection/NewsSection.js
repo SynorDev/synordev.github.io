@@ -51,7 +51,9 @@ function createNewsCard(article, lang) {
             <span>${escapeHtml(localized.readTime || '')}</span>
           </div>
           <h3 class="font-display font-bold text-xl sm:text-2xl text-white group-hover:text-emerald-300 transition-colors leading-snug">
-            ${escapeHtml(localized.title)}
+            <a href="./noticia.html?id=${encodeURIComponent(article.id)}" class="hover:underline focus:outline-none">
+              ${escapeHtml(localized.title)}
+            </a>
           </h3>
           <p class="text-sm sm:text-base text-slate-300/90 leading-relaxed mt-3">
             ${escapeHtml(localized.summary)}
@@ -59,12 +61,12 @@ function createNewsCard(article, lang) {
         </div>
         <div class="mt-6 pt-4 border-t border-white/[0.07] flex items-center justify-between">
           <span class="font-mono text-[11px] text-emerald-400/80 uppercase">${escapeHtml(article.product || 'SynorCloud')}</span>
-          <button type="button" onclick="openNewsModal('${escapeHtml(article.id)}')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer">
+          <a href="./noticia.html?id=${encodeURIComponent(article.id)}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors">
             <span>${escapeHtml(readMoreLabel)}</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
             </svg>
-          </button>
+          </a>
         </div>
       </div>
     </article>
