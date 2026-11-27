@@ -664,19 +664,31 @@ function initTranscriber() {
     drawIdleWaveform();
   };
 
+  const getMaxMicSeconds = () => (getCurrentUser() ? 50 * 60 : 30 * 60);
+
+  const stopRecordingAndProcess = () => {
+    const t = copy[getCurrentLang()] || copy.es;
+    if (!isRecording || !mediaRecorder) return;
+    isRecording = false;
+    if (micToggleLabel) micToggleLabel.textContent = t.micStartBtn;
+    if (micRecDot) micRecDot.className = 'w-2.5 h-2.5 rounded-full bg-obsidian-950';
+    if (micStatus) {
+      micStatus.dataset.customStatus = '1';
+      micStatus.textContent = t.stageExtracting;
+      micStatus.className = 'font-mono text-xs text-emerald-300 text-center';
+    }
+    mediaRecorder.stop();
+  };
+
+  if (micTimer) {
+    micTimer.textContent = `00:00 / ${formatTime(getMaxMicSeconds())}`;
+  }
+
   micToggleBtn?.addEventListener('click', async () => {
     const t = copy[getCurrentLang()] || copy.es;
 
     if (isRecording && mediaRecorder) {
-      isRecording = false;
-      if (micToggleLabel) micToggleLabel.textContent = t.micStartBtn;
-      if (micRecDot) micRecDot.className = 'w-2.5 h-2.5 rounded-full bg-obsidian-950';
-      if (micStatus) {
-        micStatus.dataset.customStatus = '1';
-        micStatus.textContent = t.stageExtracting;
-        micStatus.className = 'font-mono text-xs text-emerald-300 text-center';
-      }
-      mediaRecorder.stop();
+      stopRecordingAndProcess();
       return;
     }
 
@@ -716,13 +728,17 @@ function initTranscriber() {
         await sendMediaToServer(audioBlob, 'mic-recording.webm', micLangSelect?.value || 'es', micStatus);
       };
 
+      const maxSeconds = getMaxMicSeconds();
       mediaRecorder.start(250);
       isRecording = true;
       recordSeconds = 0;
-      if (micTimer) micTimer.textContent = '00:00';
+      if (micTimer) micTimer.textContent = `00:00 / ${formatTime(maxSeconds)}`;
       timerInterval = setInterval(() => {
         recordSeconds += 1;
-        if (micTimer) micTimer.textContent = formatTime(recordSeconds);
+        if (micTimer) micTimer.textContent = `${formatTime(recordSeconds)} / ${formatTime(maxSeconds)}`;
+        if (recordSeconds >= maxSeconds) {
+          stopRecordingAndProcess();
+        }
       }, 1000);
 
       if (micToggleLabel) micToggleLabel.textContent = t.micStopBtn;
