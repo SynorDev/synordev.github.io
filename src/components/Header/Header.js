@@ -53,6 +53,19 @@ export function init() {
     });
   }
 
+  const brandLink = document.getElementById('brand-home-link');
+  if (brandLink) {
+    brandLink.addEventListener('click', (e) => {
+      const path = window.location.pathname;
+      const isHome = path === '/' || path.endsWith('/index.html');
+      if (isHome) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        closeMobileMenu();
+      }
+    });
+  }
+
   syncAuthHeader();
   window.addEventListener('synor:authchange', (e) => {
     syncAuthHeader(e.detail?.user ?? null);
