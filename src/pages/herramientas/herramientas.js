@@ -197,6 +197,14 @@ function renderPageShell() {
             </div>
         </div>
 
+        <!-- Aviso de Soporte -->
+        <div class="p-4 rounded-2xl bg-obsidian-850/80 border border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+          <span>¿Alguna herramienta presentó un fallo o necesitas ayuda? Escríbenos a:</span>
+          <a href="mailto:info@synorcloud.online" class="font-mono text-emerald-400 hover:text-emerald-300 underline">
+            info@synorcloud.online
+          </a>
+        </div>
+
       </div>
     </main>
   `;

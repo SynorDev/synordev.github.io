@@ -9,9 +9,14 @@ dist/
 home-server/node_modules/
 home-server/.env
 home-server/data/
+home-server/logs/
 
 # Home Workstation
 home-workstation/whisper/.venv/
 home-workstation/whisper/venv/
 home-workstation/whisper/.env
 home-workstation/whisper/__pycache__/
+home-workstation/whisper/logs/
+
+# Generated service wrappers
+scripts/run-*.cmd

@@ -286,6 +286,9 @@ function renderPageShell() {
               <button type="button" onclick="openDiagnosticModal('evaluate')" data-tool-i18n="sideCardCta" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-semibold text-sm transition-all cursor-pointer">
                 Hablar con un asesor
               </button>
+              <p class="text-[11px] font-mono text-slate-400 pt-1 text-center">
+                Soporte: <a href="mailto:info@synorcloud.online" class="text-emerald-400 hover:text-emerald-300 underline">info@synorcloud.online</a>
+              </p>
             </div>
           </aside>
 
