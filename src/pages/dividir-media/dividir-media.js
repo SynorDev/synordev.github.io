@@ -47,6 +47,18 @@ const copy = {
     sideCardTitle: '¿Tu audio pasa de 30 minutos?',
     sideCardText: 'Divídelo en partes de 25 minutos para transcribirlo gratis sin cuenta, o regístrate para subir hasta 50 minutos directo.',
     sideCardCta: 'Crear cuenta gratis',
+    guideTitle: '¿Cuándo conviene dividir un video o audio?',
+    guide1Title: '1. Enviar por WhatsApp o correo',
+    guide1Text: 'Supera los límites de peso de mensajería cortando grabaciones largas en fragmentos manejables sin perder calidad.',
+    guide2Title: '2. Procesar reuniones extensas',
+    guide2Text: 'Divide sesiones de 1 o 2 horas en segmentos de 25 minutos para transcribirlas por partes fácilmente.',
+    guide3Title: '3. Corte rápido sin pérdida',
+    guide3Text: 'Mantiene el formato original del archivo para generar las partes en cuestión de segundos.',
+    faqTitle: 'Preguntas frecuentes',
+    faq1Q: '¿Puedo elegir el tamaño exacto de cada parte?',
+    faq1A: 'Sí, puedes dividir por duración en minutos (ej. cada 10, 15 o 25 min) o en un número fijo de partes iguales.',
+    faq2Q: '¿Cuánto tiempo están disponibles las partes para descargar?',
+    faq2A: 'Los fragmentos permanecen listos durante 30 minutos y luego se eliminan automáticamente por privacidad.',
   },
   en: {
     pageTitle: 'Split Video or Audio | SynorCloud Tools',
@@ -78,6 +90,18 @@ const copy = {
     sideCardTitle: 'Audio longer than 30 minutes?',
     sideCardText: 'Split it into 25-minute chunks to transcribe free as a guest, or sign up to upload up to 50 minutes directly.',
     sideCardCta: 'Create free account',
+    guideTitle: 'When should you split a video or audio file?',
+    guide1Title: '1. Share via WhatsApp or email',
+    guide1Text: 'Bypass messaging size limits by cutting long recordings into manageable clips without losing quality.',
+    guide2Title: '2. Process long meetings',
+    guide2Text: 'Split 1–2 hour sessions into 25-minute chunks to transcribe them effortlessly step by step.',
+    guide3Title: '3. Fast, lossless splitting',
+    guide3Text: 'Preserves the original media format so your parts are ready to download in seconds.',
+    faqTitle: 'Frequently asked questions',
+    faq1Q: 'Can I choose the exact length of each part?',
+    faq1A: 'Yes, you can split by duration in minutes (e.g. 10, 15, or 25 min) or into a fixed number of equal parts.',
+    faq2Q: 'How long are the split parts available to download?',
+    faq2A: 'Segments remain available for 30 minutes and are then automatically deleted for privacy.',
   },
 };
 
@@ -157,6 +181,38 @@ function renderPageShell() {
                   </a>
                 </div>
                 <div id="sp-parts-list" class="space-y-2"></div>
+              </div>
+            </section>
+
+            <!-- Guía y FAQ (Contenido de valor SEO / AdSense) -->
+            <section class="rounded-2xl bg-obsidian-800/70 border border-white/10 p-6 sm:p-8 space-y-6">
+              <h2 data-sp-i18n="guideTitle" class="font-display font-bold text-xl sm:text-2xl text-white"></h2>
+              <div class="grid sm:grid-cols-3 gap-4">
+                <div class="p-4 rounded-xl bg-obsidian-900/90 border border-white/[0.07] space-y-1.5">
+                  <h3 data-sp-i18n="guide1Title" class="font-display font-semibold text-sm text-emerald-300"></h3>
+                  <p data-sp-i18n="guide1Text" class="text-xs text-slate-400 leading-relaxed"></p>
+                </div>
+                <div class="p-4 rounded-xl bg-obsidian-900/90 border border-white/[0.07] space-y-1.5">
+                  <h3 data-sp-i18n="guide2Title" class="font-display font-semibold text-sm text-emerald-300"></h3>
+                  <p data-sp-i18n="guide2Text" class="text-xs text-slate-400 leading-relaxed"></p>
+                </div>
+                <div class="p-4 rounded-xl bg-obsidian-900/90 border border-white/[0.07] space-y-1.5">
+                  <h3 data-sp-i18n="guide3Title" class="font-display font-semibold text-sm text-emerald-300"></h3>
+                  <p data-sp-i18n="guide3Text" class="text-xs text-slate-400 leading-relaxed"></p>
+                </div>
+              </div>
+              <div class="pt-4 border-t border-white/[0.08] space-y-3">
+                <h3 data-sp-i18n="faqTitle" class="font-display font-bold text-base text-white"></h3>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div class="p-4 rounded-xl bg-obsidian-900/60 border border-white/[0.06] space-y-1">
+                    <p data-sp-i18n="faq1Q" class="text-xs font-semibold text-white"></p>
+                    <p data-sp-i18n="faq1A" class="text-xs text-slate-400 leading-relaxed"></p>
+                  </div>
+                  <div class="p-4 rounded-xl bg-obsidian-900/60 border border-white/[0.06] space-y-1">
+                    <p data-sp-i18n="faq2Q" class="text-xs font-semibold text-white"></p>
+                    <p data-sp-i18n="faq2A" class="text-xs text-slate-400 leading-relaxed"></p>
+                  </div>
+                </div>
               </div>
             </section>
           </div>

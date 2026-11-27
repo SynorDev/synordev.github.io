@@ -44,6 +44,18 @@ const copy = {
     sideCardTitle: '¿Prefieres subir video directo?',
     sideCardText: 'Crea una cuenta gratuita para subir video directo al Transcriptor (hasta 50 min) sin pasos intermedios.',
     sideCardCta: 'Crear cuenta gratis',
+    guideTitle: '¿Por qué separar el audio de un video?',
+    guide1Title: '1. Archivos hasta 90% más livianos',
+    guide1Text: 'Una grabación de reunión de 1 GB en video suele ocupar menos de 50 MB en MP3, facilitando su envío y respaldo.',
+    guide2Title: '2. Ideal para transcribir o escuchar',
+    guide2Text: 'Convierte clases, webinars o grabaciones de Meet/Zoom en audio limpio listo para escuchar en cualquier dispositivo.',
+    guide3Title: '3. Sin consumir recursos de tu PC',
+    guide3Text: 'El procesamiento se realiza de forma eficiente en nuestro servidor sin ralentizar navegadores ni equipos antiguos.',
+    faqTitle: 'Preguntas frecuentes',
+    faq1Q: '¿Qué formatos de video son compatibles?',
+    faq1A: 'Puedes subir archivos MP4, MOV, MKV, WEBM y AVI de hasta 4 GB.',
+    faq2Q: '¿Se almacena mi video después de convertirlo?',
+    faq2A: 'No. El video original se elimina automáticamente al terminar la extracción y el MP3 se borra tras descargarlo.',
   },
   en: {
     pageTitle: 'Video to Audio | SynorCloud Tools',
@@ -71,6 +83,18 @@ const copy = {
     sideCardTitle: 'Prefer direct video upload?',
     sideCardText: 'Create a free account to upload video directly to the Transcriber (up to 50 min) with no extra steps.',
     sideCardCta: 'Create free account',
+    guideTitle: 'Why extract audio from a video?',
+    guide1Title: '1. Up to 90% smaller files',
+    guide1Text: 'A 1 GB meeting video typically shrinks to under 50 MB in MP3, making sharing and archiving effortless.',
+    guide2Title: '2. Ready for transcripts or playback',
+    guide2Text: 'Turn lectures, webinars, or Meet/Zoom recordings into clean audio playable on any device.',
+    guide3Title: '3. Zero strain on your device',
+    guide3Text: 'Processing runs efficiently on our server without slowing down older laptops or mobile browsers.',
+    faqTitle: 'Frequently asked questions',
+    faq1Q: 'Which video formats are supported?',
+    faq1A: 'You can upload MP4, MOV, MKV, WEBM, and AVI files up to 4 GB.',
+    faq2Q: 'Is my video stored after conversion?',
+    faq2A: 'No. The source video is deleted right after extraction and the MP3 is removed once downloaded.',
   },
 };
 
@@ -139,6 +163,38 @@ function renderPageShell() {
                   <a href="./transcripciones.html" class="px-4 py-2.5 rounded-xl bg-obsidian-900 hover:bg-obsidian-700 border border-white/10 text-emerald-300 text-xs sm:text-sm font-medium transition-all" data-va-i18n="goTranscribeBtn">
                     Ir a Transcribir →
                   </a>
+                </div>
+              </div>
+            </section>
+
+            <!-- Guía y FAQ (Contenido de valor SEO / AdSense) -->
+            <section class="rounded-2xl bg-obsidian-800/70 border border-white/10 p-6 sm:p-8 space-y-6">
+              <h2 data-va-i18n="guideTitle" class="font-display font-bold text-xl sm:text-2xl text-white"></h2>
+              <div class="grid sm:grid-cols-3 gap-4">
+                <div class="p-4 rounded-xl bg-obsidian-900/90 border border-white/[0.07] space-y-1.5">
+                  <h3 data-va-i18n="guide1Title" class="font-display font-semibold text-sm text-emerald-300"></h3>
+                  <p data-va-i18n="guide1Text" class="text-xs text-slate-400 leading-relaxed"></p>
+                </div>
+                <div class="p-4 rounded-xl bg-obsidian-900/90 border border-white/[0.07] space-y-1.5">
+                  <h3 data-va-i18n="guide2Title" class="font-display font-semibold text-sm text-emerald-300"></h3>
+                  <p data-va-i18n="guide2Text" class="text-xs text-slate-400 leading-relaxed"></p>
+                </div>
+                <div class="p-4 rounded-xl bg-obsidian-900/90 border border-white/[0.07] space-y-1.5">
+                  <h3 data-va-i18n="guide3Title" class="font-display font-semibold text-sm text-emerald-300"></h3>
+                  <p data-va-i18n="guide3Text" class="text-xs text-slate-400 leading-relaxed"></p>
+                </div>
+              </div>
+              <div class="pt-4 border-t border-white/[0.08] space-y-3">
+                <h3 data-va-i18n="faqTitle" class="font-display font-bold text-base text-white"></h3>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div class="p-4 rounded-xl bg-obsidian-900/60 border border-white/[0.06] space-y-1">
+                    <p data-va-i18n="faq1Q" class="text-xs font-semibold text-white"></p>
+                    <p data-va-i18n="faq1A" class="text-xs text-slate-400 leading-relaxed"></p>
+                  </div>
+                  <div class="p-4 rounded-xl bg-obsidian-900/60 border border-white/[0.06] space-y-1">
+                    <p data-va-i18n="faq2Q" class="text-xs font-semibold text-white"></p>
+                    <p data-va-i18n="faq2A" class="text-xs text-slate-400 leading-relaxed"></p>
+                  </div>
                 </div>
               </div>
             </section>
