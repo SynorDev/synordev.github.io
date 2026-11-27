@@ -80,14 +80,8 @@ const copy = {
 
 function renderPageShell() {
   return `
-    <main class="relative z-10 pt-24 pb-20 lg:pt-28 lg:pb-24 tech-grid min-h-screen">
-      <div class="max-w-[1540px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-
-        <!-- Banner Superior Google AdSense -->
-        <div id="adsense-hub-top" class="w-full min-h-[92px] rounded-2xl bg-obsidian-850/90 border border-dashed border-white/15 flex flex-col items-center justify-center p-4 text-center">
-          <span class="font-mono text-[10px] text-emerald-400/80 uppercase tracking-widest" data-hub-i18n="adLabel">GOOGLE ADSENSE</span>
-          <span class="text-xs text-slate-400 mt-1" data-hub-i18n="adTopHint">Banner Superior Responsive (728×90 / Horizontal)</span>
-        </div>
+    <main class="relative z-10 pt-28 pb-20 lg:pt-32 lg:pb-24 tech-grid min-h-screen">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
 
         <div class="max-w-3xl">
           <a href="./index.html" data-hub-i18n="back" class="inline-flex items-center gap-2 font-mono text-xs text-emerald-400 hover:text-emerald-300 transition-colors mb-3">
@@ -102,19 +96,8 @@ function renderPageShell() {
           </p>
         </div>
 
-        <!-- Layout de 3 Columnas con Banners Laterales -->
-        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-
-          <!-- Rail Publicitario Izquierdo -->
-          <aside class="hidden xl:block xl:col-span-2 sticky top-24">
-            <div id="adsense-hub-left" class="w-full min-h-[520px] rounded-2xl bg-obsidian-850/90 border border-dashed border-white/15 flex flex-col items-center justify-center p-4 text-center">
-              <span class="font-mono text-[10px] text-emerald-400/80 uppercase tracking-widest" data-hub-i18n="adLabel">GOOGLE ADSENSE</span>
-              <span class="text-xs text-slate-400 mt-2" data-hub-i18n="adLeftHint">Banner Izquierdo (160×600 Skyscraper)</span>
-            </div>
-          </aside>
-
-          <!-- Centro: Selector de Herramientas -->
-          <div class="xl:col-span-7 grid md:grid-cols-2 gap-6">
+        <!-- Selector de Herramientas -->
+        <div class="grid md:grid-cols-2 gap-6">
             <!-- Herramienta 1 (Seleccionable -> transcripciones.html) -->
             <a href="./transcripciones.html" class="group rounded-2xl bg-obsidian-800 border border-emerald-500/40 hover:border-emerald-400 p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-emerald-subtle hover:shadow-emerald-glow">
               <div class="space-y-4">
@@ -212,22 +195,6 @@ function renderPageShell() {
                 </button>
               </div>
             </div>
-          </div>
-
-          <!-- Rail Publicitario Derecho -->
-          <aside class="xl:col-span-3 sticky top-24">
-            <div id="adsense-hub-right" class="w-full min-h-[520px] rounded-2xl bg-obsidian-850/90 border border-dashed border-white/15 flex flex-col items-center justify-center p-6 text-center">
-              <span class="font-mono text-[10px] text-emerald-400/80 uppercase tracking-widest" data-hub-i18n="adLabel">GOOGLE ADSENSE</span>
-              <span class="text-xs text-slate-400 mt-2" data-hub-i18n="adRightHint">Banner Derecho (300×250 / 300×600)</span>
-            </div>
-          </aside>
-
-        </div>
-
-        <!-- Banner Inferior Google AdSense -->
-        <div id="adsense-hub-bottom" class="w-full min-h-[110px] rounded-2xl bg-obsidian-850/90 border border-dashed border-white/15 flex flex-col items-center justify-center p-4 text-center">
-          <span class="font-mono text-[10px] text-emerald-400/80 uppercase tracking-widest" data-hub-i18n="adLabel">GOOGLE ADSENSE</span>
-          <span class="text-xs text-slate-400 mt-1" data-hub-i18n="adBottomHint">Banner Inferior Responsive (Multiplex / Horizontal)</span>
         </div>
 
       </div>

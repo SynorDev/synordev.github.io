@@ -123,14 +123,8 @@ const copy = {
 
 function renderPageShell() {
   return `
-    <main class="relative z-10 pt-24 pb-20 lg:pt-28 lg:pb-24 tech-grid min-h-screen">
-      <div class="max-w-[1540px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-
-        <!-- Banner Superior Google AdSense -->
-        <div id="adsense-slot-top" class="w-full min-h-[92px] rounded-2xl bg-obsidian-850/90 border border-dashed border-white/15 flex flex-col items-center justify-center p-4 text-center">
-          <span class="font-mono text-[10px] text-emerald-400/80 uppercase tracking-widest" data-tool-i18n="adLabel">GOOGLE ADSENSE</span>
-          <span class="text-xs text-slate-400 mt-1" data-tool-i18n="adTopHint">Banner Superior Responsive (728×90 / Horizontal)</span>
-        </div>
+    <main class="relative z-10 pt-28 pb-20 lg:pt-32 lg:pb-24 tech-grid min-h-screen">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
 
         <div class="max-w-4xl">
           <a href="./herramientas.html" data-tool-i18n="back" class="inline-flex items-center gap-2 font-mono text-xs text-emerald-400 hover:text-emerald-300 transition-colors mb-3">
@@ -145,19 +139,10 @@ function renderPageShell() {
           </p>
         </div>
 
-        <!-- Layout de 3 Columnas -->
-        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-
-          <!-- Rail Publicitario Izquierdo -->
-          <aside class="hidden xl:block xl:col-span-2 sticky top-24">
-            <div id="adsense-slot-left" class="w-full min-h-[600px] rounded-2xl bg-obsidian-850/90 border border-dashed border-white/15 flex flex-col items-center justify-center p-4 text-center">
-              <span class="font-mono text-[10px] text-emerald-400/80 uppercase tracking-widest" data-tool-i18n="adLabel">GOOGLE ADSENSE</span>
-              <span class="text-xs text-slate-400 mt-2" data-tool-i18n="adLeftHint">Banner Izquierdo (160×600 Skyscraper)</span>
-            </div>
-          </aside>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
           <!-- Columna Central -->
-          <div class="xl:col-span-7 space-y-8">
+          <div class="lg:col-span-8 space-y-8">
             <section class="rounded-2xl bg-obsidian-800 border border-emerald-500/30 p-5 sm:p-7 shadow-emerald-subtle space-y-5">
 
               <!-- Indicador de Plan (Invitado vs Registrado) -->
@@ -293,13 +278,8 @@ function renderPageShell() {
             </section>
           </div>
 
-          <!-- Rail Publicitario Derecho + CTA -->
-          <aside class="xl:col-span-3 space-y-6 xl:sticky xl:top-24">
-            <div id="adsense-slot-right" class="w-full min-h-[280px] rounded-2xl bg-obsidian-850/90 border border-dashed border-white/15 flex flex-col items-center justify-center p-6 text-center">
-              <span class="font-mono text-[10px] text-emerald-400/80 uppercase tracking-widest" data-tool-i18n="adLabel">GOOGLE ADSENSE</span>
-              <span class="text-xs text-slate-400 mt-1.5" data-tool-i18n="adRightHint">Banner Derecho (300×250 / 300×600)</span>
-            </div>
-
+          <!-- Columna Lateral CTA -->
+          <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
             <div class="rounded-2xl bg-gradient-to-br from-obsidian-800 to-emerald-950/30 border border-emerald-500/30 p-6 space-y-3">
               <h3 data-tool-i18n="sideCardTitle" class="font-display font-bold text-lg text-white"></h3>
               <p data-tool-i18n="sideCardText" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
@@ -309,12 +289,6 @@ function renderPageShell() {
             </div>
           </aside>
 
-        </div>
-
-        <!-- Banner Inferior Google AdSense -->
-        <div id="adsense-slot-bottom" class="w-full min-h-[110px] rounded-2xl bg-obsidian-850/90 border border-dashed border-white/15 flex flex-col items-center justify-center p-4 text-center">
-          <span class="font-mono text-[10px] text-emerald-400/80 uppercase tracking-widest" data-tool-i18n="adLabel">GOOGLE ADSENSE</span>
-          <span class="text-xs text-slate-400 mt-1" data-tool-i18n="adBottomHint">Banner Inferior Responsive (Multiplex / Horizontal)</span>
         </div>
 
       </div>
