@@ -7,6 +7,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { db } from '../db.js';
+import { consumeUploadedFile } from './uploads.js';
 
 const execFileAsync = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -275,7 +276,8 @@ async function processNextInQueue() {
 }
 
 router.post('/', upload.single('media'), (req, res) => {
-  if (!req.file) {
+  const file = req.file || (req.body?.uploadId ? consumeUploadedFile(req.body.uploadId) : null);
+  if (!file) {
     return res.status(400).json({ error: 'missing_media_file' });
   }
 
@@ -283,20 +285,20 @@ router.post('/', upload.single('media'), (req, res) => {
   const clientIp = (req.headers['cf-connecting-ip'] || req.ip || req.socket?.remoteAddress || 'unknown').toString();
   const cleanupUpload = () => {
     try {
-      if (fs.existsSync(req.file.path)) fs.unlinkSync(req.file.path);
+      if (fs.existsSync(file.path)) fs.unlinkSync(file.path);
     } catch (e) {}
   };
 
   // Validaciones según tipo de usuario (Invitado vs Registrado)
   if (!user) {
-    if (isVideoFile(req.file)) {
+    if (isVideoFile(file)) {
       cleanupUpload();
       return res.status(403).json({
         error: 'video_requires_auth',
         message: 'Para subir video directo debes iniciar sesión o usar nuestra herramienta gratuita Video a Audio.',
       });
     }
-    if (req.file.size > MAX_GUEST_BYTES) {
+    if (file.size > MAX_GUEST_BYTES) {
       cleanupUpload();
       return res.status(413).json({
         error: 'size_limit_guest',
@@ -319,7 +321,7 @@ router.post('/', upload.single('media'), (req, res) => {
 
   const jobId = `job-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
   const lang = String(req.body?.language || 'es').trim();
-  const filename = req.file.originalname || 'meeting-audio';
+  const filename = file.originalname || 'meeting-audio';
   const now = new Date().toISOString();
 
   db.prepare(
@@ -329,7 +331,7 @@ router.post('/', upload.single('media'), (req, res) => {
 
   jobQueue.push({
     jobId,
-    inputPath: req.file.path,
+    inputPath: file.path,
     lang,
     maxSeconds: user ? MAX_USER_SECONDS : MAX_GUEST_SECONDS,
   });

@@ -10,6 +10,7 @@ import * as WhatsAppButton from '../../components/WhatsAppButton/WhatsAppButton.
 import { setLanguage, initLanguage, getCurrentLang } from '../../utils/i18nManager.js';
 import { registerLazyModalHandlers } from '../../utils/lazyModals.js';
 import { getAuthToken, getCurrentUser } from '../../utils/authManager.js';
+import { uploadMediaFile } from '../../utils/chunkedUpload.js';
 
 const ACTIVE_JOB_KEY = 'synor_active_transcribe_job';
 
@@ -515,22 +516,28 @@ async function sendMediaToServer(fileOrBlob, filename, lang, statusTargetEl) {
   setProcessingLock(true);
 
   try {
-    const formData = new FormData();
-    formData.append('media', fileOrBlob, filename);
-    formData.append('language', lang || 'es');
-
     const token = getAuthToken();
     const headers = token ? { Authorization: `Bearer ${token}` } : {};
 
-    const res = await fetch(`${apiBase}/api/transcribe`, {
-      method: 'POST',
+    const data = await uploadMediaFile({
+      apiBase,
+      fileOrBlob,
+      filename,
+      fieldName: 'media',
+      endpoint: '/api/transcribe',
       headers,
-      body: formData,
+      extraFields: { language: lang || 'es' },
+      onUploadProgress: (pct) => {
+        updateProgressUI({
+          stage: 'queued',
+          progress: Math.max(1, Math.round(pct * 0.05)),
+          filename,
+        });
+      },
     });
-    const data = await res.json();
 
-    if (!res.ok || !data.jobId) {
-      setStatus(data.message || data.error || 'Error', true);
+    if (!data?.jobId) {
+      setStatus(data?.message || data?.error || 'Error', true);
       setProcessingLock(false);
       return;
     }

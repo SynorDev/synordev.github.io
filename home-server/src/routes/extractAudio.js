@@ -5,6 +5,7 @@ import path from 'node:path';
 import { execFile, spawn } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
+import { consumeUploadedFile } from './uploads.js';
 
 const execFileAsync = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -114,15 +115,16 @@ function runExtractionJob(jobId, inputPath, mp3Path) {
 }
 
 router.post('/', upload.single('video'), (req, res) => {
-  if (!req.file) {
+  const file = req.file || (req.body?.uploadId ? consumeUploadedFile(req.body.uploadId) : null);
+  if (!file) {
     return res.status(400).json({ error: 'missing_video_file' });
   }
 
   const jobId = `ext-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-  const inputPath = req.file.path;
+  const inputPath = file.path;
   const mp3Path = `${inputPath}.mp3`;
   const baseName = path
-    .basename(req.file.originalname || 'video', path.extname(req.file.originalname || ''))
+    .basename(file.originalname || 'video', path.extname(file.originalname || ''))
     .replace(/[^a-zA-Z0-9_-]/g, '_');
   const downloadName = `${baseName || 'audio'}.mp3`;
 

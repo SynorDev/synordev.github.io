@@ -5,6 +5,7 @@ import path from 'node:path';
 import { execFile, spawn } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
+import { consumeUploadedFile } from './uploads.js';
 
 const execFileAsync = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -180,7 +181,8 @@ async function processSplitJob(jobId, inputPath, outDir, baseName, ext, mode, va
 }
 
 router.post('/', upload.single('media'), (req, res) => {
-  if (!req.file) {
+  const file = req.file || (req.body?.uploadId ? consumeUploadedFile(req.body.uploadId) : null);
+  if (!file) {
     return res.status(400).json({ error: 'missing_media_file' });
   }
 
@@ -188,7 +190,7 @@ router.post('/', upload.single('media'), (req, res) => {
   const outDir = path.join(UPLOADS_DIR, jobId);
   fs.mkdirSync(outDir, { recursive: true });
 
-  const original = req.file.originalname || 'archivo.mp3';
+  const original = file.originalname || 'archivo.mp3';
   const ext = path.extname(original) || '.mp3';
   const baseName = path
     .basename(original, ext)
@@ -206,7 +208,7 @@ router.post('/', upload.single('media'), (req, res) => {
   });
 
   setImmediate(() => {
-    processSplitJob(jobId, req.file.path, outDir, baseName, ext, mode, value);
+    processSplitJob(jobId, file.path, outDir, baseName, ext, mode, value);
   });
 
   return res.status(202).json({ ok: true, jobId, status: 'splitting', progress: 1 });

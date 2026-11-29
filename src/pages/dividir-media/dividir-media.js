@@ -9,6 +9,7 @@ import * as WhatsAppButton from '../../components/WhatsAppButton/WhatsAppButton.
 
 import { setLanguage, initLanguage, getCurrentLang } from '../../utils/i18nManager.js';
 import { registerLazyModalHandlers } from '../../utils/lazyModals.js';
+import { uploadMediaFile } from '../../utils/chunkedUpload.js';
 
 let selectedMedia = null;
 
@@ -355,13 +356,19 @@ function initSplitter() {
     statusEl.textContent = '';
 
     try {
-      const formData = new FormData();
-      formData.append('media', selectedMedia);
-      formData.append('mode', modeSelect?.value || 'minutes');
-      formData.append('value', valueInput?.value || '25');
-
-      const startRes = await uploadWithProgress(`${apiBase}/api/split-media`, formData, (uploadPct) => {
-        updateProgressBar(t.uploading, Math.round(uploadPct * 0.5));
+      const startRes = await uploadMediaFile({
+        apiBase,
+        fileOrBlob: selectedMedia,
+        filename: selectedMedia.name,
+        fieldName: 'media',
+        endpoint: '/api/split-media',
+        extraFields: {
+          mode: modeSelect?.value || 'minutes',
+          value: valueInput?.value || '25',
+        },
+        onUploadProgress: (uploadPct) => {
+          updateProgressBar(t.uploading, Math.round(uploadPct * 0.5));
+        },
       });
 
       const jobId = startRes.jobId;

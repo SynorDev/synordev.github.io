@@ -9,6 +9,7 @@ import * as WhatsAppButton from '../../components/WhatsAppButton/WhatsAppButton.
 
 import { setLanguage, initLanguage, getCurrentLang } from '../../utils/i18nManager.js';
 import { registerLazyModalHandlers } from '../../utils/lazyModals.js';
+import { uploadMediaFile } from '../../utils/chunkedUpload.js';
 
 let selectedVideo = null;
 let activeExtractJobId = null;
@@ -319,13 +320,17 @@ function initExtractor() {
     statusEl.textContent = '';
 
     try {
-      const formData = new FormData();
-      formData.append('video', selectedVideo);
-
-      // 1. Subida con progreso real (0% - 50%)
-      const startRes = await uploadWithProgress(`${apiBase}/api/extract-audio`, formData, (uploadPct) => {
-        const mapped = Math.round(uploadPct * 0.5);
-        updateProgressBar(t.uploading, mapped);
+      // 1. Subida con progreso real (0% - 50%, por fragmentos si supera 40 MB)
+      const startRes = await uploadMediaFile({
+        apiBase,
+        fileOrBlob: selectedVideo,
+        filename: selectedVideo.name,
+        fieldName: 'video',
+        endpoint: '/api/extract-audio',
+        onUploadProgress: (uploadPct) => {
+          const mapped = Math.round(uploadPct * 0.5);
+          updateProgressBar(t.uploading, mapped);
+        },
       });
 
       activeExtractJobId = startRes.jobId;
