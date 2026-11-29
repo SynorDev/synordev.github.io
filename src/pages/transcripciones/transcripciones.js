@@ -711,11 +711,20 @@ function initTranscriber() {
       }
 
       mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      audioContext = new (window.AudioContext || window.webkitAudioContext)();
-      const source = audioContext.createMediaStreamSource(mediaStream);
-      analyser = audioContext.createAnalyser();
-      analyser.fftSize = 1024;
-      source.connect(analyser);
+
+      try {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioContext.state === 'suspended') {
+          await audioContext.resume();
+        }
+        const source = audioContext.createMediaStreamSource(mediaStream);
+        analyser = audioContext.createAnalyser();
+        analyser.fftSize = 1024;
+        source.connect(analyser);
+      } catch (vizErr) {
+        // La visualización de onda es opcional; no debe impedir la grabación en móviles
+        analyser = null;
+      }
 
       audioChunks = [];
       mediaRecorder = new MediaRecorder(mediaStream);
@@ -725,10 +734,19 @@ function initTranscriber() {
       };
 
       mediaRecorder.onstop = async () => {
-        const mimeType = mediaRecorder.mimeType || 'audio/webm';
+        const mimeType = mediaRecorder?.mimeType || 'audio/webm';
+        const ext = mimeType.includes('mp4') ? 'm4a' : mimeType.includes('ogg') ? 'ogg' : 'webm';
         const audioBlob = new Blob(audioChunks, { type: mimeType });
         cleanupMicResources();
-        await sendMediaToServer(audioBlob, 'mic-recording.webm', micLangSelect?.value || 'es', micStatus);
+        if (audioBlob.size === 0) {
+          if (micStatus) {
+            micStatus.dataset.customStatus = '1';
+            micStatus.textContent = 'No se capturó audio del micrófono. Intenta grabar al menos 1 segundo.';
+            micStatus.className = 'font-mono text-xs text-rose-300 text-center';
+          }
+          return;
+        }
+        await sendMediaToServer(audioBlob, `mic-recording.${ext}`, micLangSelect?.value || 'es', micStatus);
       };
 
       const maxSeconds = getMaxMicSeconds();
@@ -757,7 +775,8 @@ function initTranscriber() {
       cleanupMicResources();
       if (micStatus) {
         micStatus.dataset.customStatus = '1';
-        micStatus.textContent = t.micDenied;
+        const detail = err?.name ? ` (${err.name}: ${err.message || ''})` : '';
+        micStatus.textContent = `${t.micDenied}${detail}`;
         micStatus.className = 'font-mono text-xs text-rose-300 text-center';
       }
     }
