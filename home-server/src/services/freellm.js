@@ -5,10 +5,39 @@ function buildProvidersList() {
 
   if (process.env.GROQ_API_KEY?.trim()) {
     providers.push({
-      name: 'groq',
+      name: 'groq-primary',
       url: 'https://api.groq.com/openai/v1/chat/completions',
       apiKey: process.env.GROQ_API_KEY.trim(),
-      model: (process.env.GROQ_MODEL || 'llama-3.3-70b-versatile').trim(),
+      model: (process.env.GROQ_MODEL || 'openai/gpt-oss-20b').trim(),
+    });
+    providers.push({
+      name: 'groq-secondary',
+      url: 'https://api.groq.com/openai/v1/chat/completions',
+      apiKey: process.env.GROQ_API_KEY.trim(),
+      model: 'qwen/qwen3.8-27b',
+    });
+  }
+
+  if (process.env.OPENROUTER_API_KEY?.trim()) {
+    providers.push({
+      name: 'openrouter-gemma',
+      url: 'https://openrouter.ai/api/v1/chat/completions',
+      apiKey: process.env.OPENROUTER_API_KEY.trim(),
+      model: (process.env.OPENROUTER_MODEL || 'google/gemma-4-31b-it:free').trim(),
+      extraHeaders: {
+        'HTTP-Referer': 'https://synorcloud.online',
+        'X-Title': 'SynorCloud AI',
+      },
+    });
+    providers.push({
+      name: 'openrouter-auto',
+      url: 'https://openrouter.ai/api/v1/chat/completions',
+      apiKey: process.env.OPENROUTER_API_KEY.trim(),
+      model: 'openrouter/free',
+      extraHeaders: {
+        'HTTP-Referer': 'https://synorcloud.online',
+        'X-Title': 'SynorCloud AI',
+      },
     });
   }
 
@@ -18,19 +47,6 @@ function buildProvidersList() {
       url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
       apiKey: process.env.GEMINI_API_KEY.trim(),
       model: (process.env.GEMINI_MODEL || 'gemini-3.8-flash').trim(),
-    });
-  }
-
-  if (process.env.OPENROUTER_API_KEY?.trim()) {
-    providers.push({
-      name: 'openrouter',
-      url: 'https://openrouter.ai/api/v1/chat/completions',
-      apiKey: process.env.OPENROUTER_API_KEY.trim(),
-      model: (process.env.OPENROUTER_MODEL || 'openrouter/free').trim(),
-      extraHeaders: {
-        'HTTP-Referer': 'https://synorcloud.online',
-        'X-Title': 'SynorCloud AI',
-      },
     });
   }
 
