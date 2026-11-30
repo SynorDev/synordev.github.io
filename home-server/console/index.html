@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SynorCloud Console | Backoffice & CRM</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #070B0E; color: #E2E8F0; font-family: Inter, system-ui, sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <!-- Login View -->
+  <div id="login-view" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-[#0D1317] border border-emerald-500/30 p-7 space-y-5 shadow-2xl">
+      <div>
+        <p class="font-mono text-[11px] text-emerald-400 uppercase tracking-widest">// console.synorcloud.online</p>
+        <h1 class="text-2xl font-bold text-white mt-1">Synor<span class="text-emerald-400">Cloud</span> Console</h1>
+        <p class="text-xs text-slate-400 mt-1">Acceso exclusivo de administración (Newsletter, CRM y Noticias).</p>
+      </div>
+      <form id="login-form" class="space-y-3.5">
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Correo Admin</label>
+          <input id="login-email" type="email" required placeholder="admin@synorcloud.online" class="w-full px-3.5 py-2.5 rounded-xl bg-[#070B0E] border border-white/15 focus:border-emerald-400 focus:outline-none text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Contraseña</label>
+          <input id="login-pass" type="password" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#070B0E] border border-white/15 focus:border-emerald-400 focus:outline-none text-sm text-white" />
+        </div>
+        <p id="login-err" class="hidden text-xs text-rose-400 font-mono"></p>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#070B0E] font-bold text-sm cursor-pointer">
+          Iniciar sesión
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dashboard View -->
+  <div id="dash-view" class="hidden min-h-screen flex flex-col">
+    <header class="border-b border-white/10 bg-[#0D1317]/95 px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="text-xl font-bold text-white">Synor<span class="text-emerald-400">Cloud</span> Console</span>
+        <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">ADMIN</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="admin-user-label" class="font-mono text-xs text-slate-400"></span>
+        <button id="logout-btn" class="px-3.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-300 cursor-pointer">
+          Cerrar sesión
+        </button>
+      </div>
+    </header>
+
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+      <!-- Tabs -->
+      <div class="flex flex-wrap gap-2 border-b border-white/10 pb-3">
+        <button data-tab="newsletter" class="tab-btn px-4 py-2 rounded-xl bg-emerald-500 text-[#070B0E] font-semibold text-xs sm:text-sm cursor-pointer">Newsletter &amp; Envíos</button>
+        <button data-tab="subscribers" class="tab-btn px-4 py-2 rounded-xl bg-[#0D1317] text-slate-300 border border-white/10 font-semibold text-xs sm:text-sm cursor-pointer">Suscriptores</button>
+        <button data-tab="news" class="tab-btn px-4 py-2 rounded-xl bg-[#0D1317] text-slate-300 border border-white/10 font-semibold text-xs sm:text-sm cursor-pointer">Noticias Publicadas</button>
+      </div>
+
+      <!-- Tab: Newsletter -->
+      <section id="tab-newsletter" class="grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 rounded-2xl bg-[#0D1317] border border-white/10 p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-bold text-lg text-white">Preparar Boletín</h2>
+            <button id="nl-gen-btn" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-semibold text-xs cursor-pointer">
+              ✨ Generar con IA
+            </button>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Asunto del correo</label>
+            <input id="nl-subject" type="text" placeholder="Pulsa 'Generar con IA' o escribe el asunto" class="w-full px-3.5 py-2 rounded-xl bg-[#070B0E] border border-white/15 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Introducción</label>
+            <textarea id="nl-intro" rows="4" placeholder="Introducción del boletín..." class="w-full px-3.5 py-2 rounded-xl bg-[#070B0E] border border-white/15 text-sm text-white"></textarea>
+          </div>
+          <div class="pt-2 border-t border-white/10 space-y-3">
+            <div class="flex gap-2">
+              <input id="nl-test-email" type="email" placeholder="Correo de prueba (ej. tu@gmail.com)" class="flex-1 px-3 py-2 rounded-xl bg-[#070B0E] border border-white/15 text-xs text-white" />
+              <button id="nl-send-test-btn" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold cursor-pointer">Enviar prueba</button>
+            </div>
+            <button id="nl-send-all-btn" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#070B0E] font-bold text-sm cursor-pointer">
+              Enviar a todos los suscriptores activos
+            </button>
+            <p id="nl-status" class="hidden font-mono text-xs text-emerald-300"></p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 rounded-2xl bg-[#0D1317] border border-white/10 p-5 space-y-3">
+          <h2 class="font-bold text-sm text-slate-300 font-mono uppercase">Vista Previa del Correo HTML</h2>
+          <iframe id="nl-preview-frame" class="w-full h-[580px] rounded-xl border border-white/10 bg-[#070B0E]"></iframe>
+        </div>
+      </section>
+
+      <!-- Tab: Subscribers -->
+      <section id="tab-subscribers" class="hidden rounded-2xl bg-[#0D1317] border border-white/10 p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="font-bold text-lg text-white">Suscriptores del Newsletter</h2>
+          <span id="subs-stats" class="font-mono text-xs text-emerald-300"></span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="text-slate-400 border-b border-white/10 font-mono text-xs">
+              <tr><th class="py-2 pr-4">Correo</th><th class="py-2 pr-4">Nombre</th><th class="py-2 pr-4">Estado</th><th class="py-2">Fecha</th></tr>
+            </thead>
+            <tbody id="subs-tbody" class="divide-y divide-white/5"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab: News -->
+      <section id="tab-news" class="hidden rounded-2xl bg-[#0D1317] border border-white/10 p-5 space-y-4">
+        <h2 class="font-bold text-lg text-white">Noticias Activas</h2>
+        <div id="console-news-list" class="grid md:grid-cols-2 gap-4"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const TOKEN_KEY = 'synor_console_token';
+    let currentArticles = [];
+
+    function getToken() { return localStorage.getItem(TOKEN_KEY) || ''; }
+    function setToken(t) { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); }
+
+    async function api(path, opts = {}) {
+      const headers = { ...(opts.headers || {}) };
+      if (getToken()) headers.Authorization = 'Bearer ' + getToken();
+      if (opts.body && !(opts.body instanceof FormData)) headers['Content-Type'] = 'application/json';
+      const res = await fetch(path, { ...opts, headers });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.message || data.error || 'HTTP ' + res.status);
+      return data;
+    }
+
+    function showDash(user) {
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('dash-view').classList.remove('hidden');
+      document.getElementById('admin-user-label').textContent = user.email || 'admin';
+      loadSubscribers();
+      loadNews();
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('login-err');
+      errEl.classList.add('hidden');
+      try {
+        const data = await api('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({
+            email: document.getElementById('login-email').value.trim(),
+            password: document.getElementById('login-pass').value,
+          }),
+        });
+        if (data.user?.role !== 'admin') throw new Error('Solo cuentas Admin pueden acceder.');
+        setToken(data.token);
+        showDash(data.user);
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      setToken('');
+      location.reload();
+    });
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          b.className = b === btn
+            ? 'tab-btn px-4 py-2 rounded-xl bg-emerald-500 text-[#070B0E] font-semibold text-xs sm:text-sm cursor-pointer'
+            : 'tab-btn px-4 py-2 rounded-xl bg-[#0D1317] text-slate-300 border border-white/10 font-semibold text-xs sm:text-sm cursor-pointer';
+        });
+        ['newsletter', 'subscribers', 'news'].forEach((id) => {
+          document.getElementById('tab-' + id).classList.toggle('hidden', id !== target);
+        });
+      });
+    });
+
+    async function loadSubscribers() {
+      try {
+        const data = await api('/api/newsletter/subscribers');
+        document.getElementById('subs-stats').textContent =
+          `Activos: ${data.stats.active} / Total: ${data.stats.total} · Mailer: ${data.mailerConfigured ? 'LISTO' : 'SIN CONFIGURAR (.env)'}`;
+        document.getElementById('subs-tbody').innerHTML = data.subscribers.map((s) => `
+          <tr>
+            <td class="py-2.5 pr-4 text-white">${s.email}</td>
+            <td class="py-2.5 pr-4 text-slate-300">${s.name || '-'}</td>
+            <td class="py-2.5 pr-4 font-mono text-xs ${s.status === 'active' ? 'text-emerald-400' : 'text-rose-400'}">${s.status}</td>
+            <td class="py-2.5 text-slate-400 text-xs">${s.created_at.slice(0, 10)}</td>
+          </tr>
+        `).join('');
+      } catch (e) {}
+    }
+
+    async function loadNews() {
+      try {
+        const data = await api('/api/news');
+        document.getElementById('console-news-list').innerHTML = data.articles.map((a) => `
+          <div class="p-4 rounded-xl bg-[#070B0E] border border-white/10 flex flex-col justify-between gap-2">
+            <div>
+              <span class="font-mono text-[10px] text-emerald-400">${a.es?.cat || a.product}</span>
+              <h3 class="font-semibold text-sm text-white mt-1">${a.es?.title || a.id}</h3>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-white/5 text-xs">
+              <a href="https://synorcloud.online/noticia.html?id=${encodeURIComponent(a.id)}" target="_blank" class="text-emerald-400 underline">Ver en web →</a>
+              <button onclick="deleteNewsItem('${a.id}')" class="text-rose-400 hover:underline cursor-pointer">Eliminar</button>
+            </div>
+          </div>
+        `).join('');
+      } catch (e) {}
+    }
+
+    window.deleteNewsItem = async (id) => {
+      if (!confirm('¿Eliminar noticia ' + id + '?')) return;
+      await api('/api/news/' + encodeURIComponent(id), { method: 'DELETE' });
+      loadNews();
+    };
+
+    document.getElementById('nl-gen-btn').addEventListener('click', async () => {
+      const status = document.getElementById('nl-status');
+      status.textContent = 'Generando boletín con FreeLLM...';
+      status.classList.remove('hidden');
+      try {
+        const data = await api('/api/newsletter/preview', { method: 'POST', body: JSON.stringify({ limit: 5 }) });
+        document.getElementById('nl-subject').value = data.subject;
+        document.getElementById('nl-intro').value = data.intro;
+        currentArticles = data.articles;
+        document.getElementById('nl-preview-frame').srcdoc = data.html;
+        status.textContent = `Vista previa lista (${data.articles.length} noticias · ${data.model})`;
+      } catch (err) {
+        status.textContent = err.message;
+      }
+    });
+
+    async function sendNewsletter(testEmail) {
+      const status = document.getElementById('nl-status');
+      status.textContent = testEmail ? `Enviando prueba a ${testEmail}...` : 'Enviando a todos los suscriptores...';
+      status.classList.remove('hidden');
+      try {
+        const data = await api('/api/newsletter/send', {
+          method: 'POST',
+          body: JSON.stringify({
+            subject: document.getElementById('nl-subject').value.trim(),
+            intro: document.getElementById('nl-intro').value.trim(),
+            articles: currentArticles,
+            testEmail: testEmail || undefined,
+          }),
+        });
+        status.textContent = `Enviados: ${data.sent} | Fallidos: ${data.failed}`;
+      } catch (err) {
+        status.textContent = err.message;
+      }
+    }
+
+    document.getElementById('nl-send-test-btn').addEventListener('click', () => {
+      const em = document.getElementById('nl-test-email').value.trim();
+      if (em) sendNewsletter(em);
+    });
+    document.getElementById('nl-send-all-btn').addEventListener('click', () => {
+      if (confirm('¿Enviar el boletín a todos los suscriptores activos?')) sendNewsletter('');
+    });
+
+    // Auto-login if token still valid
+    if (getToken()) {
+      api('/api/auth/me').then((d) => {
+        if (d.user?.role === 'admin') showDash(d.user);
+      }).catch(() => setToken(''));
+    }
+  </script>
+</body>
+</html>

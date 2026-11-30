@@ -13,6 +13,7 @@ import splitMediaRoutes from './routes/splitMedia.js';
 import paymentsRoutes from './routes/payments.js';
 import uploadsRoutes from './routes/uploads.js';
 import aiRoutes from './routes/ai.js';
+import newsletterRoutes from './routes/newsletter.js';
 
 seedInitialData();
 
@@ -34,6 +35,9 @@ const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:5173')
   .split(',')
   .map((o) => o.trim())
   .filter(Boolean);
+if (!allowedOrigins.includes('https://console.synorcloud.online')) {
+  allowedOrigins.push('https://console.synorcloud.online');
+}
 
 app.use(
   cors({
@@ -58,6 +62,17 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+const consoleHtmlPath = path.resolve(__dirname, '../console/index.html');
+
+// Si entra por console.synorcloud.online o /console, sirve el Backoffice privado
+app.get('/', (req, res, next) => {
+  if ((req.hostname || '').toLowerCase() === 'console.synorcloud.online') {
+    return res.sendFile(consoleHtmlPath);
+  }
+  return next();
+});
+app.get('/console', (req, res) => res.sendFile(consoleHtmlPath));
+
 app.use('/api/auth', authRoutes);
 app.use('/api/news', newsRoutes);
 app.use('/api/transcribe', transcribeRoutes);
@@ -66,6 +81,7 @@ app.use('/api/split-media', splitMediaRoutes);
 app.use('/api/payments', paymentsRoutes);
 app.use('/api/uploads', uploadsRoutes);
 app.use('/api/ai', aiRoutes);
+app.use('/api/newsletter', newsletterRoutes);
 
 // Manejador global de errores (incluyendo MulterError)
 app.use((err, req, res, next) => {

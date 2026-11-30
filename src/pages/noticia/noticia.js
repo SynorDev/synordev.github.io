@@ -124,7 +124,49 @@ function renderArticleView(lang = getCurrentLang()) {
         <div class="space-y-5 text-base sm:text-lg text-slate-300 leading-relaxed">
           ${article.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
         </div>
+
+        <div class="mt-8 pt-6 border-t border-white/10">
+          <div class="rounded-xl bg-obsidian-900/90 border border-emerald-500/30 p-5 space-y-3">
+            <h3 class="font-display font-bold text-base text-white">Recibe nuestras próximas guías de IA en tu correo</h3>
+            <p class="text-xs text-slate-400">Boletín gratuito de SynorCloud Insights. Sin spam; cancela cuando quieras.</p>
+            <form id="article-nl-form" class="flex flex-col sm:flex-row gap-2.5">
+              <input id="article-nl-email" type="email" required placeholder="tu.correo@empresa.com" class="flex-1 px-3.5 py-2.5 rounded-lg bg-obsidian-950 border border-white/15 focus:border-emerald-400 focus:outline-none text-xs sm:text-sm text-white" />
+              <button type="submit" class="px-4 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-semibold text-xs sm:text-sm cursor-pointer whitespace-nowrap">Suscribirme gratis</button>
+            </form>
+            <p id="article-nl-msg" class="hidden font-mono text-xs text-emerald-300"></p>
+          </div>
+        </div>
       `;
+
+      const nlForm = document.getElementById('article-nl-form');
+      nlForm?.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const email = document.getElementById('article-nl-email')?.value.trim();
+        const msgEl = document.getElementById('article-nl-msg');
+        const apiBase = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
+        if (!email || !apiBase) return;
+        try {
+          const res = await fetch(`${apiBase}/api/newsletter/subscribe`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.message || 'Error');
+          if (msgEl) {
+            msgEl.textContent = `✓ ${email} suscrito correctamente a SynorCloud Insights.`;
+            msgEl.className = 'font-mono text-xs text-emerald-300';
+            msgEl.classList.remove('hidden');
+          }
+          nlForm.reset();
+        } catch (err) {
+          if (msgEl) {
+            msgEl.textContent = err.message;
+            msgEl.className = 'font-mono text-xs text-rose-300';
+            msgEl.classList.remove('hidden');
+          }
+        }
+      });
     }
   }
 

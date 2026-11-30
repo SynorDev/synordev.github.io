@@ -236,3 +236,63 @@ ${digestInput}`;
     model: result.model,
   };
 }
+
+/**
+ * Genera asunto + introducción personalizada con FreeLLM junto a las tarjetas estructuradas para el correo HTML.
+ */
+export async function generateNewsletterEmailData({ limit = 5, language = 'es' } = {}) {
+  const safeLimit = Math.min(8, Math.max(1, Number(limit) || 5));
+  const rows = db.prepare('SELECT * FROM news ORDER BY created_at DESC LIMIT ?').all(safeLimit);
+  if (rows.length === 0) {
+    const err = new Error('No hay noticias publicadas para el boletín.');
+    err.statusCode = 404;
+    throw err;
+  }
+
+  const isEn = String(language).toLowerCase().startsWith('en');
+  const articles = rows.map(mapNewsRow).map((art) => {
+    const loc = isEn ? art.en || art.es : art.es || art.en;
+    return {
+      id: art.id,
+      product: art.product,
+      cat: loc?.cat || art.product,
+      date: loc?.date || '',
+      title: loc?.title || art.id,
+      summary: loc?.summary || '',
+      url: `https://synorcloud.online/noticia.html?id=${encodeURIComponent(art.id)}`,
+    };
+  });
+
+  const titlesList = articles.map((a, i) => `${i + 1}. ${a.title}`).join('\n');
+  let subject = isEn
+    ? 'SynorCloud Insights: AI & Automation News for Your Business'
+    : 'SynorCloud Insights: Novedades de IA y Automatización para tu Empresa';
+  let intro = isEn
+    ? 'Here are our latest practical guides on AI, media workflows, and automation.'
+    : 'Esta semana seleccionamos las guías más prácticas sobre inteligencia artificial, automatización y productividad para emprendedores y empresas.';
+  let model = 'fallback';
+
+  try {
+    const aiRes = await callFreeLlm({
+      systemPrompt:
+        'Responde ÚNICAMENTE con un objeto JSON válido con las claves "subject" (asunto atractivo de máx 65 caracteres) e "intro" (párrafo breve de 2 frases para abrir el boletín). Sin markdown ni texto adicional.',
+      userPrompt: `Noticias incluidas en esta edición:\n${titlesList}`,
+      temperature: 0.4,
+      maxTokens: 350,
+    });
+    model = aiRes.model;
+    const rawJson = aiRes.content.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+    const parsed = JSON.parse(rawJson);
+    if (parsed.subject) subject = String(parsed.subject).trim();
+    if (parsed.intro) intro = String(parsed.intro).trim();
+  } catch (e) {
+    // Si la IA falla o no devuelve JSON válido, usa subject/intro limpios por defecto
+  }
+
+  return {
+    subject,
+    intro,
+    articles,
+    model,
+  };
+}

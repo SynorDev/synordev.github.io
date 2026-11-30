@@ -99,19 +99,38 @@ export async function init() {
   const newsletterForm = document.getElementById('newsletter-form');
   if (!newsletterForm) return;
 
-  newsletterForm.addEventListener('submit', function (e) {
+  newsletterForm.addEventListener('submit', async function (e) {
     e.preventDefault();
     const email = document.getElementById('nl-email').value.trim();
     const confirmBox = document.getElementById('newsletter-confirmation');
     const confirmText = document.getElementById('newsletter-confirmation-text');
+    const submitBtn = this.querySelector('button[type="submit"]');
+    const apiBase = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
 
-    if (getCurrentLang() === 'en') {
-      confirmText.textContent = `We registered ${email} to SynorCloud Insights. You will receive our next biweekly edition with tech news and practical automation guides.`;
-    } else {
-      confirmText.textContent = `Registramos ${email} en SynorCloud Insights. Recibirás nuestra próxima edición quincenal con noticias tech y guías prácticas de automatización.`;
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      if (apiBase) {
+        const res = await fetch(`${apiBase}/api/newsletter/subscribe`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.message || 'No se pudo completar la suscripción.');
+      }
+
+      if (getCurrentLang() === 'en') {
+        confirmText.textContent = `We registered ${email} to SynorCloud Insights. You will receive our next edition with tech news and practical automation guides.`;
+      } else {
+        confirmText.textContent = `Registramos ${email} en SynorCloud Insights. Recibirás nuestra próxima edición con noticias tech y guías prácticas de automatización.`;
+      }
+
+      this.classList.add('hidden');
+      confirmBox.classList.remove('hidden');
+    } catch (err) {
+      alert(err.message || 'Error al suscribirte.');
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
     }
-
-    this.classList.add('hidden');
-    confirmBox.classList.remove('hidden');
   });
 }
