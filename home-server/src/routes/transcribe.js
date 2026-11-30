@@ -16,8 +16,8 @@ fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 
 const MAX_GUEST_BYTES = 100 * 1024 * 1024; // 100 MB (solo audio)
 const MAX_USER_BYTES = Number(process.env.MAX_UPLOAD_GB || 4) * 1024 * 1024 * 1024; // 4 GB por defecto (audio o video)
-const MAX_GUEST_SECONDS = 30 * 60; // 30 min
-const MAX_USER_SECONDS = 50 * 60; // 50 min
+const MAX_GUEST_SECONDS = 15 * 60; // 15 min
+const MAX_USER_SECONDS = 30 * 60; // 30 min
 
 const upload = multer({
   dest: UPLOADS_DIR,
@@ -30,8 +30,8 @@ const router = Router();
 const jobQueue = [];
 let isWorkerBusy = false;
 
-const DAILY_GUEST_LIMIT = 3; // máx 3 de hasta 30 min cada 24h por IP
-const DAILY_USER_LIMIT = 3; // máx 3 de hasta 50 min cada 24h por cuenta
+const DAILY_GUEST_LIMIT = 3; // máx 3 de hasta 15 min cada 24h por IP
+const DAILY_USER_LIMIT = 3; // máx 3 de hasta 30 min cada 24h por cuenta
 const DAILY_IP_SAFETY_CAP = 6; // techo por IP (por si crean múltiples cuentas desde la misma red)
 
 function check24hQuota(user, clientIp) {
@@ -268,7 +268,7 @@ async function processNextInQueue() {
     for (const filePath of [inputPath, wavPath]) {
       try {
         if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
-      } catch (e) {}
+      } catch (e) { }
     }
     isWorkerBusy = false;
     setImmediate(processNextInQueue);
@@ -286,7 +286,7 @@ router.post('/', upload.single('media'), (req, res) => {
   const cleanupUpload = () => {
     try {
       if (fs.existsSync(file.path)) fs.unlinkSync(file.path);
-    } catch (e) {}
+    } catch (e) { }
   };
 
   // Validaciones según tipo de usuario (Invitado vs Registrado)
@@ -302,7 +302,7 @@ router.post('/', upload.single('media'), (req, res) => {
       cleanupUpload();
       return res.status(413).json({
         error: 'size_limit_guest',
-        message: 'Los invitados pueden subir audio de hasta 100 MB (30 min). Crea una cuenta gratis para subir hasta 4 GB.',
+        message: 'Los invitados pueden subir audio de hasta 100 MB (15 min). Crea una cuenta gratis para subir hasta 30 min / 4 GB.',
       });
     }
   }
@@ -315,7 +315,7 @@ router.post('/', upload.single('media'), (req, res) => {
       error: quota.isGuest ? 'daily_limit_guest' : 'daily_limit_user',
       message: quota.isGuest
         ? `Alcanzaste el límite de ${quota.limit} transcripciones en 24h como invitado. Crea una cuenta gratis o vuelve en ${waitStr}.`
-        : `Alcanzaste tu límite gratuito de ${quota.limit} transcripciones de hasta 50 min en 24h. Tu cupo se renueva en ${waitStr}.`,
+        : `Alcanzaste tu límite gratuito de ${quota.limit} transcripciones de hasta 30 min en 24h. Tu cupo se renueva en ${waitStr}.`,
     });
   }
 

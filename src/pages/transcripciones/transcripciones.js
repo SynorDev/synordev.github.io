@@ -174,7 +174,7 @@ function renderPageShell() {
                 <!-- Aviso amigable si invitado intenta subir video -->
                 <div id="tr-guest-video-notice" class="hidden p-4 rounded-xl bg-amber-500/10 border border-amber-500/35 space-y-2.5">
                   <p class="text-xs text-amber-200 leading-relaxed">
-                    En modo invitado solo admitimos <strong>audio directo (hasta 30 min)</strong>. Si tienes un video, puedes extraer su audio gratis o crear una cuenta gratuita para subir video directo (hasta 50 min).
+                    En modo invitado solo admitimos <strong>audio directo (hasta 15 min)</strong>. Si tienes un video, puedes extraer su audio gratis o crear una cuenta gratuita para subir video directo (hasta 30 min).
                   </p>
                   <div class="flex flex-wrap gap-2">
                     <a href="./video-a-audio.html" class="px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-semibold text-xs transition-all">
@@ -183,6 +183,19 @@ function renderPageShell() {
                     <button type="button" onclick="openAuthModal('register')" class="px-3.5 py-2 rounded-lg bg-obsidian-900 hover:bg-obsidian-700 border border-white/15 text-white text-xs font-medium cursor-pointer">
                       Crear cuenta gratis
                     </button>
+                  </div>
+                </div>
+
+                <!-- Aviso amigable con cross-linking cuando excede duración -->
+                <div id="tr-duration-notice" class="hidden p-4 rounded-xl bg-amber-500/10 border border-amber-500/35 space-y-2.5">
+                  <p id="tr-duration-notice-text" class="text-xs text-amber-200 leading-relaxed"></p>
+                  <div class="flex flex-wrap gap-2">
+                    <a href="./dividir-media.html" class="px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-semibold text-xs transition-all">
+                      Córtalo gratis aquí en 2 clics →
+                    </a>
+                    <a href="./planes.html" class="px-3.5 py-2 rounded-lg bg-obsidian-900 hover:bg-obsidian-700 border border-white/15 text-white text-xs font-medium transition-all">
+                      Transcríbelo completo (desde $10.000 COP)
+                    </a>
                   </div>
                 </div>
 
@@ -474,11 +487,21 @@ async function pollJobUntilDone(jobId) {
       }
 
       if (data.status === 'failed') {
-        const uploadStatusEl = document.getElementById('tr-upload-status');
-        if (uploadStatusEl) {
-          uploadStatusEl.textContent = data.errorMessage || (copy[getCurrentLang()] || copy.es).stageFailed;
-          uploadStatusEl.className = 'font-mono text-xs text-rose-300';
-          uploadStatusEl.classList.remove('hidden');
+        const errMsg = data.errorMessage || (copy[getCurrentLang()] || copy.es).stageFailed;
+        const durationNotice = document.getElementById('tr-duration-notice');
+        const durationText = document.getElementById('tr-duration-notice-text');
+        const isDurationOrLimit = /duración|límite|minutos|min\./i.test(errMsg);
+
+        if (isDurationOrLimit && durationNotice && durationText) {
+          durationText.textContent = `${errMsg} Puedes dividir tu archivo gratis en partes o usar un plan sin límites.`;
+          durationNotice.classList.remove('hidden');
+        } else {
+          const uploadStatusEl = document.getElementById('tr-upload-status');
+          if (uploadStatusEl) {
+            uploadStatusEl.textContent = errMsg;
+            uploadStatusEl.className = 'font-mono text-xs text-rose-300';
+            uploadStatusEl.classList.remove('hidden');
+          }
         }
         saveActiveJobId(null);
         setProcessingLock(false);
@@ -513,6 +536,7 @@ async function sendMediaToServer(fileOrBlob, filename, lang, statusTargetEl) {
   }
 
   document.getElementById('tr-result-box')?.classList.add('hidden');
+  document.getElementById('tr-duration-notice')?.classList.add('hidden');
   setProcessingLock(true);
 
   try {
@@ -581,16 +605,16 @@ function initTranscriber() {
 
     if (user) {
       banner.innerHTML = isEn
-        ? `<span><strong class="text-emerald-400">Active Account (${user.name}):</strong> Direct audio & video uploads enabled (up to 50 min / 4 GB).</span>`
-        : `<span><strong class="text-emerald-400">Cuenta Activa (${user.name}):</strong> Subida directa de audio y video habilitada (hasta 50 min / 4 GB).</span>`;
-      if (hintEl) hintEl.textContent = 'MP4, MOV, MKV, WEBM, MP3, WAV o M4A (máx. 50 min / 4 GB)';
+        ? `<span><strong class="text-emerald-400">Active Account (${user.name}):</strong> Direct audio & video uploads enabled (up to 30 min / 4 GB).</span>`
+        : `<span><strong class="text-emerald-400">Cuenta Activa (${user.name}):</strong> Subida directa de audio y video habilitada (hasta 30 min / 4 GB).</span>`;
+      if (hintEl) hintEl.textContent = 'MP4, MOV, MKV, WEBM, MP3, WAV o M4A (máx. 30 min / 4 GB)';
     } else {
       banner.innerHTML = isEn
-        ? `<span><strong class="text-slate-200">Guest Mode:</strong> Audio only (up to 30 min). Have a video? <a href="./video-a-audio.html" class="text-emerald-400 underline">Extract audio free</a></span>
+        ? `<span><strong class="text-slate-200">Guest Mode:</strong> Audio only (up to 15 min). Have a video? <a href="./video-a-audio.html" class="text-emerald-400 underline">Extract audio free</a></span>
            <button type="button" onclick="openAuthModal('register')" class="px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-semibold cursor-pointer">Create free account</button>`
-        : `<span><strong class="text-slate-200">Modo Invitado:</strong> Solo audio (hasta 30 min). ¿Tienes un video? <a href="./video-a-audio.html" class="text-emerald-400 underline">Separa el audio gratis</a></span>
+        : `<span><strong class="text-slate-200">Modo Invitado:</strong> Solo audio (hasta 15 min). ¿Tienes un video? <a href="./video-a-audio.html" class="text-emerald-400 underline">Separa el audio gratis</a></span>
            <button type="button" onclick="openAuthModal('register')" class="px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-semibold cursor-pointer">Crear cuenta gratis</button>`;
-      if (hintEl) hintEl.textContent = 'MP3, WAV, M4A, OGG o WEBM (solo audio · máx. 30 min / 100 MB)';
+      if (hintEl) hintEl.textContent = 'MP3, WAV, M4A, OGG o WEBM (solo audio · máx. 15 min / 100 MB)';
     }
   };
 
@@ -674,7 +698,7 @@ function initTranscriber() {
     drawIdleWaveform();
   };
 
-  const getMaxMicSeconds = () => (getCurrentUser() ? 50 * 60 : 30 * 60);
+  const getMaxMicSeconds = () => (getCurrentUser() ? 30 * 60 : 15 * 60);
 
   const stopRecordingAndProcess = () => {
     const t = copy[getCurrentLang()] || copy.es;
