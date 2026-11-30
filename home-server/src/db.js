@@ -98,11 +98,10 @@ export function seedInitialData() {
   const adminPassword = process.env.ADMIN_PASSWORD || 'SynorAdmin2026!';
   const adminName = process.env.ADMIN_NAME || 'Administrador SynorCloud';
 
-  const existingAdmin = db
-    .prepare('SELECT id FROM users WHERE email = ?')
-    .get(adminEmail);
+  const existingAdminById = db.prepare('SELECT id, email, password_hash FROM users WHERE id = ?').get('usr-admin-1');
+  const existingAdminByEmail = db.prepare('SELECT id FROM users WHERE email = ?').get(adminEmail);
 
-  if (!existingAdmin) {
+  if (!existingAdminById && !existingAdminByEmail) {
     const hash = bcrypt.hashSync(adminPassword, 10);
     db.prepare(
       `INSERT INTO users (id, name, email, password_hash, company, role, created_at)
@@ -116,6 +115,18 @@ export function seedInitialData() {
       'admin',
       new Date().toISOString()
     );
+  } else if (existingAdminById) {
+    const emailChanged = existingAdminById.email !== adminEmail;
+    const passChanged = !bcrypt.compareSync(adminPassword, existingAdminById.password_hash);
+    if (emailChanged || passChanged) {
+      const hash = passChanged ? bcrypt.hashSync(adminPassword, 10) : existingAdminById.password_hash;
+      db.prepare('UPDATE users SET email = ?, password_hash = ?, name = ? WHERE id = ?').run(
+        adminEmail,
+        hash,
+        adminName,
+        'usr-admin-1'
+      );
+    }
   }
 
   // 2. Seed initial news from frontend fallback JSON if table is empty
