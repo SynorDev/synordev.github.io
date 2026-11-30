@@ -18,6 +18,7 @@ const MAX_GUEST_BYTES = 100 * 1024 * 1024; // 100 MB (solo audio)
 const MAX_USER_BYTES = Number(process.env.MAX_UPLOAD_GB || 4) * 1024 * 1024 * 1024; // 4 GB por defecto (audio o video)
 const MAX_GUEST_SECONDS = 15 * 60; // 15 min
 const MAX_USER_SECONDS = 30 * 60; // 30 min
+const MAX_ADMIN_SECONDS = 12 * 60 * 60; // 12 horas (sin límite práctico para Admin)
 
 const upload = multer({
   dest: UPLOADS_DIR,
@@ -333,7 +334,7 @@ router.post('/', upload.single('media'), (req, res) => {
     jobId,
     inputPath: file.path,
     lang,
-    maxSeconds: user ? MAX_USER_SECONDS : MAX_GUEST_SECONDS,
+    maxSeconds: user?.role === 'admin' ? MAX_ADMIN_SECONDS : user ? MAX_USER_SECONDS : MAX_GUEST_SECONDS,
   });
 
   const queuePosition = isWorkerBusy ? jobQueue.length : 1;

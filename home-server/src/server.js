@@ -14,6 +14,7 @@ import paymentsRoutes from './routes/payments.js';
 import uploadsRoutes from './routes/uploads.js';
 import aiRoutes from './routes/ai.js';
 import newsletterRoutes from './routes/newsletter.js';
+import adminRoutes from './routes/admin.js';
 
 seedInitialData();
 
@@ -82,6 +83,7 @@ app.use('/api/payments', paymentsRoutes);
 app.use('/api/uploads', uploadsRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/newsletter', newsletterRoutes);
+app.use('/api/admin', adminRoutes);
 
 // Manejador global de errores (incluyendo MulterError)
 app.use((err, req, res, next) => {

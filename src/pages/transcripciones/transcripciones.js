@@ -629,7 +629,12 @@ function initTranscriber() {
     const isEn = getCurrentLang() === 'en';
     if (!banner) return;
 
-    if (user) {
+    if (user?.role === 'admin') {
+      banner.innerHTML = isEn
+        ? `<span><strong class="text-emerald-400">Admin Account (${user.name}):</strong> Unlimited access enabled (no duration or daily caps).</span>`
+        : `<span><strong class="text-emerald-400">Cuenta Admin (${user.name}):</strong> Plan completo desbloqueado (uso ilimitado sin restricciones).</span>`;
+      if (hintEl) hintEl.textContent = 'MP4, MOV, MKV, WEBM, MP3, WAV o M4A (Admin · sin límite de duración)';
+    } else if (user) {
       banner.innerHTML = isEn
         ? `<span><strong class="text-emerald-400">Active Account (${user.name}):</strong> Direct audio & video uploads enabled (up to 30 min / 4 GB).</span>`
         : `<span><strong class="text-emerald-400">Cuenta Activa (${user.name}):</strong> Subida directa de audio y video habilitada (hasta 30 min / 4 GB).</span>`;
@@ -724,7 +729,11 @@ function initTranscriber() {
     drawIdleWaveform();
   };
 
-  const getMaxMicSeconds = () => (getCurrentUser() ? 30 * 60 : 15 * 60);
+  const getMaxMicSeconds = () => {
+    const u = getCurrentUser();
+    if (u?.role === 'admin') return 180 * 60;
+    return u ? 30 * 60 : 15 * 60;
+  };
 
   const stopRecordingAndProcess = () => {
     const t = copy[getCurrentLang()] || copy.es;
