@@ -11,6 +11,7 @@ import { setLanguage, initLanguage, getCurrentLang } from '../../utils/i18nManag
 import { registerLazyModalHandlers } from '../../utils/lazyModals.js';
 import { getAuthToken, getCurrentUser } from '../../utils/authManager.js';
 import { uploadMediaFile } from '../../utils/chunkedUpload.js';
+import { markdownToCleanHtml, markdownToPlainText, exportExecutivePdf } from '../../utils/executiveFormatter.js';
 
 const ACTIVE_JOB_KEY = 'synor_active_transcribe_job';
 
@@ -281,16 +282,19 @@ function renderPageShell() {
                     <h4 class="font-display font-bold text-sm text-emerald-300">Acta Ejecutiva Empresarial (IA)</h4>
                     <p id="tr-executive-status" class="font-mono text-[11px] text-slate-400"></p>
                   </div>
-                  <div class="flex items-center gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
                     <button type="button" id="tr-executive-copy-btn" class="px-3 py-1.5 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 border border-white/15 text-xs text-slate-200 cursor-pointer">
                       Copiar
                     </button>
-                    <button type="button" id="tr-executive-download-btn" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-semibold text-xs cursor-pointer">
-                      Descargar Acta (.TXT)
+                    <button type="button" id="tr-executive-download-btn" class="px-3 py-1.5 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 border border-emerald-500/35 text-emerald-300 font-semibold text-xs cursor-pointer">
+                      Descargar .TXT
+                    </button>
+                    <button type="button" id="tr-executive-pdf-btn" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-semibold text-xs cursor-pointer">
+                      Descargar PDF
                     </button>
                   </div>
                 </div>
-                <pre id="tr-executive-text" class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-slate-200 leading-relaxed max-h-96 overflow-y-auto p-3 rounded-lg bg-obsidian-950/80 border border-white/[0.06]"></pre>
+                <div id="tr-executive-text" class="max-h-96 overflow-y-auto p-4 rounded-lg bg-obsidian-950/80 border border-white/[0.06]"></div>
               </div>
             </section>
 
@@ -855,6 +859,7 @@ function initTranscriber() {
   const execStatusEl = document.getElementById('tr-executive-status');
   const execCopyBtn = document.getElementById('tr-executive-copy-btn');
   const execDownloadBtn = document.getElementById('tr-executive-download-btn');
+  const execPdfBtn = document.getElementById('tr-executive-pdf-btn');
   let lastExecutiveText = '';
 
   formatAiBtn?.addEventListener('click', async () => {
@@ -866,7 +871,7 @@ function initTranscriber() {
     formatAiBtn.classList.add('opacity-60');
     execBox?.classList.remove('hidden');
     if (execStatusEl) execStatusEl.textContent = 'Generando acta ejecutiva con IA...';
-    if (execTextEl) execTextEl.textContent = '';
+    if (execTextEl) execTextEl.innerHTML = '';
 
     try {
       const res = await fetch(`${apiBase}/api/ai/format-transcript`, {
@@ -879,7 +884,7 @@ function initTranscriber() {
         throw new Error(data.message || data.error || 'Error al formatear');
       }
       lastExecutiveText = data.formattedText;
-      if (execTextEl) execTextEl.textContent = lastExecutiveText;
+      if (execTextEl) execTextEl.innerHTML = markdownToCleanHtml(lastExecutiveText, { darkTheme: true });
       if (execStatusEl) {
         execStatusEl.textContent = `Listo${data.model ? ` · Modelo: ${data.model}` : ''}`;
       }
@@ -893,7 +898,7 @@ function initTranscriber() {
 
   execCopyBtn?.addEventListener('click', async () => {
     if (!lastExecutiveText) return;
-    await navigator.clipboard?.writeText(lastExecutiveText).catch(() => {});
+    await navigator.clipboard?.writeText(markdownToPlainText(lastExecutiveText)).catch(() => {});
     execCopyBtn.textContent = '¡Copiado!';
     setTimeout(() => {
       execCopyBtn.textContent = 'Copiar';
@@ -902,13 +907,19 @@ function initTranscriber() {
 
   execDownloadBtn?.addEventListener('click', () => {
     if (!lastExecutiveText) return;
-    const blob = new Blob([lastExecutiveText], { type: 'text/plain;charset=utf-8' });
+    const cleanTxt = markdownToPlainText(lastExecutiveText);
+    const blob = new Blob([cleanTxt], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
     a.download = `acta-ejecutiva-synorcloud-${new Date().toISOString().slice(0, 10)}.txt`;
     a.click();
     URL.revokeObjectURL(url);
+  });
+
+  execPdfBtn?.addEventListener('click', () => {
+    if (!lastExecutiveText) return;
+    exportExecutivePdf(lastExecutiveText);
   });
 
   // Reset to start a new job
