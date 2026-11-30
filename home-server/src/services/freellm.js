@@ -1,31 +1,66 @@
 import { db, mapNewsRow } from '../db.js';
 
-function getFreeLlmConfig() {
-  return {
-    baseUrl: (process.env.FREELLM_BASE_URL || 'http://127.0.0.1:3001/v1').trim().replace(/\/+$/, ''),
-    apiKey: (process.env.FREELLM_API_KEY || 'freellm-local').trim(),
-    model: (process.env.FREELLM_MODEL || 'auto').trim(),
-  };
+function buildProvidersList() {
+  const providers = [];
+
+  if (process.env.GROQ_API_KEY?.trim()) {
+    providers.push({
+      name: 'groq',
+      url: 'https://api.groq.com/openai/v1/chat/completions',
+      apiKey: process.env.GROQ_API_KEY.trim(),
+      model: (process.env.GROQ_MODEL || 'llama-3.3-70b-versatile').trim(),
+    });
+  }
+
+  if (process.env.GEMINI_API_KEY?.trim()) {
+    providers.push({
+      name: 'gemini',
+      url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+      apiKey: process.env.GEMINI_API_KEY.trim(),
+      model: (process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim(),
+    });
+  }
+
+  if (process.env.OPENROUTER_API_KEY?.trim()) {
+    providers.push({
+      name: 'openrouter',
+      url: 'https://openrouter.ai/api/v1/chat/completions',
+      apiKey: process.env.OPENROUTER_API_KEY.trim(),
+      model: (process.env.OPENROUTER_MODEL || 'openrouter/free').trim(),
+      extraHeaders: {
+        'HTTP-Referer': 'https://synorcloud.online',
+        'X-Title': 'SynorCloud AI',
+      },
+    });
+  }
+
+  if (process.env.FREELLM_BASE_URL?.trim() || providers.length === 0) {
+    const baseUrl = (process.env.FREELLM_BASE_URL || 'http://127.0.0.1:3001/v1').trim().replace(/\/+$/, '');
+    providers.push({
+      name: 'freellmapi-local',
+      url: `${baseUrl}/chat/completions`,
+      apiKey: (process.env.FREELLM_API_KEY || 'freellm-local').trim(),
+      model: (process.env.FREELLM_MODEL || 'auto').trim(),
+    });
+  }
+
+  return providers;
 }
 
-/**
- * Llama a FreeLLMAPI (endpoint compatible con OpenAI /v1/chat/completions).
- */
-export async function callFreeLlm({ systemPrompt, userPrompt, temperature = 0.3, maxTokens = 2200 }) {
-  const { baseUrl, apiKey, model } = getFreeLlmConfig();
-
+async function requestProvider(provider, { systemPrompt, userPrompt, temperature, maxTokens }) {
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 90_000);
+  const timeoutId = setTimeout(() => controller.abort(), 45_000);
 
   try {
-    const res = await fetch(`${baseUrl}/chat/completions`, {
+    const res = await fetch(provider.url, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
+        Authorization: `Bearer ${provider.apiKey}`,
+        ...(provider.extraHeaders || {}),
       },
       body: JSON.stringify({
-        model,
+        model: provider.model,
         temperature,
         max_tokens: maxTokens,
         messages: [
@@ -38,37 +73,44 @@ export async function callFreeLlm({ systemPrompt, userPrompt, temperature = 0.3,
 
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      const msg = data?.error?.message || data?.message || `FreeLLM HTTP ${res.status}`;
-      const err = new Error(msg);
-      err.statusCode = res.status >= 500 ? 503 : res.status;
-      throw err;
+      throw new Error(`${provider.name} HTTP ${res.status}: ${data?.error?.message || data?.message || 'error'}`);
     }
 
     const content = data?.choices?.[0]?.message?.content?.trim();
     if (!content) {
-      throw new Error('FreeLLM devolvió una respuesta vacía.');
+      throw new Error(`${provider.name} devolvió una respuesta vacía.`);
     }
+
     return {
       content,
-      model: data?.model || model,
+      model: `${provider.name}:${data?.model || provider.model}`,
     };
-  } catch (err) {
-    if (err.name === 'AbortError') {
-      const timeoutErr = new Error('Tiempo de espera agotado al consultar FreeLLM.');
-      timeoutErr.statusCode = 504;
-      throw timeoutErr;
-    }
-    if (err.cause?.code === 'ECONNREFUSED' || /fetch failed|ECONNREFUSED/i.test(err.message)) {
-      const connErr = new Error(
-        `No se pudo conectar con FreeLLMAPI en ${baseUrl}. Verifica que freellmapi esté iniciado en tu PC.`
-      );
-      connErr.statusCode = 503;
-      throw connErr;
-    }
-    throw err;
   } finally {
     clearTimeout(timeoutId);
   }
+}
+
+/**
+ * Llama a los proveedores configurados (Groq -> Gemini -> OpenRouter -> FreeLLMAPI local) con failover automático.
+ */
+export async function callFreeLlm({ systemPrompt, userPrompt, temperature = 0.3, maxTokens = 2200 }) {
+  const providers = buildProvidersList();
+  const errors = [];
+
+  for (const provider of providers) {
+    try {
+      return await requestProvider(provider, { systemPrompt, userPrompt, temperature, maxTokens });
+    } catch (err) {
+      console.warn(`[FreeLLM Failover] ${provider.name} falló: ${err.message}`);
+      errors.push(`${provider.name}: ${err.message}`);
+    }
+  }
+
+  const finalErr = new Error(
+    `Todos los proveedores de IA fallaron (${errors.join(' | ')}).`
+  );
+  finalErr.statusCode = 503;
+  throw finalErr;
 }
 
 /**
