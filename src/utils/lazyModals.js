@@ -61,13 +61,4 @@ export function registerLazyModalHandlers() {
     logout();
     closeMobileMenu();
   };
-  window.openNewsAdmin = async () => {
-    const mod = await ensureNewsAdmin();
-    mod.openNewsAdmin();
-  };
-  window.closeNewsAdmin = async () => {
-    if (!adminLoaded) return;
-    const mod = await ensureNewsAdmin();
-    mod.closeNewsAdmin();
-  };
 }

@@ -41,9 +41,6 @@
         </button>
 
         <div id="auth-user-menu" class="hidden items-center gap-2">
-          <button type="button" id="auth-admin-btn" onclick="openNewsAdmin()" data-i18n="nav.adminPanel" class="hidden px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 font-mono text-xs transition-all cursor-pointer">
-            Panel Noticias
-          </button>
           <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-obsidian-800 border border-white/10 text-xs text-slate-200">
             <span id="auth-user-name" class="max-w-[110px] truncate font-medium"></span>
             <button type="button" onclick="handleLogout()" data-i18n="nav.logout" class="text-slate-400 hover:text-rose-400 font-mono text-[11px] cursor-pointer">
@@ -89,9 +86,6 @@
       <div id="auth-mobile-actions" class="pt-2 border-t border-white/10 flex flex-wrap gap-2">
         <button type="button" id="auth-open-btn-mobile" onclick="openAuthModal('login')" data-i18n="nav.login" class="flex-1 py-2.5 rounded-xl bg-obsidian-900 border border-white/10 text-slate-200 text-sm font-medium">
           Acceder
-        </button>
-        <button type="button" id="auth-admin-btn-mobile" onclick="openNewsAdmin()" data-i18n="nav.adminPanel" class="hidden flex-1 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-sm font-mono">
-          Panel Noticias
         </button>
         <button type="button" id="auth-logout-btn-mobile" onclick="handleLogout()" data-i18n="nav.logout" class="hidden py-2.5 px-4 rounded-xl bg-obsidian-900 border border-white/10 text-rose-300 text-sm">
           Salir
