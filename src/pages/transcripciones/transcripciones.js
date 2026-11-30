@@ -251,7 +251,7 @@ function renderPageShell() {
               </div>
 
               <!-- Resultado: Archivo Descargable -->
-              <div id="tr-result-box" class="hidden p-5 rounded-xl bg-emerald-500/10 border border-emerald-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div id="tr-result-box" class="hidden p-5 rounded-xl bg-emerald-500/10 border border-emerald-500/35 flex flex-col gap-4">
                 <div class="space-y-1">
                   <div class="flex items-center gap-2">
                     <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -262,7 +262,7 @@ function renderPageShell() {
                   </p>
                   <p id="tr-result-filename" class="font-mono text-[11px] text-emerald-300 pt-0.5"></p>
                 </div>
-                <div class="flex flex-wrap gap-2 shrink-0">
+                <div class="flex flex-wrap items-center gap-2.5">
                   <button type="button" id="tr-download-btn" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-semibold text-sm transition-all shadow-emerald-subtle cursor-pointer" data-tool-i18n="downloadBtn">
                     Descargar .TXT
                   </button>
