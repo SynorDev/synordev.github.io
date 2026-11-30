@@ -97,7 +97,7 @@ function renderPageShell() {
         </div>
 
         <!-- Selector de Herramientas -->
-        <div class="grid md:grid-cols-2 gap-6">
+        <div class="grid md:grid-cols-3 gap-6">
             <!-- Herramienta 1 (Seleccionable -> transcripciones.html) -->
             <a href="./transcripciones.html" class="group rounded-2xl bg-obsidian-800 border border-emerald-500/40 hover:border-emerald-400 p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-emerald-subtle hover:shadow-emerald-glow">
               <div class="space-y-4">
@@ -169,32 +169,6 @@ function renderPageShell() {
                 <span data-hub-i18n="t3Cta" class="text-sm font-semibold text-emerald-400 group-hover:text-emerald-300 transition-colors">Abrir herramienta →</span>
               </div>
             </a>
-
-            <!-- Tarjeta Próximamente -->
-            <div class="rounded-2xl bg-obsidian-850/80 border border-dashed border-white/15 p-6 sm:p-7 flex flex-col justify-between">
-              <div class="space-y-4">
-                <div class="flex items-center justify-between gap-2">
-                  <span data-hub-i18n="soonTag" class="font-mono text-[10px] px-2.5 py-1 rounded-lg bg-obsidian-900 text-slate-400 border border-white/10">PRÓXIMAMENTE</span>
-                  <span data-hub-i18n="soonBadge" class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">EN DESARROLLO</span>
-                </div>
-                <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-400">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
-                  </svg>
-                </div>
-                <h2 data-hub-i18n="soonTitle" class="font-display font-bold text-2xl text-slate-200">
-                  Próximamente más herramientas
-                </h2>
-                <p data-hub-i18n="soonDesc" class="text-sm text-slate-400 leading-relaxed">
-                  Estamos preparando nuevas utilidades con IA: resúmenes ejecutivos automáticos, actas de seguimiento y conectores rápidos para tu equipo.
-                </p>
-              </div>
-              <div class="mt-6 pt-4 border-t border-white/[0.06]">
-                <button type="button" onclick="openDiagnosticModal('evaluate')" data-hub-i18n="soonCta" class="text-sm font-medium text-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer">
-                  Sugerir una herramienta
-                </button>
-              </div>
-            </div>
         </div>
 
         <!-- Aviso de Soporte -->
