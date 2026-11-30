@@ -197,3 +197,73 @@ export function exportExecutivePdf(md) {
     setTimeout(() => iframe.remove(), 2000);
   }, 250);
 }
+
+function downloadWordHtml(title, bodyHtml, filename) {
+  const dateStr = new Date().toLocaleDateString('es-CO', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+
+  const wordHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+  <meta charset="UTF-8" />
+  <title>${escapeHtml(title)}</title>
+  <style>
+    body { font-family: Calibri, Arial, sans-serif; color: #1E293B; line-height: 1.6; font-size: 11.5pt; }
+    h1 { font-size: 18pt; color: #0F172A; margin: 0 0 4pt 0; }
+    .meta { font-size: 9.5pt; color: #64748B; border-bottom: 2px solid #10B981; padding-bottom: 8pt; margin-bottom: 14pt; }
+    h3, .doc-h2 { font-size: 13pt; color: #065F46; margin: 14pt 0 6pt 0; }
+    p, .doc-p { margin: 0 0 9pt 0; text-align: left; }
+    ul, .doc-ul { margin: 4pt 0 10pt 18pt; }
+    li { margin-bottom: 4pt; }
+    table, .doc-table { width: 100%; border-collapse: collapse; margin: 8pt 0 12pt 0; font-size: 10.5pt; }
+    th { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; padding: 6pt 8pt; text-align: left; }
+    td { border: 1px solid #CBD5E1; padding: 5pt 8pt; vertical-align: top; }
+  </style>
+</head>
+<body>
+  <h1>${escapeHtml(title)}</h1>
+  <div class="meta">SynorCloud · ${escapeHtml(dateStr)} · synorcloud.online</div>
+  ${bodyHtml}
+</body>
+</html>`;
+
+  const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+/**
+ * Descarga solo la transcripción limpia en formato editable (.DOC compatible con Word y Google Docs).
+ */
+export function exportCleanTranscriptDoc(rawText) {
+  const normalized = String(rawText || '').replace(/\s+/g, ' ').trim();
+  if (!normalized) return;
+
+  // Agrupa oraciones en párrafos legibles de ~3 frases sin alterar ninguna palabra
+  const sentences = normalized.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g) || [normalized];
+  const paragraphs = [];
+  for (let i = 0; i < sentences.length; i += 3) {
+    const chunk = sentences.slice(i, i + 3).join(' ').trim();
+    if (chunk) paragraphs.push(`<p>${escapeHtml(chunk)}</p>`);
+  }
+
+  const filename = `transcripcion-limpia-synorcloud-${new Date().toISOString().slice(0, 10)}.doc`;
+  downloadWordHtml('Transcripción Limpia de Reunión', paragraphs.join('\n'), filename);
+}
+
+/**
+ * Descarga el Acta Ejecutiva en formato editable (.DOC compatible con Word y Google Docs).
+ */
+export function exportExecutiveDoc(md) {
+  const bodyHtml = markdownToCleanHtml(md, { darkTheme: false });
+  const filename = `acta-ejecutiva-synorcloud-${new Date().toISOString().slice(0, 10)}.doc`;
+  downloadWordHtml('Acta Ejecutiva Empresarial · SynorCloud', bodyHtml, filename);
+}

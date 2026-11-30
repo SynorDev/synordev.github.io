@@ -11,7 +11,7 @@ import { setLanguage, initLanguage, getCurrentLang } from '../../utils/i18nManag
 import { registerLazyModalHandlers } from '../../utils/lazyModals.js';
 import { getAuthToken, getCurrentUser } from '../../utils/authManager.js';
 import { uploadMediaFile } from '../../utils/chunkedUpload.js';
-import { markdownToCleanHtml, markdownToPlainText, exportExecutivePdf } from '../../utils/executiveFormatter.js';
+import { markdownToCleanHtml, markdownToPlainText, exportExecutivePdf, exportCleanTranscriptDoc, exportExecutiveDoc } from '../../utils/executiveFormatter.js';
 
 const ACTIVE_JOB_KEY = 'synor_active_transcribe_job';
 
@@ -266,6 +266,9 @@ function renderPageShell() {
                   <button type="button" id="tr-download-btn" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-semibold text-sm transition-all shadow-emerald-subtle cursor-pointer" data-tool-i18n="downloadBtn">
                     Descargar .TXT
                   </button>
+                  <button type="button" id="tr-download-doc-btn" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-obsidian-900 hover:bg-obsidian-700 border border-emerald-500/40 text-emerald-300 font-semibold text-xs sm:text-sm transition-all cursor-pointer">
+                    📝 Word / Docs (.DOC)
+                  </button>
                   <button type="button" id="tr-format-ai-btn" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-semibold text-xs sm:text-sm transition-all cursor-pointer">
                     ✨ Formato Empresarial (IA)
                   </button>
@@ -288,6 +291,9 @@ function renderPageShell() {
                     </button>
                     <button type="button" id="tr-executive-download-btn" class="px-3 py-1.5 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 border border-emerald-500/35 text-emerald-300 font-semibold text-xs cursor-pointer">
                       Descargar .TXT
+                    </button>
+                    <button type="button" id="tr-executive-doc-btn" class="px-3 py-1.5 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 border border-emerald-500/35 text-emerald-300 font-semibold text-xs cursor-pointer">
+                      Word (.DOC)
                     </button>
                     <button type="button" id="tr-executive-pdf-btn" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-semibold text-xs cursor-pointer">
                       Descargar PDF
@@ -861,6 +867,13 @@ function initTranscriber() {
     URL.revokeObjectURL(url);
   });
 
+  // Download clean editable Word / Google Docs (.DOC)
+  document.getElementById('tr-download-doc-btn')?.addEventListener('click', () => {
+    const text = lastTranscriptText.trim();
+    if (!text) return;
+    exportCleanTranscriptDoc(text);
+  });
+
   // Format transcript with FreeLLM into Executive Minutes
   const formatAiBtn = document.getElementById('tr-format-ai-btn');
   const execBox = document.getElementById('tr-executive-box');
@@ -868,6 +881,7 @@ function initTranscriber() {
   const execStatusEl = document.getElementById('tr-executive-status');
   const execCopyBtn = document.getElementById('tr-executive-copy-btn');
   const execDownloadBtn = document.getElementById('tr-executive-download-btn');
+  const execDocBtn = document.getElementById('tr-executive-doc-btn');
   const execPdfBtn = document.getElementById('tr-executive-pdf-btn');
   let lastExecutiveText = '';
 
@@ -924,6 +938,11 @@ function initTranscriber() {
     a.download = `acta-ejecutiva-synorcloud-${new Date().toISOString().slice(0, 10)}.txt`;
     a.click();
     URL.revokeObjectURL(url);
+  });
+
+  execDocBtn?.addEventListener('click', () => {
+    if (!lastExecutiveText) return;
+    exportExecutiveDoc(lastExecutiveText);
   });
 
   execPdfBtn?.addEventListener('click', () => {
