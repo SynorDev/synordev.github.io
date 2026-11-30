@@ -265,10 +265,32 @@ function renderPageShell() {
                   <button type="button" id="tr-download-btn" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-semibold text-sm transition-all shadow-emerald-subtle cursor-pointer" data-tool-i18n="downloadBtn">
                     Descargar .TXT
                   </button>
+                  <button type="button" id="tr-format-ai-btn" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-semibold text-xs sm:text-sm transition-all cursor-pointer">
+                    ✨ Formato Empresarial (IA)
+                  </button>
                   <button type="button" id="tr-new-job-btn" class="px-4 py-3 rounded-xl bg-obsidian-900 hover:bg-obsidian-700 border border-white/10 text-slate-300 text-xs font-medium cursor-pointer" data-tool-i18n="newJobBtn">
                     Nueva transcripción
                   </button>
                 </div>
+              </div>
+
+              <!-- Acta Ejecutiva generada con FreeLLM -->
+              <div id="tr-executive-box" class="hidden p-5 rounded-xl bg-obsidian-900 border border-emerald-500/35 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h4 class="font-display font-bold text-sm text-emerald-300">Acta Ejecutiva Empresarial (IA)</h4>
+                    <p id="tr-executive-status" class="font-mono text-[11px] text-slate-400"></p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" id="tr-executive-copy-btn" class="px-3 py-1.5 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 border border-white/15 text-xs text-slate-200 cursor-pointer">
+                      Copiar
+                    </button>
+                    <button type="button" id="tr-executive-download-btn" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-semibold text-xs cursor-pointer">
+                      Descargar Acta (.TXT)
+                    </button>
+                  </div>
+                </div>
+                <pre id="tr-executive-text" class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-slate-200 leading-relaxed max-h-96 overflow-y-auto p-3 rounded-lg bg-obsidian-950/80 border border-white/[0.06]"></pre>
               </div>
             </section>
 
@@ -826,15 +848,80 @@ function initTranscriber() {
     URL.revokeObjectURL(url);
   });
 
+  // Format transcript with FreeLLM into Executive Minutes
+  const formatAiBtn = document.getElementById('tr-format-ai-btn');
+  const execBox = document.getElementById('tr-executive-box');
+  const execTextEl = document.getElementById('tr-executive-text');
+  const execStatusEl = document.getElementById('tr-executive-status');
+  const execCopyBtn = document.getElementById('tr-executive-copy-btn');
+  const execDownloadBtn = document.getElementById('tr-executive-download-btn');
+  let lastExecutiveText = '';
+
+  formatAiBtn?.addEventListener('click', async () => {
+    const text = lastTranscriptText.trim();
+    const apiBase = getApiBase();
+    if (!text || !apiBase) return;
+
+    formatAiBtn.disabled = true;
+    formatAiBtn.classList.add('opacity-60');
+    execBox?.classList.remove('hidden');
+    if (execStatusEl) execStatusEl.textContent = 'Generando acta ejecutiva con IA...';
+    if (execTextEl) execTextEl.textContent = '';
+
+    try {
+      const res = await fetch(`${apiBase}/api/ai/format-transcript`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text, language: getCurrentLang() }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.formattedText) {
+        throw new Error(data.message || data.error || 'Error al formatear');
+      }
+      lastExecutiveText = data.formattedText;
+      if (execTextEl) execTextEl.textContent = lastExecutiveText;
+      if (execStatusEl) {
+        execStatusEl.textContent = `Listo${data.model ? ` · Modelo: ${data.model}` : ''}`;
+      }
+    } catch (err) {
+      if (execStatusEl) execStatusEl.textContent = err.message;
+    } finally {
+      formatAiBtn.disabled = false;
+      formatAiBtn.classList.remove('opacity-60');
+    }
+  });
+
+  execCopyBtn?.addEventListener('click', async () => {
+    if (!lastExecutiveText) return;
+    await navigator.clipboard?.writeText(lastExecutiveText).catch(() => {});
+    execCopyBtn.textContent = '¡Copiado!';
+    setTimeout(() => {
+      execCopyBtn.textContent = 'Copiar';
+    }, 1800);
+  });
+
+  execDownloadBtn?.addEventListener('click', () => {
+    if (!lastExecutiveText) return;
+    const blob = new Blob([lastExecutiveText], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `acta-ejecutiva-synorcloud-${new Date().toISOString().slice(0, 10)}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
   // Reset to start a new job
   newJobBtn?.addEventListener('click', () => {
     saveActiveJobId(null);
     lastTranscriptText = '';
+    lastExecutiveText = '';
     selectedFile = null;
     if (fileInput) fileInput.value = '';
     selectedFileEl?.classList.add('hidden');
     document.getElementById('tr-progress-box')?.classList.add('hidden');
     document.getElementById('tr-result-box')?.classList.add('hidden');
+    execBox?.classList.add('hidden');
     uploadStatusEl?.classList.add('hidden');
     setProcessingLock(false);
   });

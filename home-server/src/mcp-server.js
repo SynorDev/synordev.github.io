@@ -3,6 +3,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
 import { db, seedInitialData, mapNewsRow } from './db.js';
+import { generateNewsletterFromDb } from './services/freellm.js';
 
 seedInitialData();
 
@@ -114,6 +115,21 @@ server.tool(
           text: JSON.stringify({ ok: result.changes > 0, id }),
         },
       ],
+    };
+  }
+);
+
+server.tool(
+  'generate_newsletter',
+  'Genera un borrador de Newsletter usando FreeLLMAPI resumiendo las últimas noticias publicadas en SQLite.',
+  {
+    limit: z.number().int().min(1).max(12).default(6).describe('Cantidad de noticias recientes a incluir (1-12)'),
+    language: z.enum(['es', 'en']).default('es').describe('Idioma del boletín (es o en)'),
+  },
+  async ({ limit, language }) => {
+    const result = await generateNewsletterFromDb({ limit, language });
+    return {
+      content: [{ type: 'text', text: result.newsletter }],
     };
   }
 );

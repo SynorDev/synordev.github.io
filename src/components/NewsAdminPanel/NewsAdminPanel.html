@@ -8,6 +8,9 @@
           <h3 class="font-display font-bold text-xl sm:text-2xl text-white mt-0.5">Crear y administrar noticias</h3>
         </div>
         <div class="flex items-center gap-2.5">
+          <button type="button" id="cms-newsletter-btn" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-mono text-xs transition-all cursor-pointer">
+            Generar Newsletter IA
+          </button>
           <button type="button" id="cms-export-btn" class="px-3.5 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-emerald-500/35 text-emerald-300 font-mono text-xs transition-all cursor-pointer">
             Exportar news.json
           </button>
@@ -21,6 +24,17 @@
 
       <!-- Cuerpo del CMS -->
       <div class="p-5 sm:p-6 overflow-y-auto grid lg:grid-cols-12 gap-6">
+        <!-- Vista previa de Newsletter IA -->
+        <div id="cms-newsletter-box" class="hidden lg:col-span-12 p-4 rounded-xl bg-obsidian-900 border border-emerald-500/35 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p id="cms-newsletter-status" class="font-mono text-xs text-emerald-300">Borrador de Newsletter (FreeLLM)</p>
+            <div class="flex items-center gap-2">
+              <button type="button" id="cms-newsletter-copy-btn" class="px-3 py-1 rounded-lg bg-obsidian-800 border border-white/15 text-xs text-white cursor-pointer">Copiar</button>
+              <button type="button" id="cms-newsletter-close-btn" class="px-3 py-1 rounded-lg bg-obsidian-800 border border-white/10 text-xs text-slate-400 cursor-pointer">Ocultar</button>
+            </div>
+          </div>
+          <pre id="cms-newsletter-text" class="whitespace-pre-wrap font-sans text-xs text-slate-200 leading-relaxed max-h-64 overflow-y-auto p-3 rounded-lg bg-obsidian-950/80 border border-white/[0.06]"></pre>
+        </div>
         <!-- Columna Izquierda: Formulario de Redacción -->
         <form id="cms-news-form" class="lg:col-span-7 space-y-4">
           <input type="hidden" id="cms-id" />

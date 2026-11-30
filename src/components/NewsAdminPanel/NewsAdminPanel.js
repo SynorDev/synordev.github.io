@@ -1,6 +1,6 @@
 import template from './NewsAdminPanel.html?raw';
 import './NewsAdminPanel.css';
-import { isAdmin } from '../../utils/authManager.js';
+import { isAdmin, getAuthToken } from '../../utils/authManager.js';
 import { openAuthModal } from '../AuthModal/AuthModal.js';
 import { closeMobileMenu } from '../Header/Header.js';
 import { lockBodyScroll, unlockBodyScroll } from '../../utils/scrollLock.js';
@@ -126,6 +126,55 @@ export function init() {
 
   resetBtn?.addEventListener('click', resetCmsForm);
   exportBtn?.addEventListener('click', exportNewsJson);
+
+  const newsletterBtn = document.getElementById('cms-newsletter-btn');
+  const newsletterBox = document.getElementById('cms-newsletter-box');
+  const newsletterStatus = document.getElementById('cms-newsletter-status');
+  const newsletterTextEl = document.getElementById('cms-newsletter-text');
+  const newsletterCopyBtn = document.getElementById('cms-newsletter-copy-btn');
+  const newsletterCloseBtn = document.getElementById('cms-newsletter-close-btn');
+
+  newsletterCloseBtn?.addEventListener('click', () => newsletterBox?.classList.add('hidden'));
+  newsletterCopyBtn?.addEventListener('click', async () => {
+    const txt = newsletterTextEl?.textContent || '';
+    if (!txt) return;
+    await navigator.clipboard?.writeText(txt).catch(() => {});
+    newsletterCopyBtn.textContent = '¡Copiado!';
+    setTimeout(() => {
+      newsletterCopyBtn.textContent = 'Copiar';
+    }, 1800);
+  });
+
+  newsletterBtn?.addEventListener('click', async () => {
+    const apiBase = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
+    const token = getAuthToken();
+    if (!apiBase || !token) return;
+
+    newsletterBox?.classList.remove('hidden');
+    if (newsletterStatus) newsletterStatus.textContent = 'Generando Newsletter con FreeLLM...';
+    if (newsletterTextEl) newsletterTextEl.textContent = '';
+
+    try {
+      const res = await fetch(`${apiBase}/api/ai/newsletter`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ limit: 6, language: 'es' }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.newsletter) {
+        throw new Error(data.message || data.error || 'Error al generar newsletter');
+      }
+      if (newsletterTextEl) newsletterTextEl.textContent = data.newsletter;
+      if (newsletterStatus) {
+        newsletterStatus.textContent = `Newsletter listo (${data.articlesCount} noticias · ${data.model || 'FreeLLM'})`;
+      }
+    } catch (err) {
+      if (newsletterStatus) newsletterStatus.textContent = err.message;
+    }
+  });
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();

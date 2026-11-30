@@ -12,6 +12,7 @@ import extractAudioRoutes from './routes/extractAudio.js';
 import splitMediaRoutes from './routes/splitMedia.js';
 import paymentsRoutes from './routes/payments.js';
 import uploadsRoutes from './routes/uploads.js';
+import aiRoutes from './routes/ai.js';
 
 seedInitialData();
 
@@ -64,6 +65,7 @@ app.use('/api/extract-audio', extractAudioRoutes);
 app.use('/api/split-media', splitMediaRoutes);
 app.use('/api/payments', paymentsRoutes);
 app.use('/api/uploads', uploadsRoutes);
+app.use('/api/ai', aiRoutes);
 
 // Manejador global de errores (incluyendo MulterError)
 app.use((err, req, res, next) => {
