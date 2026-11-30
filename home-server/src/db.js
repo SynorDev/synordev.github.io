@@ -99,9 +99,28 @@ export function seedInitialData() {
   const adminName = process.env.ADMIN_NAME || 'Administrador SynorCloud';
 
   const existingAdminById = db.prepare('SELECT id, email, password_hash FROM users WHERE id = ?').get('usr-admin-1');
-  const existingAdminByEmail = db.prepare('SELECT id FROM users WHERE email = ?').get(adminEmail);
+  const existingAdminByEmail = db.prepare('SELECT id, password_hash, role FROM users WHERE email = ?').get(adminEmail);
 
-  if (!existingAdminById && !existingAdminByEmail) {
+  if (existingAdminByEmail) {
+    const passChanged = !bcrypt.compareSync(adminPassword, existingAdminByEmail.password_hash);
+    if (existingAdminByEmail.role !== 'admin' || passChanged) {
+      const hash = passChanged ? bcrypt.hashSync(adminPassword, 10) : existingAdminByEmail.password_hash;
+      db.prepare('UPDATE users SET role = ?, password_hash = ?, name = ? WHERE id = ?').run(
+        'admin',
+        hash,
+        adminName,
+        existingAdminByEmail.id
+      );
+    }
+  } else if (existingAdminById) {
+    const hash = bcrypt.hashSync(adminPassword, 10);
+    db.prepare('UPDATE users SET email = ?, password_hash = ?, name = ? WHERE id = ?').run(
+      adminEmail,
+      hash,
+      adminName,
+      'usr-admin-1'
+    );
+  } else {
     const hash = bcrypt.hashSync(adminPassword, 10);
     db.prepare(
       `INSERT INTO users (id, name, email, password_hash, company, role, created_at)
@@ -115,18 +134,6 @@ export function seedInitialData() {
       'admin',
       new Date().toISOString()
     );
-  } else if (existingAdminById) {
-    const emailChanged = existingAdminById.email !== adminEmail;
-    const passChanged = !bcrypt.compareSync(adminPassword, existingAdminById.password_hash);
-    if (emailChanged || passChanged) {
-      const hash = passChanged ? bcrypt.hashSync(adminPassword, 10) : existingAdminById.password_hash;
-      db.prepare('UPDATE users SET email = ?, password_hash = ?, name = ? WHERE id = ?').run(
-        adminEmail,
-        hash,
-        adminName,
-        'usr-admin-1'
-      );
-    }
   }
 
   // 2. Seed initial news from frontend fallback JSON if table is empty
