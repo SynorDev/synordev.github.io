@@ -18,6 +18,7 @@ const MAX_GUEST_BYTES = 100 * 1024 * 1024; // 100 MB (solo audio)
 const MAX_USER_BYTES = Number(process.env.MAX_UPLOAD_GB || 4) * 1024 * 1024 * 1024; // 4 GB por defecto (audio o video)
 const MAX_GUEST_SECONDS = 15 * 60; // 15 min
 const MAX_USER_SECONDS = 30 * 60; // 30 min
+const MAX_PRO_SECONDS = 50 * 60; // 50 min (Plan Transcripciones Pro)
 const MAX_ADMIN_SECONDS = 12 * 60 * 60; // 12 horas (sin límite práctico para Admin)
 
 const upload = multer({
@@ -35,9 +36,33 @@ const DAILY_GUEST_LIMIT = 3; // máx 3 de hasta 15 min cada 24h por IP
 const DAILY_USER_LIMIT = 3; // máx 3 de hasta 30 min cada 24h por cuenta
 const DAILY_IP_SAFETY_CAP = 6; // techo por IP (por si crean múltiples cuentas desde la misma red)
 
+function getUserActivePlan(user) {
+  if (!user?.sub) return 'free';
+  const row = db.prepare('SELECT role, plan_id, plan_expires_at FROM users WHERE id = ?').get(user.sub);
+  if (!row) return 'free';
+  if (row.role === 'admin') return 'admin';
+  if (row.plan_id && row.plan_id !== 'free') {
+    if (!row.plan_expires_at || new Date(row.plan_expires_at).getTime() > Date.now()) {
+      return row.plan_id;
+    }
+  }
+  return 'free';
+}
+
 function check24hQuota(user, clientIp) {
-  if (user?.role === 'admin') {
-    return { allowed: true };
+  const activePlan = getUserActivePlan(user);
+  if (activePlan === 'admin') {
+    return { allowed: true, activePlan };
+  }
+  if (activePlan === 'transcripciones-pro') {
+    const monthSince = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+    const proRow = db
+      .prepare(`SELECT COUNT(*) as total FROM transcription_jobs WHERE user_id = ? AND status != 'failed' AND created_at >= ?`)
+      .get(user.sub, monthSince);
+    if (proRow.total >= 30) {
+      return { allowed: false, oldest: null, limit: 30, isGuest: false, activePlan };
+    }
+    return { allowed: true, activePlan };
   }
 
   const sinceIso = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
@@ -334,7 +359,14 @@ router.post('/', upload.single('media'), (req, res) => {
     jobId,
     inputPath: file.path,
     lang,
-    maxSeconds: user?.role === 'admin' ? MAX_ADMIN_SECONDS : user ? MAX_USER_SECONDS : MAX_GUEST_SECONDS,
+    maxSeconds:
+      quota.activePlan === 'admin'
+        ? MAX_ADMIN_SECONDS
+        : quota.activePlan === 'transcripciones-pro'
+          ? MAX_PRO_SECONDS
+          : user
+            ? MAX_USER_SECONDS
+            : MAX_GUEST_SECONDS,
   });
 
   const queuePosition = isWorkerBusy ? jobQueue.length : 1;

@@ -157,6 +157,25 @@ router.post('/webhook', (req, res) => {
     `UPDATE orders SET status = ?, wompi_transaction_id = ?, updated_at = ? WHERE reference = ?`
   ).run(tx.status, tx.id || '', new Date().toISOString(), tx.reference);
 
+  // Si Wompi aprueba el pago, activa el plan automáticamente en la cuenta del usuario
+  if (tx.status === 'APPROVED') {
+    const orderRow = db.prepare('SELECT user_id, items_json FROM orders WHERE reference = ?').get(tx.reference);
+    if (orderRow?.user_id) {
+      try {
+        const items = JSON.parse(orderRow.items_json || '[]');
+        const mainPlan = items[0]?.id;
+        if (mainPlan) {
+          const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+          db.prepare('UPDATE users SET plan_id = ?, plan_expires_at = ? WHERE id = ?').run(
+            mainPlan,
+            expiresAt,
+            orderRow.user_id
+          );
+        }
+      } catch (e) {}
+    }
+  }
+
   return res.json({ ok: true });
 });
 

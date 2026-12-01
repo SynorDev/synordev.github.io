@@ -83,6 +83,12 @@ const userCols = db.prepare("PRAGMA table_info('users')").all();
 if (!userCols.some((col) => col.name === 'phone')) {
   db.exec("ALTER TABLE users ADD COLUMN phone TEXT DEFAULT ''");
 }
+if (!userCols.some((col) => col.name === 'plan_id')) {
+  db.exec("ALTER TABLE users ADD COLUMN plan_id TEXT DEFAULT 'free'");
+}
+if (!userCols.some((col) => col.name === 'plan_expires_at')) {
+  db.exec("ALTER TABLE users ADD COLUMN plan_expires_at TEXT DEFAULT ''");
+}
 
 const jobCols = db.prepare("PRAGMA table_info('transcription_jobs')").all();
 if (!jobCols.some((col) => col.name === 'user_id')) {

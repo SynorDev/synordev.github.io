@@ -164,7 +164,7 @@
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs sm:text-sm">
               <thead class="text-slate-400 border-b border-white/10 font-mono text-xs">
-                <tr><th class="py-2 pr-4">Nombre</th><th class="py-2 pr-4">Correo</th><th class="py-2 pr-4">Rol / Acceso</th><th class="py-2 pr-4">Registro</th><th class="py-2">Acción</th></tr>
+                <tr><th class="py-2 pr-4">Nombre</th><th class="py-2 pr-4">Correo</th><th class="py-2 pr-4">Rol</th><th class="py-2 pr-4">Plan Asignado</th><th class="py-2">Acciones</th></tr>
               </thead>
               <tbody id="users-tbody" class="divide-y divide-white/5"></tbody>
             </table>
@@ -172,11 +172,16 @@
         </div>
 
         <div class="rounded-2xl bg-[#0D1317] border border-white/10 p-5 space-y-4">
-          <h2 class="font-bold text-lg text-white">Órdenes y Pagos Wompi</h2>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-bold text-lg text-white">Órdenes y Pagos Wompi</h2>
+            <button onclick="clearPendingOrders()" class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-semibold cursor-pointer">
+              Limpiar órdenes pendientes
+            </button>
+          </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs sm:text-sm">
               <thead class="text-slate-400 border-b border-white/10 font-mono text-xs">
-                <tr><th class="py-2 pr-4">Referencia</th><th class="py-2 pr-4">Plan</th><th class="py-2 pr-4">Monto</th><th class="py-2 pr-4">Estado</th><th class="py-2">Fecha</th></tr>
+                <tr><th class="py-2 pr-4">Cliente</th><th class="py-2 pr-4">Referencia</th><th class="py-2 pr-4">Plan</th><th class="py-2 pr-4">Monto</th><th class="py-2 pr-4">Estado</th><th class="py-2 pr-4">Fecha</th><th class="py-2">Acción</th></tr>
               </thead>
               <tbody id="orders-tbody" class="divide-y divide-white/5"></tbody>
             </table>
@@ -370,33 +375,79 @@
         const users = data.users || [];
         const orders = data.orders || [];
         document.getElementById('users-count').textContent = `Total cuentas: ${users.length}`;
-        document.getElementById('users-tbody').innerHTML = users.map((u) => `
+        document.getElementById('users-tbody').innerHTML = users.map((u) => {
+          const currentPlan = u.role === 'admin' ? 'admin' : (u.plan_id || 'free');
+          const expLabel = u.plan_expires_at ? ` (hasta ${u.plan_expires_at.slice(0, 10)})` : '';
+          return `
           <tr>
             <td class="py-2.5 pr-4 text-white">${u.name}</td>
             <td class="py-2.5 pr-4 text-slate-300">${u.email}</td>
-            <td class="py-2.5 pr-4 font-mono text-xs ${u.role === 'admin' ? 'text-emerald-400' : 'text-slate-400'}">${u.role === 'admin' ? 'ADMIN (Ilimitado)' : 'client (Gratis)'}</td>
-            <td class="py-2.5 pr-4 text-slate-400 text-xs">${(u.created_at || '').slice(0, 10)}</td>
-            <td class="py-2.5">
-              <button onclick="toggleUserRole('${u.id}', '${u.role === 'admin' ? 'client' : 'admin'}')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-emerald-300 cursor-pointer">
-                ${u.role === 'admin' ? 'Pasar a client' : 'Hacer Admin (Ilimitado)'}
+            <td class="py-2.5 pr-4 font-mono text-xs ${u.role === 'admin' ? 'text-emerald-400' : 'text-slate-400'}">${u.role === 'admin' ? 'ADMIN (Ilimitado)' : 'client'}</td>
+            <td class="py-2.5 pr-4 font-mono text-xs text-emerald-300">
+              ${u.role === 'admin' ? 'Todo desbloqueado' : `${currentPlan}${expLabel}`}
+            </td>
+            <td class="py-2.5 flex flex-wrap items-center gap-2">
+              ${u.role !== 'admin' ? `
+                <select id="plan-sel-${u.id}" class="px-2 py-1 rounded-lg bg-[#070B0E] border border-white/15 text-xs text-white">
+                  <option value="free" ${currentPlan === 'free' ? 'selected' : ''}>Gratis (30 min)</option>
+                  <option value="transcripciones-pro" ${currentPlan === 'transcripciones-pro' ? 'selected' : ''}>Transcripciones Pro ($49.900)</option>
+                  <option value="mediahub-starter" ${currentPlan === 'mediahub-starter' ? 'selected' : ''}>MediaHub Starter ($290.000)</option>
+                  <option value="nexus-early-pack" ${currentPlan === 'nexus-early-pack' ? 'selected' : ''}>NEXUS SYNOR ($199.000)</option>
+                </select>
+                <button onclick="assignUserPlan('${u.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-xs text-emerald-300 cursor-pointer">
+                  Guardar Plan
+                </button>
+              ` : ''}
+              <button onclick="toggleUserRole('${u.id}', '${u.role === 'admin' ? 'client' : 'admin'}')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-300 cursor-pointer">
+                ${u.role === 'admin' ? 'Pasar a client' : 'Hacer Admin'}
               </button>
             </td>
           </tr>
-        `).join('');
+        `;
+        }).join('');
 
         document.getElementById('orders-tbody').innerHTML = orders.length
           ? orders.map((o) => `
             <tr>
+              <td class="py-2.5 pr-4 text-xs">
+                <div class="text-white font-medium">${o.customer_name || 'Usuario eliminado'}</div>
+                <div class="text-slate-400">${o.customer_email || o.user_id}</div>
+              </td>
               <td class="py-2.5 pr-4 font-mono text-xs text-white">${o.reference}</td>
               <td class="py-2.5 pr-4 text-slate-300">${(o.items || []).map((i) => i.name).join(', ') || '-'}</td>
               <td class="py-2.5 pr-4 font-mono text-xs text-emerald-300">$${Number(o.amountCop || 0).toLocaleString('es-CO')} COP</td>
               <td class="py-2.5 pr-4 font-mono text-xs ${o.status === 'APPROVED' ? 'text-emerald-400' : 'text-amber-300'}">${o.status}</td>
-              <td class="py-2.5 text-slate-400 text-xs">${(o.created_at || '').slice(0, 10)}</td>
+              <td class="py-2.5 pr-4 text-slate-400 text-xs">${(o.created_at || '').slice(0, 10)}</td>
+              <td class="py-2.5">
+                <button onclick="deleteOrder('${o.id}')" class="text-xs text-rose-400 hover:underline cursor-pointer">Eliminar</button>
+              </td>
             </tr>
           `).join('')
-          : '<tr><td colspan="5" class="py-4 text-center text-slate-500 text-xs">Aún no hay órdenes registradas.</td></tr>';
+          : '<tr><td colspan="7" class="py-4 text-center text-slate-500 text-xs">Aún no hay órdenes registradas.</td></tr>';
       } catch (e) {}
     }
+
+    window.assignUserPlan = async (id) => {
+      const sel = document.getElementById('plan-sel-' + id);
+      if (!sel) return;
+      await api('/api/admin/users/' + encodeURIComponent(id) + '/plan', {
+        method: 'PATCH',
+        body: JSON.stringify({ planId: sel.value, days: 30 }),
+      });
+      loadUsersAndOrders();
+    };
+
+    window.deleteOrder = async (id) => {
+      if (!confirm('¿Eliminar esta orden?')) return;
+      await api('/api/admin/orders/' + encodeURIComponent(id), { method: 'DELETE' });
+      loadUsersAndOrders();
+    };
+
+    window.clearPendingOrders = async () => {
+      if (!confirm('¿Eliminar todas las órdenes en estado PENDING (no pagadas)?')) return;
+      await api('/api/admin/orders?status=PENDING', { method: 'DELETE' });
+      loadUsersAndOrders();
+    };
 
     window.toggleUserRole = async (id, nextRole) => {
       await api('/api/admin/users/' + encodeURIComponent(id) + '/role', {
