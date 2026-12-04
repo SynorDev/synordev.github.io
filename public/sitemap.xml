@@ -25,11 +25,17 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url>
-    <loc>https://synorcloud.online/noticia.html</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
+  <url><loc>https://synorcloud.online/noticia.html?id=n1</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://synorcloud.online/noticia.html?id=n2</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://synorcloud.online/noticia.html?id=n3</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://synorcloud.online/noticia.html?id=n4</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://synorcloud.online/noticia.html?id=n5</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://synorcloud.online/noticia.html?id=n6</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://synorcloud.online/noticia.html?id=n7</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://synorcloud.online/noticia.html?id=n8</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://synorcloud.online/noticia.html?id=n9</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://synorcloud.online/noticia.html?id=n10</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://synorcloud.online/noticia.html?id=n11</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url>
     <loc>https://synorcloud.online/privacidad.html</loc>
     <changefreq>monthly</changefreq>

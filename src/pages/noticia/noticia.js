@@ -98,6 +98,31 @@ function renderArticleView(lang = getCurrentLang()) {
       `;
     } else {
       document.title = `${article.title} | SynorCloud`;
+      const canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (canonicalEl) {
+        canonicalEl.setAttribute('href', `https://synorcloud.online/noticia.html?id=${encodeURIComponent(targetId)}`);
+      }
+      const descEl = document.querySelector('meta[name="description"]');
+      if (descEl && article.summary) {
+        descEl.setAttribute('content', article.summary);
+      }
+      const ldId = 'synor-article-jsonld';
+      document.getElementById(ldId)?.remove();
+      const ldScript = document.createElement('script');
+      ldScript.id = ldId;
+      ldScript.type = 'application/ld+json';
+      ldScript.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: article.title,
+        description: article.summary || '',
+        image: article.image || undefined,
+        author: { '@type': 'Organization', name: 'SynorCloud' },
+        publisher: { '@type': 'Organization', name: 'SynorCloud', url: 'https://synorcloud.online' },
+        mainEntityOfPage: `https://synorcloud.online/noticia.html?id=${encodeURIComponent(targetId)}`,
+      });
+      document.head.appendChild(ldScript);
+
       const fallback = escapeHtml(article.fallback || 'https://placehold.co/900x420/0D1317/10B981?text=SynorCloud');
       const image = escapeHtml(article.image || fallback);
 
